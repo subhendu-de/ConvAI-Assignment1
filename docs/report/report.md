@@ -12,7 +12,7 @@
 | Item | Value |
 |---|---|
 | **Variant calculation** | All four members above are group 121. The brief's variant table (section 5.3) starts at group 108 = V01 and runs in order, so V = 121 − 107 = **14**. Domain = ⌈14 ÷ 5⌉ = **3, apartment society helpdesk**; special challenge = ((14 − 1) mod 5) + 1 = **4, unreliable back-end**: the table's row "121, V14, Apartment society helpdesk, 4. Unreliable back-end". |
-| **GitHub repository** | <https://github.com/subhendu-de/WILP-AIML/tree/assignment-1/Semester%2003/Conv%20AI/Assignment1> (tag `assignment-1`) |
+| **GitHub repository** | <https://github.com/subhendu-de/ConvAI-Assignment1/tree/main> (development history: Appendix E) |
 | **Demo video** | ⟨Microsoft Stream link, with faculty access⟩ |
 | **Submitted log** | [`logs/final_p1_runs.jsonl`](../../logs/final_p1_runs.jsonl): the final end-to-end run, unedited (section 7) |
 
@@ -410,7 +410,7 @@ Appendix A quotes the console output of nine scenarios, the eight that the test 
 | ⟨Name 3⟩, ⟨BITS ID 3⟩ | ⟨State, memory, privacy, budget (Task 4); journey and PII scan; reviews member 4⟩ | ⟨`state.py`, `memory.py`, `short_term.py`, `context.py`⟩ | ⟨links⟩ | ⟨mm:ss-mm:ss⟩ |
 | ⟨Name 4⟩, ⟨BITS ID 4⟩ | ⟨Reliability, models, cost (Tasks 3(d), 5, 6); E6.1, E6.2; reviews member 1⟩ | ⟨`reliability.py`, `follow_up.py`, `llm.py`, `task5_*.py`, `task6_*.py`⟩ | ⟨links⟩ | ⟨mm:ss-mm:ss⟩ |
 
-*Table 9.1. Contribution matrix. The team committed directly to `main`, without branches or pull requests, and Subhendu De made every commit. ⟨To be completed by the team; the rows show the split the test plan proposed (section 12). Design, test plan and report are shared.⟩*
+*Table 9.1. Contribution matrix. In the development history (Appendix E) Subhendu De made every commit, directly to `main`. ⟨To be completed by the team; the rows show the split the test plan proposed (section 12). Design, test plan and report are shared.⟩*
 
 **AI assistance.** GitHub Copilot, an AI coding assistant in VS Code, was used substantially throughout: at the team leader's request it wrote the test plan, the test data and the code, prompts and write-ups of Tasks 1 to 6, ran the evaluations, the final runs and the Prayogshala runs, drafted this report, and judged the `must_include` facts by the rules in `docs/*_must_include.json`; both 7(a) raters are AI. ⟨Team: add each member's own use of AI.⟩ Its numbers come from the script-built evidence files, checked by `build_report.py`. Every member must be able to explain and reproduce the work they claim.
 
@@ -1116,6 +1116,8 @@ Each line is quoted from the unedited log with its file and line number (`file:l
 **Environment.** [`requirements.txt`](../../requirements.txt) pins the versions used: torch 2.15.0 (CPU build), transformers 5.24.0, huggingface_hub 2.4.0, tokenizers 0.23.3, safetensors 0.8.0, numpy 2.5.5 and pytest 9.2.0, with Python 3.13 on Windows 11. Model `Qwen/Qwen3-4B-Instruct-2507` at revision `cdbee75f17c01a7cc42f958dc650907174af0554` (Task 5 also ran `Qwen/Qwen3-1.7B`), no quantization, batch size 1, greedy decoding at every step, output caps of 220, 200 and 160 tokens for the understand, plan and respond steps, 8 torch threads on the i9, and the prefix cache on from Task 5. Fault injection is deterministic: an attempt fails when `sha256(seed|case|tool|call|attempt)` falls below 0.2, so a rerun meets the same faults.
 
 **Measurement.** The model's tokenizer counts the prompt, cached and completion tokens of every call, and the log records them with the call's wall-clock time. Turn time is the wall-clock time of the whole turn. Task 5 compared speeds with nothing else running and three fresh processes per configuration.
+
+**Repository.** ServiceMate was developed in the folder [`Semester 03/Conv AI/Assignment1`](https://github.com/subhendu-de/WILP-AIML/tree/722c022/Semester%2003/Conv%20AI/Assignment1) of `subhendu-de/WILP-AIML`, where the team committed directly to `main`, without branches or pull requests, and Subhendu De made every commit. The GitHub repository (first page) was copied from it at commit `722c022`. The commits this report and the run headers name are in that development history, and [`log_provenance.md`](../log_provenance.md) was generated there; [`contribution_matrix.md`](../contribution_matrix.md) shows both histories, with each member's commits and pull requests in the GitHub repository.
 
 **Commands** (from the project folder; every task's write-up has the exact commands of its runs in a Reproduce section):
 

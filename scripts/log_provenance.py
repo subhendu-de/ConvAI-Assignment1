@@ -204,7 +204,7 @@ def main() -> None:
                   "variant each of those logs used, and the variant files are in `prompts/variants/`."]
     if counts["code in the working tree"]:
         lines += ["", f"Runs of the working tree (`{working[:12]}`): their code is not committed yet. Once it is (the "
-                  "submission commit, tagged `assignment-1`), running this script again names that commit."]
+                  "submission commit), running this script again names that commit."]
     (ROOT / args.out).write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"wrote {args.out}: {counts['runs']} runs, {len(rows)} groups, code found {counts['code found']}, "
           f"working tree {counts['code in the working tree']}, missing {counts['code missing']}")

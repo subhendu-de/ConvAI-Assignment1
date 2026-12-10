@@ -40,7 +40,7 @@ On the CPU of the reported runs a turn takes about a minute, so record the runs 
 
 ## What each share needs (checklist)
 
-- [ ] The student's commits or pull requests open in GitHub (the repository at the `assignment-1` tag), with the files they changed.
+- [ ] The student's commits or pull requests open in GitHub ([the repository](https://github.com/subhendu-de/ConvAI-Assignment1), branch `main`), with the files they changed.
 - [ ] One design decision they made and the alternative they rejected (the task write-ups in `docs/` name them).
 - [ ] Their component or its test running, live or from the recording: a scenario above, or its unit tests, for example `python -m pytest tests -q -k memory` or `-k cutoff`.
 - [ ] One technical problem they solved, with the log line or test that shows the fix (report 7(b), Table 7.3, and Appendix D list the failures and their proofs).

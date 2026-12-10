@@ -5,6 +5,8 @@ ServiceMate is a chat assistant for the helpdesk of a housing society. Everythin
 - **Domain:** apartment society helpdesk (V14).
 - **Special challenge:** 4, an unreliable back-end. Tools fail about 20% of the time. ServiceMate retries after a short wait, stops calling a tool after 3 failures in a row, and tells the resident honestly what happened.
 
+**Repository:** <https://github.com/subhendu-de/ConvAI-Assignment1> (branch `main`). ServiceMate was developed in the folder [`Semester 03/Conv AI/Assignment1`](https://github.com/subhendu-de/WILP-AIML/tree/722c022/Semester%2003/Conv%20AI/Assignment1) of `subhendu-de/WILP-AIML` and copied here at its commit `722c022`, so the commits named in the logs' run headers, in `docs/` and in the report are in that history ([`docs/contribution_matrix.md`](docs/contribution_matrix.md) shows both histories).
+
 ## Layout
 
 | Path | What it holds |
@@ -236,7 +238,7 @@ python scripts/log_provenance.py    # docs/log_provenance.md: each log and the c
 python scripts/build_report.py      # needs Chrome or Edge; prints the page count and the number check
 ```
 
-`build_report.py` copies the appendix sections from the evidence files into `report.md` (between `<!-- include -->` markers), lists every number of the main body that is not in an evidence file, and fails if the main body is longer than 10 pages. Links in the PDF point to the repository at the tag `assignment-1` (`--ref` changes it).
+`build_report.py` copies the appendix sections from the evidence files into `report.md` (between `<!-- include -->` markers), lists every number of the main body that is not in an evidence file, and fails if the main body is longer than 10 pages. Links in the PDF point to the files on the `main` branch of the GitHub repository (`--ref` changes the branch or tag). `log_provenance.py` looks the run headers up in the git history of the repository it runs in; the commits they name are in the development history (top of this README), so run it from that folder in a clone of WILP-AIML, where `docs/log_provenance.md` was generated.
 
 The BITS Prayogshala check (report Appendices A, F and G.9) ran in a GPU lab session on the final code, with the lab's CUDA build of torch; each scenario is its own program run, and RC-S2 continues RC-S1's runtime in a new process:
 
@@ -280,6 +282,6 @@ An examiner-style review listed issues SM-01 to SM-24. What was done for each, i
 - [ ] Record the demo video ([`docs/demo_plan.md`](docs/demo_plan.md)), give faculty access, put its Microsoft Stream link on the report's first page and the timestamps in the matrix.
 - [ ] Add each member's own use of AI to the AI-assistance statement (report section 9, which states Copilot's part from the session history) and check the names and BITS IDs on the first page.
 - [x] Capture BITS Prayogshala screenshots into `docs/figures/prayogshala/` (report Appendix F: the lab session, the environment, the validator and the unit tests; Appendix A, Figures A.2 to A.4: the three required scenarios on the lab's GPU).
-- [ ] Commit, tag the final commit `assignment-1`, push the tag, give faculty access to the repository, run `python scripts/build_report.py` once more (its links point to the tag) and upload `<BITS_ID>_V14_MP1.zip` with `report.pdf` and a copy of the repository at the tag.
+- [ ] Commit and push the final state to `main` of <https://github.com/subhendu-de/ConvAI-Assignment1>, give faculty access to the repository, run `python scripts/build_report.py` once more (its links point to `main`; to pin them to a tag, push the tag and add `--ref <tag>`) and upload `<BITS_ID>_V14_MP1.zip` with `report.pdf` and a copy of the repository at that commit.
 
 Residents R001 to R006 and their test roles are listed in the [test plan](test-data/docs/test_plan.md).

@@ -2,7 +2,7 @@
 
     python scripts/build_report.py                  # refresh the included blocks, check the numbers, print the PDF
     python scripts/build_report.py --check          # only check: fail if an included block is out of date
-    python scripts/build_report.py --ref main       # link repository files to another branch or tag on GitHub
+    python scripts/build_report.py --ref <tag>      # link repository files to another branch or tag on GitHub
 
 1. Included blocks. The appendices hold copies of sections of the generated evidence files, between
    `<!-- include: <file> "<heading>" shift=<n> -->` and `<!-- /include -->` (file relative to the report). The script
@@ -12,7 +12,7 @@
    files (docs/task*_evidence.md), then in the hand-written docs and the test data. Numbers found only in the second
    group, or nowhere, are listed with their line in report.md for a check by hand.
 3. PDF. markdown-it-py (installed with transformers, through rich) turns the Markdown into HTML with an A4 print
-   style, and headless Chrome or Edge prints it. Links to repository files point to GitHub at the tag assignment-1
+   style, and headless Chrome or Edge prints it. Links to repository files point to GitHub at the branch main
    (`--ref`). The main body is also printed on its own to count its pages against the limit of 10.
 """
 from __future__ import annotations
@@ -32,8 +32,7 @@ from markdown_it import MarkdownIt
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "docs" / "report" / "report.md"
 PDF = ROOT / "docs" / "report" / "report.pdf"
-REPO_URL = "https://github.com/subhendu-de/WILP-AIML"
-REPO_DIR = "Semester 03/Conv AI/Assignment1"
+REPO_URL = "https://github.com/subhendu-de/ConvAI-Assignment1"
 APPENDICES = "<!-- appendices -->"
 PAGE_LIMIT = 10
 
@@ -204,7 +203,7 @@ def to_url(href: str, report_dir: Path, ref: str) -> str:
         return f"#{anchor}" if anchor else "#"
     rel = full.relative_to(ROOT).as_posix()
     kind = "tree" if full.is_dir() else "blob"
-    return f"{REPO_URL}/{kind}/{ref}/{quote(REPO_DIR + '/' + rel)}" + (f"#{anchor}" if anchor else "")
+    return f"{REPO_URL}/{kind}/{ref}/{quote(rel)}" + (f"#{anchor}" if anchor else "")
 
 
 def html(text: str, ref: str) -> str:
@@ -263,7 +262,7 @@ def print_pdf(page: str, out: Path, tmp: Path, name: str) -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="fail if an included block is out of date; no PDF")
-    parser.add_argument("--ref", default="assignment-1", help="the GitHub branch or tag that links point to")
+    parser.add_argument("--ref", default="main", help="the GitHub branch or tag that links point to")
     parser.add_argument("--html", type=Path, help="also save the full HTML here (to preview it in a browser)")
     args = parser.parse_args()
 
