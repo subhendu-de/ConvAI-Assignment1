@@ -240,7 +240,7 @@ python scripts/log_provenance.py    # docs/log_provenance.md: each log and the c
 python scripts/build_report.py      # needs Chrome or Edge; prints the page count and the number check
 ```
 
-`build_report.py` copies the appendix sections from the evidence files into `report.md` (between `<!-- include -->` markers), lists every number of the main body that is not in an evidence file, and fails if the main body is longer than 10 pages. Links in the PDF point to the files on the `main` branch of the GitHub repository (`--ref` changes the branch or tag). `log_provenance.py` looks the run headers up in the git history of the repository it runs in; their commits predate this repository (top of this README), so `docs/log_provenance.md` was generated in the earlier history, and running the script here does not reproduce it.
+`build_report.py` copies the appendix sections from the evidence files into `report.md` (between `<!-- include -->` markers), lists every number of the main body that is not in an evidence file, and fails if the main body is longer than 10 pages. Links in the PDF point to the files on GitHub at the branch or tag given by `--ref` (default `main`); the submitted PDF uses `--ref assignment-1`, the tag of the final version. `--doc` prints another Markdown file in the same style: `python scripts/build_report.py --doc docs/contribution_matrix.md --ref assignment-1` writes `docs/contribution_matrix.pdf`. `log_provenance.py` looks the run headers up in the git history of the repository it runs in; their commits predate this repository (top of this README), so `docs/log_provenance.md` was generated in the earlier history, and running the script here does not reproduce it.
 
 The BITS Prayogshala check (report Appendices A, F and G.9) ran in a GPU lab session on the final code, with the lab's CUDA build of torch; each scenario is its own program run, and RC-S2 continues RC-S1's runtime in a new process:
 
@@ -285,6 +285,7 @@ An examiner-style review listed issues SM-01 to SM-24. What was done for each, i
 - [ ] Give faculty access to the video and check that the link opens for someone outside the team.
 - [ ] Add each member's own use of AI to the AI-assistance statement (report section 9, which states Copilot's part from the session history) and check the names and BITS IDs on the first page.
 - [x] Capture BITS Prayogshala screenshots into `docs/figures/prayogshala/` (report Appendix F: the lab session, the environment, the validator and the unit tests; Appendix A, Figures A.2 to A.4: the three required scenarios on the lab's GPU).
-- [ ] Commit and push the final state to `main` of <https://github.com/subhendu-de/ConvAI-Assignment1>, give faculty access to the repository, run `python scripts/build_report.py` once more (its links point to `main`; to pin them to a tag, push the tag and add `--ref <tag>`) and upload `<BITS_ID>_V14_MP1.zip` with `report.pdf` and a copy of the repository at that commit.
+- [x] Tag the final version `assignment-1` and push the tag; print `report.pdf` and `docs/contribution_matrix.pdf` with `--ref assignment-1`, so their links point to the tag; package `2025AA05132_V14_MP1.zip` with `report.pdf`, `contribution_matrix.pdf` and a copy of the repository at the tag.
+- [ ] Upload the ZIP on the LMS portal. The repository is public, so faculty have access.
 
 Residents R001 to R006 and their test roles are listed in the [test plan](test-data/docs/test_plan.md).

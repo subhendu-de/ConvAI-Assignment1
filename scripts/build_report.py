@@ -3,6 +3,7 @@
     python scripts/build_report.py                  # refresh the included blocks, check the numbers, print the PDF
     python scripts/build_report.py --check          # only check: fail if an included block is out of date
     python scripts/build_report.py --ref <tag>      # link repository files to another branch or tag on GitHub
+    python scripts/build_report.py --doc docs/contribution_matrix.md --ref <tag>   # print another doc to PDF
 
 1. Included blocks. The appendices hold copies of sections of the generated evidence files, between
    `<!-- include: <file> "<heading>" shift=<n> -->` and `<!-- /include -->` (file relative to the report). The script
@@ -194,19 +195,19 @@ def slug(text: str, seen: dict[str, int]) -> str:
     return s if k == 0 else f"{s}-{k}"
 
 
-def to_url(href: str, report_dir: Path, ref: str) -> str:
+def to_url(href: str, report_dir: Path, ref: str, doc: Path = REPORT) -> str:
     if re.match(r"^[a-z][a-z0-9+.-]*:", href, re.I) or href.startswith("#"):
         return href
     path, _, anchor = href.partition("#")
     full = (report_dir / path).resolve()
-    if full == REPORT.resolve():
+    if full == doc.resolve():
         return f"#{anchor}" if anchor else "#"
     rel = full.relative_to(ROOT).as_posix()
     kind = "tree" if full.is_dir() else "blob"
     return f"{REPO_URL}/{kind}/{ref}/{quote(rel)}" + (f"#{anchor}" if anchor else "")
 
 
-def html(text: str, ref: str) -> str:
+def html(text: str, ref: str, doc: Path = REPORT) -> str:
     md = MarkdownIt("commonmark", {"html": True}).enable(["table", "strikethrough"])
     tokens = md.parse(text)
     seen: dict[str, int] = {}
@@ -220,14 +221,14 @@ def html(text: str, ref: str) -> str:
         if tok.type == "inline":
             for child in tok.children or []:
                 if child.type == "link_open":
-                    child.attrSet("href", to_url(child.attrGet("href"), REPORT.parent, ref))
+                    child.attrSet("href", to_url(child.attrGet("href"), doc.parent, ref, doc))
                 elif child.type == "image":
                     src = child.attrGet("src")
                     if not re.match(r"^[a-z]+:", src):
-                        child.attrSet("src", (REPORT.parent / src).resolve().as_uri())
+                        child.attrSet("src", (doc.parent / src).resolve().as_uri())
     body = md.renderer.render(tokens, md.options, {})
     body = re.sub(r'(<img\s[^>]*?src=")(?![a-z]+:)([^"]+)"',
-                  lambda m: m[1] + (REPORT.parent / m[2]).resolve().as_uri() + '"', body)
+                  lambda m: m[1] + (doc.parent / m[2]).resolve().as_uri() + '"', body)
     # Keep IDs such as FAQ-01, RC-S1 or BK-0008 on one line (text between tags only, never inside an attribute).
     body = re.sub(r">([^<]+)<", lambda m: ">" + re.sub(r"\b([A-Z][A-Z0-9]{0,4}-[A-Z0-9]{2,4})\b",
                                                        r'<span class="id">\1</span>', m[1]) + "<", body)
@@ -264,7 +265,17 @@ def main() -> None:
     parser.add_argument("--check", action="store_true", help="fail if an included block is out of date; no PDF")
     parser.add_argument("--ref", default="main", help="the GitHub branch or tag that links point to")
     parser.add_argument("--html", type=Path, help="also save the full HTML here (to preview it in a browser)")
+    parser.add_argument("--doc", type=Path, help="print this Markdown file instead, to a PDF next to it, in the "
+                        "report's style (no included blocks, number check or page limit)")
     args = parser.parse_args()
+
+    if args.doc:
+        doc = args.doc.resolve()
+        with tempfile.TemporaryDirectory() as t:
+            pages = print_pdf(html(doc.read_text(encoding="utf-8"), args.ref, doc), doc.with_suffix(".pdf"), Path(t),
+                              "doc")
+        print(f"{doc.with_suffix('.pdf').relative_to(ROOT).as_posix()}: {pages} pages")
+        return
 
     text = REPORT.read_text(encoding="utf-8")
     new, stale = refresh(text, REPORT.parent)
