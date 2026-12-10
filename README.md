@@ -5,7 +5,9 @@ ServiceMate is a chat assistant for the helpdesk of a housing society. Everythin
 - **Domain:** apartment society helpdesk (V14).
 - **Special challenge:** 4, an unreliable back-end. Tools fail about 20% of the time. ServiceMate retries after a short wait, stops calling a tool after 3 failures in a row, and tells the resident honestly what happened.
 
-**Repository:** <https://github.com/subhendu-de/ConvAI-Assignment1> (branch `main`). ServiceMate was developed in the folder [`Semester 03/Conv AI/Assignment1`](https://github.com/subhendu-de/WILP-AIML/tree/722c022/Semester%2003/Conv%20AI/Assignment1) of `subhendu-de/WILP-AIML` and copied here at its commit `722c022`, so the commits named in the logs' run headers, in `docs/` and in the report are in that history ([`docs/contribution_matrix.md`](docs/contribution_matrix.md) shows both histories).
+**Repository:** <https://github.com/subhendu-de/ConvAI-Assignment1> (branch `main`); [`docs/contribution_matrix.md`](docs/contribution_matrix.md) links each member's commit in it. The commit hashes in the logs' run headers, in `docs/` and in the report date from before ServiceMate moved to this repository (report Appendix E).
+
+**Demo video:** [Group121.mp4](https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025aa05132_wilp_bits-pilani_ac_in/IQAd2H5WjgxdRKKUd0OSKYVcAQVo4L91qL1q-HMCmJ7OPbg?e=dJYNww) (Microsoft Stream).
 
 ## Layout
 
@@ -238,7 +240,7 @@ python scripts/log_provenance.py    # docs/log_provenance.md: each log and the c
 python scripts/build_report.py      # needs Chrome or Edge; prints the page count and the number check
 ```
 
-`build_report.py` copies the appendix sections from the evidence files into `report.md` (between `<!-- include -->` markers), lists every number of the main body that is not in an evidence file, and fails if the main body is longer than 10 pages. Links in the PDF point to the files on the `main` branch of the GitHub repository (`--ref` changes the branch or tag). `log_provenance.py` looks the run headers up in the git history of the repository it runs in; the commits they name are in the development history (top of this README), so run it from that folder in a clone of WILP-AIML, where `docs/log_provenance.md` was generated.
+`build_report.py` copies the appendix sections from the evidence files into `report.md` (between `<!-- include -->` markers), lists every number of the main body that is not in an evidence file, and fails if the main body is longer than 10 pages. Links in the PDF point to the files on the `main` branch of the GitHub repository (`--ref` changes the branch or tag). `log_provenance.py` looks the run headers up in the git history of the repository it runs in; their commits predate this repository (top of this README), so `docs/log_provenance.md` was generated in the earlier history, and running the script here does not reproduce it.
 
 The BITS Prayogshala check (report Appendices A, F and G.9) ran in a GPU lab session on the final code, with the lab's CUDA build of torch; each scenario is its own program run, and RC-S2 continues RC-S1's runtime in a new process:
 
@@ -273,13 +275,14 @@ An examiner-style review listed issues SM-01 to SM-24. What was done for each, i
 | SM-20: reproducibility | Every log mapped to its commit | [`docs/log_provenance.md`](docs/log_provenance.md) |
 | SM-21 to SM-24: model and cost | Explicit device; the 46 core cases on a BITS Prayogshala GPU next to the CPU run (SM-22); cache workloads; cost from the final logs | [`.env.example`](.env.example), [`docs/task5_gpu_evidence.md`](docs/task5_gpu_evidence.md), [`docs/task5_cache_workload.md`](docs/task5_cache_workload.md), [`docs/task7_evidence.md`](docs/task7_evidence.md) |
 | SM-04: Prayogshala | In a Prayogshala GPU lab session on the final code: the test-data validator, the unit tests, and the three required scenarios with the model on the GPU; the reported runs stay local | report Appendices A and F, `logs/prayogshala_runs.jsonl`, [`docs/figures/prayogshala/`](docs/figures/prayogshala/) |
-| SM-06 to SM-09: submission | Demo plan and contribution-matrix inputs prepared; the rest is for the team (below) | [`docs/demo_plan.md`](docs/demo_plan.md), [`docs/contribution_matrix.md`](docs/contribution_matrix.md) |
+| SM-06 to SM-09: submission | Demo video recorded and linked on the report's first page; contribution matrix filled in (report Table 9.1) except the review links; the rest is for the team (below) | [`docs/demo_plan.md`](docs/demo_plan.md), [`docs/contribution_matrix.md`](docs/contribution_matrix.md) |
 
 ## Submission checklist (team)
 
 - [ ] Checklist SM-02: Biswarup Nandi and Subhendu De each score the 46 replies in their own sheet (`docs/task7_human_ratings/biswarup_nandi.csv`, `subhendu_de.csv`): four scores from 1 to 5 per row and a reason for any score below 5, from the rubric ([`docs/task7_quality_failures.md`](docs/task7_quality_failures.md#the-rubric)) and the packet with the same item ID ([`docs/task7_rating_packets.md`](docs/task7_rating_packets.md)), without looking at the other's sheet or the AI raters' scores until both are done; save as CSV UTF-8 and commit it from your own account. Then run `python scripts/task7_report.py` and `python scripts/build_report.py`, and update the report's text on the raters (sections 7(a) and 8, and SM-02 in Table G.1).
-- [ ] Contribution matrix (report section 9, Table 9.1): each row links the member's own commit in this repository ([`docs/contribution_matrix.md`](docs/contribution_matrix.md)); still to add: each member's review link and the timestamps of the final recording. No commit is attributed to anyone who did not make it.
-- [ ] Record the demo video ([`docs/demo_plan.md`](docs/demo_plan.md)), give faculty access, put its Microsoft Stream link on the report's first page and the timestamps in the matrix.
+- [ ] Contribution matrix (report section 9, Table 9.1): each row links the member's own commit in this repository and gives their share of the video ([`docs/contribution_matrix.md`](docs/contribution_matrix.md)); still to add: each member's review link. No commit is attributed to anyone who did not make it.
+- [x] Record the demo video ([`docs/demo_plan.md`](docs/demo_plan.md)) and put its link, [Group121.mp4](https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025aa05132_wilp_bits-pilani_ac_in/IQAd2H5WjgxdRKKUd0OSKYVcAQVo4L91qL1q-HMCmJ7OPbg?e=dJYNww), on the report's first page.
+- [ ] Give faculty access to the video and check that the link opens for someone outside the team.
 - [ ] Add each member's own use of AI to the AI-assistance statement (report section 9, which states Copilot's part from the session history) and check the names and BITS IDs on the first page.
 - [x] Capture BITS Prayogshala screenshots into `docs/figures/prayogshala/` (report Appendix F: the lab session, the environment, the validator and the unit tests; Appendix A, Figures A.2 to A.4: the three required scenarios on the lab's GPU).
 - [ ] Commit and push the final state to `main` of <https://github.com/subhendu-de/ConvAI-Assignment1>, give faculty access to the repository, run `python scripts/build_report.py` once more (its links point to `main`; to pin them to a tag, push the tag and add `--ref <tag>`) and upload `<BITS_ID>_V14_MP1.zip` with `report.pdf` and a copy of the repository at that commit.

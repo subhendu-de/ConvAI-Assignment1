@@ -13,7 +13,7 @@
 |---|---|
 | **Variant calculation** | All four members above are group 121. The brief's variant table (section 5.3) starts at group 108 = V01 and runs in order, so V = 121 − 107 = **14**. Domain = ⌈14 ÷ 5⌉ = **3, apartment society helpdesk**; special challenge = ((14 − 1) mod 5) + 1 = **4, unreliable back-end**: the table's row "121, V14, Apartment society helpdesk, 4. Unreliable back-end". |
 | **GitHub repository** | <https://github.com/subhendu-de/ConvAI-Assignment1/tree/main> (development history: Appendix E) |
-| **Demo video** | ⟨Microsoft Stream link, with faculty access⟩ |
+| **Demo video** | [Group121.mp4](https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025aa05132_wilp_bits-pilani_ac_in/IQAd2H5WjgxdRKKUd0OSKYVcAQVo4L91qL1q-HMCmJ7OPbg?e=dJYNww) (Microsoft Stream) |
 | **Submitted log** | [`logs/final_p1_runs.jsonl`](../../logs/final_p1_runs.jsonl): the final end-to-end run, unedited (section 7) |
 
 | Task | Results at a glance (every number from the logs) |
@@ -405,12 +405,12 @@ Appendix A quotes the console output of nine scenarios, the eight that the test 
 
 | Member, BITS ID | Part owned: code; testing; review | Files or functions | Commits or PRs | Video |
 |---|---|---|---|---|
-| Biswarup Nandi, 2025AA05115 | Understanding and prompts (Task 2); NLU evaluation; reviews Tamojit Bose | `nlu.py`, `prompts/`, `task2_*.py` | [`6bd0a61`](https://github.com/subhendu-de/ConvAI-Assignment1/commit/6bd0a61) | ⟨mm:ss-mm:ss⟩ |
-| Tamojit Bose, 2025AA05684 | Tools and ReAct (Task 3(a)-(c)); ReAct vs baseline; reviews Debashish Ghosh | `tools.py`, `agent.py`, `baseline.py`, `claims.py` | [`b6c2ac5`](https://github.com/subhendu-de/ConvAI-Assignment1/commit/b6c2ac5) (PR [#4](https://github.com/subhendu-de/ConvAI-Assignment1/pull/4)) | ⟨mm:ss-mm:ss⟩ |
-| Debashish Ghosh, 2025AA05806 | State, memory, privacy, budget (Task 4); journey and PII scan; reviews Subhendu De | `state.py`, `memory.py`, `short_term.py`, `context.py` | [`638ee53`](https://github.com/subhendu-de/ConvAI-Assignment1/commit/638ee53) (PR [#2](https://github.com/subhendu-de/ConvAI-Assignment1/pull/2)) | ⟨mm:ss-mm:ss⟩ |
-| Subhendu De, 2025AA05132 | Reliability, models, cost (Tasks 3(d), 5, 6); E6.1, E6.2; reviews Biswarup Nandi | `reliability.py`, `follow_up.py`, `llm.py`, `task5_*.py`, `task6_*.py` | [`0f5a135`](https://github.com/subhendu-de/ConvAI-Assignment1/commit/0f5a135) | ⟨mm:ss-mm:ss⟩ |
+| Biswarup Nandi, 2025AA05115 | Understanding and prompts (Task 2); NLU evaluation; reviews Tamojit Bose | `nlu.py`, `prompts/`, `task2_*.py` | [`6bd0a61`](https://github.com/subhendu-de/ConvAI-Assignment1/commit/6bd0a61) | 00:00-03:36 |
+| Tamojit Bose, 2025AA05684 | Tools and ReAct (Task 3(a)-(c)); ReAct vs baseline; reviews Debashish Ghosh | `tools.py`, `agent.py`, `baseline.py`, `claims.py` | [`b6c2ac5`](https://github.com/subhendu-de/ConvAI-Assignment1/commit/b6c2ac5) (PR [#4](https://github.com/subhendu-de/ConvAI-Assignment1/pull/4)) | 03:36-07:22 |
+| Debashish Ghosh, 2025AA05806 | State, memory, privacy, budget (Task 4); journey and PII scan; reviews Subhendu De | `state.py`, `memory.py`, `short_term.py`, `context.py` | [`638ee53`](https://github.com/subhendu-de/ConvAI-Assignment1/commit/638ee53) (PR [#2](https://github.com/subhendu-de/ConvAI-Assignment1/pull/2)) | 07:22-09:55 |
+| Subhendu De, 2025AA05132 | Reliability, models, cost (Tasks 3(d), 5, 6); E6.1, E6.2; reviews Biswarup Nandi | `reliability.py`, `follow_up.py`, `llm.py`, `task5_*.py`, `task6_*.py` | [`0f5a135`](https://github.com/subhendu-de/ConvAI-Assignment1/commit/0f5a135) | 09:55-12:53 |
 
-*Table 9.1. Contribution matrix: each member's own commit in the GitHub repository; in the development history (Appendix E) Subhendu De made every commit. Design, test plan and report are shared. ⟨To add: review links and the video timestamps.⟩*
+*Table 9.1. Contribution matrix: each member's own commit in the GitHub repository; in the development history (Appendix E) Subhendu De made every commit. Design, test plan and report are shared. ⟨To add: review links.⟩*
 
 **AI assistance.** GitHub Copilot, an AI coding assistant in VS Code, was used substantially throughout: at the team leader's request it wrote the test plan, the test data and the code, prompts and write-ups of Tasks 1 to 6, ran the evaluations, the final runs and the Prayogshala runs, drafted this report, and judged the `must_include` facts by the rules in `docs/*_must_include.json`; both 7(a) raters are AI. ⟨Team: add each member's own use of AI.⟩ Its numbers come from the script-built evidence files, checked by `build_report.py`. Every member must be able to explain and reproduce the work they claim.
 
@@ -1218,10 +1218,10 @@ After Task 7, an examiner-style checklist of 24 issues (SM-01 to SM-24) reviewed
 | SM-03 Failure analysis with final evidence | F6 fixed, with log lines before and after; F9, found by the final regression, fixed | Table 7.3, Appendix D | Closed |
 | SM-04 Prayogshala proof | In a Prayogshala GPU lab session (NVIDIA A40), on the final runs' code: the test-data validator, the 178 unit tests, the three required scenarios with the model on the GPU (`logs/prayogshala_runs.jsonl`) and the 46 core cases (`logs/prayogshala_p0_runs.jsonl`); seven unedited screenshots. The reported runs stay on the two local machines | Appendices A, F and G.9 | Closed |
 | SM-05 Evidence scenarios | Console output of the final run for confirmation, failure recovery and memory after a restart, with case IDs and `file:line` | Appendix A | Closed |
-| SM-06 Demo video | A recording plan | `docs/demo_plan.md` | Open (team) |
-| SM-07 Contribution matrix | Table 9.1 with each member's part, files and own commit in the GitHub repository; the inputs from both git histories | Section 9, `docs/contribution_matrix.md` | In progress (review links, video timestamps) |
+| SM-06 Demo video | Recorded from the recording plan, 12:53 long: [Group121.mp4](https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025aa05132_wilp_bits-pilani_ac_in/IQAd2H5WjgxdRKKUd0OSKYVcAQVo4L91qL1q-HMCmJ7OPbg?e=dJYNww) | Page 1, `docs/demo_plan.md` | Closed |
+| SM-07 Contribution matrix | Table 9.1 with each member's part, files, own commit in the GitHub repository and share of the video; the inputs from both git histories | Section 9, `docs/contribution_matrix.md` | In progress (review links) |
 | SM-08 GitHub and submission | The variant calculation, with the four BITS IDs, and the repository link are on page 1; faculty access and the ZIP are the team's | Page 1, README | Open (team) |
-| SM-09 AI disclosure and packaging | Section 9 states Copilot's part in every task; no credentials in the repository (a Word lock file committed by mistake was removed, and Office lock files are ignored); unedited logs, `requirements.txt` and the commands (Appendix E) | Section 9, Appendix E | In progress (each member's own AI use, ZIP, video link) |
+| SM-09 AI disclosure and packaging | Section 9 states Copilot's part in every task; no credentials in the repository (a Word lock file committed by mistake was removed, and Office lock files are ignored); unedited logs, `requirements.txt` and the commands (Appendix E) | Section 9, Appendix E | In progress (each member's own AI use, ZIP) |
 | SM-10 Another flat's booking as "yours" | `NOT_YOUR_RECORD` guard; the finding "not under your flat"; the resident's own bookings listed | G.2; BR-04 in Appendix B | Closed |
 | SM-11 A wrong visit date | The next visit from the tool result; `STALE_VISIT` guard | G.2; FT-07 | Closed |
 | SM-12 A wrong cancellation rule | The cancel-by time from rule R4 in every booking result; `CANCEL_RULE` guard; unit tests at the cut-off | G.2; FT-09, RC-S4 | Closed |

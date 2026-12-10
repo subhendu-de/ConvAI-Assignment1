@@ -1,6 +1,6 @@
 # Demo video plan (Task 8)
 
-A plan for the one 12-20 minute video the brief asks for (Microsoft Stream, with faculty access; the link goes on the report's first page). It follows the brief: the video starts with the application launching, then shows the scenarios of the evidence appendix (report Appendix A, Task 7(c)) across the recording, and each of the four students gets an equal share in which they
+A plan for the one 12-20 minute video the brief asks for (Microsoft Stream, with faculty access; the link goes on the report's first page). The recording is [Group121.mp4](https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025aa05132_wilp_bits-pilani_ac_in/IQAd2H5WjgxdRKKUd0OSKYVcAQVo4L91qL1q-HMCmJ7OPbg?e=dJYNww). It follows the brief: the video starts with the application launching, then shows the scenarios of the evidence appendix (report Appendix A, Task 7(c)) across the recording, and each of the four students gets an equal share in which they
 
 1. point to their own commits or pull requests in the GitHub repository,
 2. explain one design decision they made,
@@ -9,7 +9,9 @@ A plan for the one 12-20 minute video the brief asks for (Microsoft Stream, with
 
 Each student is marked on their own share and on their row of the contribution matrix (report section 9), so the allocation below is a proposal: **every student shows only work they did and can explain**, and the team fills in names, commits and timestamps from what each actually did. The contribution matrix and this plan must agree.
 
-## Timing (16 minutes)
+## Timing
+
+The recording runs 12:53, with the four shares one after the other: Biswarup Nandi 00:00-03:36, Tamojit Bose 03:36-07:22, Debashish Ghosh 07:22-09:55 and Subhendu De 09:55-12:53, as in the contribution matrix (report Table 9.1). The plan, for 16 minutes, was:
 
 | Time | Who | What |
 |---|---|---|
@@ -37,15 +39,3 @@ The scenarios are those of Appendix A, so the video and the report show the same
 | Model comparison and cost (Task 5) | `python scripts/task5_report.py` (reads the logs; no model run) and the cost table of report section 5 | Models and cost (Task 5) |
 
 On the CPU of the reported runs a turn takes about a minute, so record the runs beforehand and cut the waiting, or show the console output of the reported runs (`logs/task7_final_console.txt`) next to a short live run. Say so in the video if a run is pre-recorded.
-
-## What each share needs (checklist)
-
-- [ ] The student's commits or pull requests open in GitHub ([the repository](https://github.com/subhendu-de/ConvAI-Assignment1), branch `main`), with the files they changed.
-- [ ] One design decision they made and the alternative they rejected (the task write-ups in `docs/` name them).
-- [ ] Their component or its test running, live or from the recording: a scenario above, or its unit tests, for example `python -m pytest tests -q -k memory` or `-k cutoff`.
-- [ ] One technical problem they solved, with the log line or test that shows the fix (report 7(b), Table 7.3, and Appendix D list the failures and their proofs).
-- [ ] The timestamps of the share, copied into the contribution matrix.
-
-## If the demo is recorded on BITS Prayogshala
-
-The reported runs were made on local machines (report Appendix F). If the team records part of the demo, or repeats the unit tests and one case, on Prayogshala, capture: the Prayogshala window with the environment name; `python --version` and `pip list | grep -E "torch|transformers"`; the GPU or CPU (`nvidia-smi` or `lscpu`); `python -m pytest tests -q`; and one case run with `SM_LLM_DEVICE=auto` (the run header then records the device the model actually ran on). Keep credentials out of the screenshots and save them in `docs/figures/prayogshala/`.
