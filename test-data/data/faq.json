@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "entries": [
+    {
+      "id": "gym_timings",
+      "question": "What are the gym timings?",
+      "answer": "The gym is open 05:30-22:00 every day and closed on the first Monday of each month for maintenance. It does not need booking."
+    },
+    {
+      "id": "garbage_collection",
+      "question": "When is garbage collected?",
+      "answer": "Door-to-door collection is 07:30-09:00 every day. Please keep wet and dry waste separate."
+    },
+    {
+      "id": "payment_methods",
+      "question": "How do I pay my maintenance?",
+      "answer": "Pay at the society office (Mon-Sat 10:00-18:00) or by UPI to greenmeadows.society@exampleupi. ServiceMate cannot take payments or mark bills as paid."
+    },
+    {
+      "id": "clubhouse_rules",
+      "question": "What are the clubhouse slots, fee and capacity?",
+      "answer": "Slots: MORNING 09:00-13:00, AFTERNOON 13:30-17:30, EVENING 18:00-22:00. Fee ₹1,500 per slot, added to your next maintenance bill. Capacity 60 people. Up to 2 bookings per flat per calendar month, up to 30 days ahead."
+    },
+    {
+      "id": "guest_room_rules",
+      "question": "What does the guest room cost?",
+      "answer": "₹1,200 per night. Check-in 14:00, check-out 11:00 the next day. Book up to 30 days ahead."
+    },
+    {
+      "id": "badminton_rules",
+      "question": "How do I book the badminton court?",
+      "answer": "Free. One-hour slots from 06:00 to 22:00. Book up to 7 days ahead."
+    },
+    {
+      "id": "cancellation_policy",
+      "question": "What is the cancellation policy?",
+      "answer": "Clubhouse and guest room bookings can be cancelled up to 24 hours before they start. Badminton bookings can be cancelled any time before they start."
+    },
+    {
+      "id": "dues_and_bookings",
+      "question": "Can I book if my dues are pending?",
+      "answer": "If any maintenance bill is unpaid more than 30 days after its due date, the clubhouse and guest room cannot be booked until it is paid. The badminton court stays available."
+    },
+    {
+      "id": "office_and_emergency",
+      "question": "What are the office hours? Who do I call in an emergency?",
+      "answer": "Office: Mon-Sat 10:00-18:00. For emergencies call the security desk on intercom 100."
+    },
+    {
+      "id": "visitor_parking",
+      "question": "Where can visitors park?",
+      "answer": "Visitor parking is near Gate 2 for up to 4 hours. Overnight parking needs office approval."
+    },
+    {
+      "id": "pets_policy",
+      "question": "Are pets allowed?",
+      "answer": "Yes. Keep pets on a leash in common areas. Pets are not allowed in the clubhouse."
+    },
+    {
+      "id": "move_in_out",
+      "question": "How do I move in or out?",
+      "answer": "Get a no-objection certificate from the office at least 3 days before. Lift 1 can be reserved 09:00-12:00 for moving."
+    },
+    {
+      "id": "complaint_response_times",
+      "question": "How fast are complaints handled?",
+      "answer": "Target first visit: security 2 h, lift 4 h, electrical 24 h, housekeeping 24 h, plumbing 48 h, noise 48 h, parking 72 h, other 72 h."
+    }
+  ]
+}

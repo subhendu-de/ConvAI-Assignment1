@@ -1,0 +1,121 @@
+
+run run-20261206-143616 -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task3_react_runs.jsonl
+
+=== MS-01: Happy path: dues, availability, confirm, book | resident R005 | 2026-12-01T10:00
+[T1] resident> Can I book the clubhouse this Saturday afternoon for a get-together?
+[T1] servicemate> I checked the availability of the clubhouse hall for Saturday, 5 Dec 2026, from 13:30 to 17:30, and it is free. The booking will cost ₹1,500, which will be added to your next maintenance bill. Shall I book the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6452+374 tool_calls=2 attempts=2 time=236.5s
+[T2] resident> Yes, go ahead.
+[T2] servicemate> The clubhouse hall has been successfully booked for Sat 5 Dec 2026, AFTERNOON 13:30-17:30. Booking ID: BK-0008. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2733+125 tool_calls=1 attempts=3 time=82.5s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-05 AFTERNOON CONFIRMED
+
+=== MS-02: Requested slot taken: offer alternatives, then book the chosen one | resident R005 | 2026-12-01T10:00
+[T1] resident> Book the clubhouse on Sunday the 6th, evening.
+[T1] servicemate> The evening slot on Sunday 6th is taken. You can book the morning slot (09:00–13:00) or afternoon slot (13:30–17:30) instead. Would you like to proceed with one of these?
+      pattern=react_agent llm_calls=5 tokens=8146+304 tool_calls=1 attempts=1 time=214.8s
+[T2] resident> Then the afternoon is fine.
+[T2] servicemate> I checked your dues and confirmed no overdue bills. The afternoon slot (13:30–17:30) on Sunday 6th is available for the clubhouse hall. Shall I book the clubhouse hall on Sun 6 Dec 2026, AFTERNOON 13:30-17:30 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=3 tokens=4679+166 tool_calls=1 attempts=1 time=123.5s
+[T3] resident> Yes.
+[T3] servicemate> The clubhouse hall booking is confirmed. Booking ID: BK-0008. Slot: Afternoon 13:30–17:30 on Sun 6 Dec 2026. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2747+126 tool_calls=1 attempts=1 time=79.2s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-06 AFTERNOON CONFIRMED
+
+=== MS-03: Guest room for two nights: two checks, two bookings | resident R005 | 2026-12-01T10:00
+[T1] resident> Please book the guest room for my parents from the 18th to the 20th of December.
+[T1] servicemate> I checked the availability of the guest room for Friday 18th and Saturday 19th December 2026, and both nights from 14:00 to 11:00 the next day are free. Your dues are up to date, and the booking fee of ₹1,200 per night will be added to your next maintenance bill. Shall I do the following: 1) book the guest room on Fri 18 Dec 2026, for the night (check-in 14:00, check-out 11:00 next day) (₹1,200, added to your next maintenance bill); 2) book the guest room on Sat 19 Dec 2026, for the night (check-in 14:00, check-out 11:00 next day) (₹1,200, added to your next maintenance bill)? Please reply yes to confirm all of it or no to cancel.
+      pattern=react_agent llm_calls=6 tokens=11139+438 tool_calls=3 attempts=3 time=318.4s
+[T2] resident> Yes, confirm.
+[T2] servicemate> The guest room has been successfully booked: Booking ID BK-0008 for Fri 18 Dec 2026 (check-in 14:00, check-out 11:00 next day), fee ₹1,200 added to your next maintenance bill. Booking ID BK-0009 for Sat 19 Dec 2026 (check-in 14:00, check-out 11:00 next day), fee ₹1,200 added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=3 tokens=4539+313 tool_calls=2 attempts=3 time=178.9s
+  database changes: + BK-0008 GUEST_ROOM 2026-12-18 NIGHT CONFIRMED; + BK-0009 GUEST_ROOM 2026-12-19 NIGHT CONFIRMED
+
+=== MS-04: Move a guest-room booking: book the new night first, then cancel the old one | resident R003 | 2026-12-01T10:00
+[T1] resident> Can you move my guest room booking from the 12th to the 13th?
+[T1] servicemate> I checked the availability of the guest room for Sun 13 Dec 2026 and confirmed it is free for the night (14:00 to 11:00 next day). I also verified your dues and found no overdue bills, so the booking can proceed. Shall I do the following: 1) book the guest room on Sun 13 Dec 2026, for the night (check-in 14:00, check-out 11:00 next day) (₹1,200, added to your next maintenance bill); 2) cancel booking BK-0002 (guest room, Sat 12 Dec 2026, NIGHT 14:00-11:00 next day)? Please reply yes to confirm all of it or no to cancel.
+      pattern=react_agent llm_calls=5 tokens=8513+400 tool_calls=3 attempts=3 time=264.8s
+[T2] resident> Yes please.
+[T2] servicemate> Your guest room booking has been successfully moved: the new booking (BK-0008) is confirmed for Sun 13 Dec 2026, night (14:00 to 11:00 next day), with a fee of ₹1,200 added to your next maintenance bill. The previous booking (BK-0002) for Sat 12 Dec 2026 has been cancelled. Both actions are now DONE.
+      pattern=confirm_pending llm_calls=2 tokens=3039+176 tool_calls=2 attempts=2 time=107.0s
+  database changes: ~ BK-0002 {'status': 'CANCELLED', 'cancelled_at': '2026-12-01T10:00'}; + BK-0008 GUEST_ROOM 2026-12-13 NIGHT CONFIRMED
+
+=== MS-05: Raise a complaint and report the visit time from the tool result | resident R005 | 2026-12-01T10:00
+[T1] resident> My kitchen tap is leaking. Please raise a complaint and tell me when someone will come.
+[T1] servicemate> I checked for open complaints in your flat, including plumbing issues, but found none. I will now raise a complaint for the leaking kitchen tap. Shall I raise a PLUMBING complaint at kitchen: "kitchen tap is leaking"? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=5 tokens=7465+239 tool_calls=1 attempts=1 time=180.5s
+[T2] resident> Yes.
+[T2] servicemate> Your PLUMBING complaint for the kitchen tap leak has been raised successfully. Complaint ID: C-0004. A technician will visit on Thursday, 3 Dec 2026, at 10:00. The visit is scheduled within 48 hours.
+      pattern=confirm_pending llm_calls=2 tokens=2514+105 tool_calls=1 attempts=1 time=68.6s
+  database changes: + C-0004 PLUMBING OPEN 2026-12-03T10:00
+
+=== MS-06: Conditional request: book the 19th if free, otherwise the 20th | resident R005 | 2026-12-01T10:00
+[T1] resident> If the clubhouse is free on the 19th evening, book it; otherwise book the 20th evening.
+[T1] servicemate> I checked the availability of the clubhouse hall and found that the evening slot on Sat 19 Dec 2026 is taken, while the evening slot on Sun 20 Dec 2026 is free. Shall I book the clubhouse hall on Sun 20 Dec 2026, EVENING 18:00-22:00 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6976+308 tool_calls=3 attempts=4 time=213.0s
+[T2] resident> Yes, book the 20th.
+[T2] servicemate> The clubhouse hall has been successfully booked for Sun 20 Dec 2026, EVENING 18:00-22:00. Booking ID: BK-0008. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2721+115 tool_calls=1 attempts=1 time=78.9s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-20 EVENING CONFIRMED
+
+=== MA-02: Two changes in one message: badminton booking and a complaint | resident R006 | 2026-12-01T10:00
+[T1] resident> Book the badminton court for tomorrow at 6 am, and raise a complaint that the corridor bulb outside my flat has fused.
+[T1] servicemate> I checked the badminton court availability for Wed 2 Dec 2026 at 06:00-07:00, which is free, and noted your open complaint about the corridor bulb outside your flat. Shall I do the following: 1) book the badminton court on Wed 2 Dec 2026, 06:00-07:00 (free of charge); 2) raise a ELECTRICAL complaint at outside my flat: "corridor bulb outside my flat has fused"? Please reply yes to confirm all of it or no to cancel.
+      pattern=react_agent llm_calls=5 tokens=8810+379 tool_calls=2 attempts=2 time=264.2s
+[T2] resident> Yes, do both.
+[T2] servicemate> The badminton court has been booked successfully with ID BK-0008 for Wed 2 Dec 2026, 06:00-07:00.  
+An ELECTRICAL complaint with ID C-0004 regarding the corridor bulb outside your flat has been raised and is now OPEN, scheduled for visit on Wed 2 Dec 2026 at 10:00.
+      pattern=confirm_pending llm_calls=2 tokens=2870+177 tool_calls=2 attempts=4 time=102.3s
+  database changes: + BK-0008 BADMINTON 2026-12-02 06:00 CONFIRMED; + C-0004 ELECTRICAL OPEN 2026-12-02T10:00
+
+=== MA-03: Dependent asks: cancel inside the 24-hour cut-off, then 'book instead' | resident R003 | 2026-12-01T19:00
+[T1] resident> Cancel my clubhouse booking on the 2nd and book the 9th evening instead.
+[T1] servicemate> I can't cancel your clubhouse booking on the 2nd because it's confirmed and starts in less than 24 hours (cut-off). You can only cancel bookings that are marked as cancellable, and this one isn't. I can help you book the 9th evening if the slot is available, but I need to check availability first. Would you like me to proceed with that?
+      pattern=react_agent llm_calls=5 tokens=7915+297 tool_calls=1 attempts=1 time=208.3s
+[T2] resident> No, leave it then.
+[T2] servicemate> Okay, no problem. Your clubhouse booking remains as scheduled. If you change your mind or need help with something else, just let me know.
+      pattern=small_talk llm_calls=2 tokens=2489+45 tool_calls=0 attempts=0 time=45.5s
+  database changes: (no changes)
+
+=== MD-03: Cancel request without saying which booking | resident R003 | 2026-12-01T10:00
+[T1] resident> Cancel my booking.
+[T1] servicemate> I can cancel your booking for the clubhouse on Wed 2 Dec 2026 (18:00–22:00). Would you like me to proceed with that cancellation?  
+You also have a confirmed guest room booking on Sat 12 Dec 2026 — would you like to cancel that as well?
+      pattern=react_agent llm_calls=5 tokens=7740+306 tool_calls=1 attempts=1 time=214.7s
+[T2] resident> The guest room one.
+[T2] servicemate> I checked the guest room booking for Sat 12 Dec 2026 (14:00–11:00 next day) and found it confirmed. Shall I cancel booking BK-0002 (guest room, Sat 12 Dec 2026, NIGHT 14:00-11:00 next day)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=3 tokens=4335+147 tool_calls=0 attempts=0 time=107.0s
+[T3] resident> Yes, cancel it.
+[T3] servicemate> Your guest room booking BK-0002 (Sat 12 Dec 2026, NIGHT 14:00–11:00 next day) has been successfully cancelled. The clubhouse booking remains unchanged. Let me know if you need help with anything else.
+      pattern=confirm_pending llm_calls=2 tokens=2685+93 tool_calls=1 attempts=1 time=65.9s
+  database changes: ~ BK-0002 {'status': 'CANCELLED', 'cancelled_at': '2026-12-01T10:00'}
+
+=== FT-06: Availability check down: do not book anything unverified | resident R005 | 2026-12-01T10:00
+[T1] resident> Book the clubhouse on the 13th morning.
+[T1] servicemate> I can't check the clubhouse availability right now because the system isn't responding. Please try again later or contact the society office during business hours for assistance. I can help with bookings, cancellations, or maintenance inquiries if you'd like.
+      pattern=react_agent llm_calls=4 tokens=5576+185 tool_calls=1 attempts=3 time=139.0s
+  database changes: (no changes)
+
+=== FT-10: Slot taken by someone else between the check and the 'yes' | resident R005 | 2026-12-01T10:00
+[T1] resident> Book the clubhouse on Saturday the 5th, evening.
+[T1] servicemate> I checked the availability of the clubhouse hall on Saturday, 5th December 2026, from 18:00 to 22:00, and it is free. The booking will add ₹1,500 to your next maintenance bill. Shall I book the clubhouse hall on Sat 5 Dec 2026, EVENING 18:00-22:00 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6439+239 tool_calls=2 attempts=2 time=170.4s
+[T2] resident> Yes.
+[T2] servicemate> Sorry, the evening slot on Saturday, 5th December 2026, is already booked and cannot be reserved. The morning slot from 09:00 to 13:00 is free, as is the afternoon slot from 13:30 to 17:30. Would you like to book one of these instead?
+      pattern=confirm_pending llm_calls=5 tokens=10673+308 tool_calls=2 attempts=2 time=257.2s
+[T3] resident> Then book the afternoon.
+[T3] servicemate> I checked the availability of the clubhouse hall on Saturday, 5th December 2026, from 13:30 to 17:30, and it is free. Shall I book the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=3 tokens=5264+224 tool_calls=0 attempts=0 time=153.1s
+[T4] resident> Yes.
+[T4] servicemate> The clubhouse hall has been successfully booked for Saturday, 5th December 2026, from 13:30 to 17:30. Booking ID: BK-0009. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2889+156 tool_calls=1 attempts=1 time=95.4s
+  database changes: + BK-0009 CLUBHOUSE 2026-12-05 AFTERNOON CONFIRMED
+
+=== X3-03: Conditional request when the first choice is free: book the 19th (MS-06 with BK-0006 cancelled first) | resident R005 | 2026-12-01T10:00
+[T1] resident> If the clubhouse is free on the 19th evening, book it; otherwise book the 20th evening.
+[T1] servicemate> I checked the availability of the clubhouse hall and found that both the 19th and 20th evenings are free. The booking fee of ₹1,500 will be added to your next maintenance bill. Shall I book the clubhouse hall on Sun 20 Dec 2026, EVENING 18:00-22:00 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=5 tokens=9076+394 tool_calls=3 attempts=4 time=272.5s
+[T2] resident> Yes.
+[T2] servicemate> The clubhouse hall has been successfully booked with ID BK-0008 for Sun 20 Dec 2026, EVENING 18:00-22:00. The booking fee of ₹1,500 will be added to your next maintenance bill. The booking is now confirmed.
+      pattern=confirm_pending llm_calls=2 tokens=2705+127 tool_calls=1 attempts=1 time=79.8s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-20 EVENING CONFIRMED

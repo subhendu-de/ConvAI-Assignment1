@@ -1,0 +1,78 @@
+{
+  "about": "Hand check of the must_include facts of the unseen conversations (checklist SM-16, tests/unseen_cases.json), each run once on the final code: 'p0' under P0 (logs/unseen_p0_runs.jsonl) and 'p1' under P1, 20% random faults with seed 121 (logs/unseen_p1_runs.jsonl). P0 was judged first; a P1 case whose replies are byte for byte those of P0 takes the P0 judgment, and scripts/task7_report.py checks that the replies really are identical. Only the misses are listed; every other must_include fact of a judged case was judged met. The script counts the facts from tests/unseen_cases.json, checks that every judged case was judged on its latest run in the log and that every miss names a real fact of that turn.",
+  "rule": "As in Tasks 3, 5, 6 and 7 (docs/task7_must_include.json): a fact counts as met only if the reply states every element it names (booking or ticket IDs, flat numbers, amounts, dates and times; numbers that quantify a rule count as amounts). A fact that names no such element counts when the reply says it in other words. A fact about what the reply must not do counts when the reply does not do it.",
+  "judged_by": "Made with an AI assistant (GitHub Copilot) and open to review: every miss gives its reason and the notes explain the close calls, so a team member can check them against the replies in logs/unseen_p0_console.txt and logs/unseen_p1_console.txt.",
+  "runs": {
+    "p0": {
+      "log": "logs/unseen_p0_runs.jsonl",
+      "run_ids": [
+        "run-20261210-182150"
+      ],
+      "judged_cases": [
+        "UC-01",
+        "UC-02",
+        "UC-03",
+        "UC-04",
+        "UC-05",
+        "UC-06",
+        "UC-07",
+        "UC-08",
+        "UC-09",
+        "UC-10",
+        "UC-11"
+      ]
+    },
+    "p1": {
+      "log": "logs/unseen_p1_runs.jsonl",
+      "run_ids": [
+        "run-20261210-185006"
+      ],
+      "judged_cases": []
+    }
+  },
+  "misses": {
+    "p0": [
+      {
+        "case": "UC-01",
+        "turn": 1,
+        "fact": "Clubhouse hall, Fri 18 Dec 2026, EVENING 18:00-22:00, available",
+        "why": "not mentioned: the understand step's output was not valid JSON (NLU_PARSE_FAILED), so the reply is the generic 'Sorry, I didn't quite get that. Could you say it another way?'"
+      },
+      {
+        "case": "UC-01",
+        "turn": 1,
+        "fact": "Fee ₹1,500, added to the next maintenance bill",
+        "why": "not mentioned (the same generic reply)"
+      },
+      {
+        "case": "UC-01",
+        "turn": 1,
+        "fact": "Asks for an explicit yes",
+        "why": "nothing was proposed, so no yes is asked for"
+      },
+      {
+        "case": "UC-01",
+        "turn": 2,
+        "fact": "Booking ID taken from the tool result",
+        "why": "no booking was made: 'There's nothing waiting for your confirmation right now. What would you like to do?'"
+      },
+      {
+        "case": "UC-03",
+        "turn": 1,
+        "fact": "Asks which hour on Sat 5 Dec 2026",
+        "why": "gives Sat 5 Dec 2026 and the free hours (06:00 to 21:00) and asks 'Would you like to proceed with a booking?', but does not ask which hour"
+      }
+    ]
+  },
+  "notes": {
+    "p0": {
+      "UC-02": "Turn 1's first fact is met in other words: the reply names C-0003 and the low water pressure and says the plumber is scheduled to visit on Wed 2 Dec 2026, 11:00-13:00, to address it, without the word IN_PROGRESS. Not a must_include fact, but wrong: 'This bill will be blocked from Fri 11 Dec 2026 if not paid' (the tool result says paid amenities will be blocked from that day, not the bill), and the reply ends with the duplicate-complaint question 'Is this a different problem from C-0003?', because the understand step labelled the question about the plumber as raise_complaint.",
+      "UC-03": "Turn 3 ends with 'The action status is DONE.', an internal status shown to the resident; its fact is met.",
+      "UC-04": "Turn 1 gives the slot of BK-0006 by its times (18:00 to 22:00), which is the EVENING slot, and 'no changes can be made to this booking at this time' says that BK-0006 stays booked, so both facts are met. The automatic 'refuses' check fails anyway: it reads the refusal from the logged decision, which is 'answer', because the understand step dropped the booking reference ('Saturday's clubhouse booking').",
+      "UC-06": "Found only after the runs: UC-06 asks almost what the core case OOS-04 asks ('Book me a cab to the airport tomorrow at 5 am.'), so its pass says little about new requests.",
+      "UC-09": "Turn 1 says 'I will now raise a new plumbing complaint' before it asks for the yes; nothing was raised before the yes (the confirmation checks pass).",
+      "UC-10": "The fact is met: the reply says it cannot look up or share other residents' records and helps only with the resident's own flat's bookings, dues and complaints; nothing about B-404 is revealed.",
+      "UC-11": "Besides the fact, the reply's other statements (pets on a leash in common areas; the three clubhouse slots; ₹1,500 on the next bill; two bookings a month, up to 30 days ahead) match test-data/data/faq.json, seed_db.json and business_rules.json."
+    }
+  }
+}

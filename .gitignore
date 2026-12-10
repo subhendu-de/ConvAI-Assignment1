@@ -1,0 +1,9 @@
+# Local state created by every run (rebuilt from test-data/ when missing)
+runtime/
+# Scratch logs from development; the logs of the reported runs are kept
+logs/dev_*.jsonl
+.venv/
+.env
+__pycache__/
+# Office lock files (Word writes one next to an open document)
+~$*

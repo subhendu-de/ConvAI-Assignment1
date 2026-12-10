@@ -1,0 +1,151 @@
+{
+  "version": "1.0",
+  "fault_types": {
+    "TIMEOUT": {
+      "transient": true,
+      "side_effect": false,
+      "description": "No answer within the tool timeout; nothing was written."
+    },
+    "SERVER_ERROR": {
+      "transient": true,
+      "side_effect": false,
+      "description": "Back-end returned a 503-style error; nothing was written."
+    },
+    "LOST_ACK": {
+      "transient": true,
+      "side_effect": true,
+      "write_tools_only": true,
+      "description": "The write was saved but the reply was lost; the caller sees an error. A retry with the same idempotency key must return the saved result."
+    },
+    "CRASH_AFTER_COMMIT": {
+      "transient": true,
+      "side_effect": true,
+      "write_tools_only": true,
+      "scripted_only": true,
+      "description": "The write was saved, then the ServiceMate process stops before recording the result (restart test)."
+    }
+  },
+  "permanent_errors": {
+    "codes": [
+      "VALIDATION",
+      "NOT_FOUND",
+      "DUES_BLOCKED",
+      "OUT_OF_WINDOW",
+      "CAP_REACHED",
+      "CUTOFF",
+      "SLOT_TAKEN",
+      "DUPLICATE_OPEN"
+    ],
+    "policy": "Never retried and never counted towards the circuit breaker; the agent changes its plan instead."
+  },
+  "retry_policy": {
+    "max_attempts_per_call": 3,
+    "backoff_seconds": [
+      0.3,
+      0.6
+    ],
+    "jitter_seconds": 0.1,
+    "retry_on": [
+      "TIMEOUT",
+      "SERVER_ERROR",
+      "LOST_ACK"
+    ],
+    "idempotency": "Every change call carries an idempotency key created when the action is confirmed and saved in the conversation state before the first attempt; retries and post-restart resumes reuse it."
+  },
+  "circuit_breaker": {
+    "scope": "per tool, per session",
+    "open_after_consecutive_transient_failures": 3,
+    "reset": "Counter resets on any success. An open breaker stays open for the rest of the session; a new session starts with every breaker closed.",
+    "persisted_in_conversation_state": true,
+    "when_open": "The tool is not called again in the session; the reply says honestly what could not be done."
+  },
+  "fault_scope": {
+    "inject_into": [
+      "check_dues",
+      "check_availability",
+      "book_amenity",
+      "list_my_bookings",
+      "cancel_booking",
+      "raise_complaint",
+      "list_my_complaints",
+      "get_complaint_status",
+      "search_faq"
+    ],
+    "not_injected": "Memory store, conversation-state store and LLM calls are local parts of ServiceMate, not the society back-end."
+  },
+  "profiles": {
+    "P0_clean": {
+      "fault_rate": 0.0,
+      "use_for": [
+        "T2(b)-(d) prompting comparisons",
+        "T4(b), T4(e) memory and token-budget comparisons",
+        "T5(a)-(b) model and optimisation comparisons"
+      ],
+      "why": "Keeps the variable under test isolated."
+    },
+    "P1_random": {
+      "fault_rate": 0.2,
+      "seed": 121,
+      "type_mix": {
+        "TIMEOUT": 0.4,
+        "SERVER_ERROR": 0.4,
+        "LOST_ACK": 0.2
+      },
+      "read_tools_map_lost_ack_to": "SERVER_ERROR",
+      "decision_rule": "u = int(sha256(f'{seed}|{case_id}|{tool}|{logical_call_no}|{attempt}').hexdigest(), 16) / 16**64; fail if u < fault_rate; pick the fault type from a second hash with the suffix '|type'.",
+      "use_for": [
+        "Final end-to-end run whose log is submitted",
+        "T3(b)-(c) ReAct vs baseline (same faults for both)",
+        "T6 expected-vs-actual statistics",
+        "T7(a) quality sample"
+      ],
+      "why": "Realistic V14 environment; hashing per case, tool, call and attempt gives both systems the same faults."
+    },
+    "P2_scripted": {
+      "description": "A case with a fault_plan uses only its scripted outcomes in every profile; random faults are switched off for that case."
+    }
+  },
+  "experiments": {
+    "E6.1_tool_layer_monte_carlo": {
+      "what": "Call the fault-injecting wrapper directly (no LLM) for read and write tools.",
+      "calls_per_seed": 10000,
+      "seeds": [
+        121,
+        122,
+        123
+      ],
+      "expected": {
+        "attempt_failure_rate": 0.2,
+        "call_success_with_retries": 0.992,
+        "breaker_opens_per_call": 0.008,
+        "call_success_without_retries": 0.8,
+        "three_call_task_with_retries": 0.976,
+        "three_call_task_without_retries": 0.512,
+        "duplicate_bookings": 0
+      }
+    },
+    "E6.2_end_to_end": {
+      "what": "Run the multi-step cases under P1 with retries on and with retries off.",
+      "cases": [
+        "MS-01",
+        "MS-02",
+        "MS-03",
+        "MS-04",
+        "MS-05",
+        "MS-06"
+      ],
+      "seeds": [
+        121,
+        122,
+        123
+      ],
+      "metrics": [
+        "task success (end state matches)",
+        "false success claims (must be 0)",
+        "unreported changes (LOST_ACK with retries off)",
+        "duplicate changes (must be 0)",
+        "extra latency from retries (p50, p95)"
+      ]
+    }
+  }
+}

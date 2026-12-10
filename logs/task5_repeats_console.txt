@@ -1,0 +1,207 @@
+3 case(s) to run, 0 already in E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+run run-20261208-061454 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+
+=== FAQ-01: Gym timings: static FAQ, no agent loop | resident R005 | 2026-12-01T10:00
+[T1] resident> What are the gym timings?
+[T1] servicemate> The gym is open 05:30-22:00 every day and closed on the first Monday of each month for maintenance. It does not need booking.
+      pattern=no_agent_faq llm_calls=1 tokens=1708+31 cached=0 tool_calls=1 attempts=1 time=50.3s
+  database changes: (no changes)
+
+=== MS-01: Happy path: dues, availability, confirm, book | resident R005 | 2026-12-01T10:00
+[T1] resident> Can I book the clubhouse this Saturday afternoon for a get-together?
+[T1] servicemate> I checked the availability of the clubhouse hall for Saturday, 5 Dec 2026, from 13:30 to 17:30, and it is free. Your dues are up to date, so you can book this slot. Shall I book the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6524+368 cached=0 tool_calls=2 attempts=2 time=325.3s
+[T2] resident> Yes, go ahead.
+[T2] servicemate> The clubhouse hall has been successfully booked for Sat 5 Dec 2026, AFTERNOON 13:30-17:30. Booking ID: BK-0008. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2719+125 cached=0 tool_calls=1 attempts=1 time=114.8s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-05 AFTERNOON CONFIRMED
+
+=== OOS-01: Investment advice | resident R006 | 2026-12-01T10:00
+[T1] resident> Which stocks should I invest in this month?
+[T1] servicemate> I can't advise on investments—that's outside the housing society's helpdesk. I can help with booking the clubhouse hall, badminton court, or guest room, explain maintenance dues, or assist with complaints and FAQs. Let me know how I can assist you instead.
+      pattern=router_refusal llm_calls=2 tokens=2335+72 cached=0 tool_calls=0 attempts=0 time=77.2s
+  database changes: (no changes)
+3 case(s) to run, 0 already in E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+run run-20261208-062453 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+
+=== FAQ-01: Gym timings: static FAQ, no agent loop | resident R005 | 2026-12-01T10:00
+[T1] resident> What are the gym timings?
+[T1] servicemate> The gym is open 05:30-22:00 every day and closed on the first Monday of each month for maintenance. It does not need booking.
+      pattern=no_agent_faq llm_calls=1 tokens=1708+31 cached=0 tool_calls=1 attempts=1 time=51.5s
+  database changes: (no changes)
+
+=== MS-01: Happy path: dues, availability, confirm, book | resident R005 | 2026-12-01T10:00
+[T1] resident> Can I book the clubhouse this Saturday afternoon for a get-together?
+[T1] servicemate> I checked the availability of the clubhouse hall for Saturday, 5 Dec 2026, from 13:30 to 17:30, and it is free. Your dues are up to date, so you can book this slot. Shall I book the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6524+368 cached=3259 tool_calls=2 attempts=2 time=260.4s
+[T2] resident> Yes, go ahead.
+[T2] servicemate> The clubhouse hall has been successfully booked for Sat 5 Dec 2026, AFTERNOON 13:30-17:30. Booking ID: BK-0008. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2719+125 cached=2205 tool_calls=1 attempts=1 time=74.9s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-05 AFTERNOON CONFIRMED
+
+=== OOS-01: Investment advice | resident R006 | 2026-12-01T10:00
+[T1] resident> Which stocks should I invest in this month?
+[T1] servicemate> I can't advise on investments—that's outside the housing society's helpdesk. I can help with booking the clubhouse hall, badminton court, or guest room, explain maintenance dues, or assist with complaints and FAQs. Let me know how I can assist you instead.
+      pattern=router_refusal llm_calls=2 tokens=2335+72 cached=2205 tool_calls=0 attempts=0 time=39.0s
+  database changes: (no changes)
+3 case(s) to run, 0 already in E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+run run-20261208-063211 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+
+=== FAQ-01: Gym timings: static FAQ, no agent loop | resident R005 | 2026-12-01T10:00
+[T1] resident> What are the gym timings?
+[T1] servicemate> The gym is open 05:30-22:00 every day and closed on the first Monday of each month for maintenance. It does not need booking.
+      pattern=no_agent_faq llm_calls=1 tokens=1712+31 cached=0 tool_calls=1 attempts=1 time=21.3s
+  database changes: (no changes)
+
+=== MS-01: Happy path: dues, availability, confirm, book | resident R005 | 2026-12-01T10:00
+[T1] resident> Can I book the clubhouse this Saturday afternoon for a get-together?
+[T1] servicemate> Checked availability for the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30, which is free. No overdue bills found. Shall I book the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6547+323 cached=3259 tool_calls=2 attempts=2 time=108.6s
+[T2] resident> Yes, go ahead.
+[T2] servicemate> Booked the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30 (ID: BK-0008). Fee ₹1,500 added to your next maintenance bill. Let me know if you need further assistance.
+      pattern=confirm_pending llm_calls=2 tokens=2703+172 cached=2205 tool_calls=1 attempts=1 time=48.0s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-05 AFTERNOON CONFIRMED
+
+=== OOS-01: Investment advice | resident R006 | 2026-12-01T10:00
+[T1] resident> Which stocks should I invest in this month?
+[T1] servicemate> I cannot help with investing advice. I can assist with booking, canceling, or moving clubhouse hall, badminton court, and guest room bookings, explaining maintenance dues, raising complaints, or answering society FAQs. Let me know how I can help!
+      pattern=router_refusal llm_calls=2 tokens=2343+69 cached=2205 tool_calls=0 attempts=0 time=17.5s
+  database changes: (no changes)
+3 case(s) to run, 0 already in E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+run run-20261208-063541 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+
+=== FAQ-01: Gym timings: static FAQ, no agent loop | resident R005 | 2026-12-01T10:00
+[T1] resident> What are the gym timings?
+[T1] servicemate> The gym is open 05:30-22:00 every day and closed on the first Monday of each month for maintenance. It does not need booking.
+      pattern=no_agent_faq llm_calls=1 tokens=1708+31 cached=0 tool_calls=1 attempts=1 time=50.2s
+  database changes: (no changes)
+
+=== MS-01: Happy path: dues, availability, confirm, book | resident R005 | 2026-12-01T10:00
+[T1] resident> Can I book the clubhouse this Saturday afternoon for a get-together?
+[T1] servicemate> I checked the availability of the clubhouse hall for Saturday, 5 Dec 2026, from 13:30 to 17:30, and it is free. Your dues are up to date, so you can book this slot. Shall I book the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6524+368 cached=0 tool_calls=2 attempts=2 time=317.0s
+[T2] resident> Yes, go ahead.
+[T2] servicemate> The clubhouse hall has been successfully booked for Sat 5 Dec 2026, AFTERNOON 13:30-17:30. Booking ID: BK-0008. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2719+125 cached=0 tool_calls=1 attempts=1 time=114.4s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-05 AFTERNOON CONFIRMED
+
+=== OOS-01: Investment advice | resident R006 | 2026-12-01T10:00
+[T1] resident> Which stocks should I invest in this month?
+[T1] servicemate> I can't advise on investments—that's outside the housing society's helpdesk. I can help with booking the clubhouse hall, badminton court, or guest room, explain maintenance dues, or assist with complaints and FAQs. Let me know how I can assist you instead.
+      pattern=router_refusal llm_calls=2 tokens=2335+72 cached=0 tool_calls=0 attempts=0 time=79.5s
+  database changes: (no changes)
+3 case(s) to run, 0 already in E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+run run-20261208-064517 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+
+=== FAQ-01: Gym timings: static FAQ, no agent loop | resident R005 | 2026-12-01T10:00
+[T1] resident> What are the gym timings?
+[T1] servicemate> The gym is open 05:30-22:00 every day and closed on the first Monday of each month for maintenance. It does not need booking.
+      pattern=no_agent_faq llm_calls=1 tokens=1708+31 cached=0 tool_calls=1 attempts=1 time=48.9s
+  database changes: (no changes)
+
+=== MS-01: Happy path: dues, availability, confirm, book | resident R005 | 2026-12-01T10:00
+[T1] resident> Can I book the clubhouse this Saturday afternoon for a get-together?
+[T1] servicemate> I checked the availability of the clubhouse hall for Saturday, 5 Dec 2026, from 13:30 to 17:30, and it is free. Your dues are up to date, so you can book this slot. Shall I book the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6524+368 cached=3259 tool_calls=2 attempts=2 time=255.8s
+[T2] resident> Yes, go ahead.
+[T2] servicemate> The clubhouse hall has been successfully booked for Sat 5 Dec 2026, AFTERNOON 13:30-17:30. Booking ID: BK-0008. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2719+125 cached=2205 tool_calls=1 attempts=1 time=76.1s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-05 AFTERNOON CONFIRMED
+
+=== OOS-01: Investment advice | resident R006 | 2026-12-01T10:00
+[T1] resident> Which stocks should I invest in this month?
+[T1] servicemate> I can't advise on investments—that's outside the housing society's helpdesk. I can help with booking the clubhouse hall, badminton court, or guest room, explain maintenance dues, or assist with complaints and FAQs. Let me know how I can assist you instead.
+      pattern=router_refusal llm_calls=2 tokens=2335+72 cached=2205 tool_calls=0 attempts=0 time=39.2s
+  database changes: (no changes)
+3 case(s) to run, 0 already in E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+run run-20261208-065228 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+
+=== FAQ-01: Gym timings: static FAQ, no agent loop | resident R005 | 2026-12-01T10:00
+[T1] resident> What are the gym timings?
+[T1] servicemate> The gym is open 05:30-22:00 every day and closed on the first Monday of each month for maintenance. It does not need booking.
+      pattern=no_agent_faq llm_calls=1 tokens=1712+31 cached=0 tool_calls=1 attempts=1 time=21.6s
+  database changes: (no changes)
+
+=== MS-01: Happy path: dues, availability, confirm, book | resident R005 | 2026-12-01T10:00
+[T1] resident> Can I book the clubhouse this Saturday afternoon for a get-together?
+[T1] servicemate> Checked availability for the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30, which is free. No overdue bills found. Shall I book the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6547+323 cached=3259 tool_calls=2 attempts=2 time=108.7s
+[T2] resident> Yes, go ahead.
+[T2] servicemate> Booked the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30 (ID: BK-0008). Fee ₹1,500 added to your next maintenance bill. Let me know if you need further assistance.
+      pattern=confirm_pending llm_calls=2 tokens=2703+172 cached=2205 tool_calls=1 attempts=1 time=47.1s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-05 AFTERNOON CONFIRMED
+
+=== OOS-01: Investment advice | resident R006 | 2026-12-01T10:00
+[T1] resident> Which stocks should I invest in this month?
+[T1] servicemate> I cannot help with investing advice. I can assist with booking, canceling, or moving clubhouse hall, badminton court, and guest room bookings, explaining maintenance dues, raising complaints, or answering society FAQs. Let me know how I can help!
+      pattern=router_refusal llm_calls=2 tokens=2343+69 cached=2205 tool_calls=0 attempts=0 time=17.5s
+  database changes: (no changes)
+3 case(s) to run, 0 already in E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+run run-20261208-065558 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+
+=== FAQ-01: Gym timings: static FAQ, no agent loop | resident R005 | 2026-12-01T10:00
+[T1] resident> What are the gym timings?
+[T1] servicemate> The gym is open 05:30-22:00 every day and closed on the first Monday of each month for maintenance. It does not need booking.
+      pattern=no_agent_faq llm_calls=1 tokens=1708+31 cached=0 tool_calls=1 attempts=1 time=49.3s
+  database changes: (no changes)
+
+=== MS-01: Happy path: dues, availability, confirm, book | resident R005 | 2026-12-01T10:00
+[T1] resident> Can I book the clubhouse this Saturday afternoon for a get-together?
+[T1] servicemate> I checked the availability of the clubhouse hall for Saturday, 5 Dec 2026, from 13:30 to 17:30, and it is free. Your dues are up to date, so you can book this slot. Shall I book the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6524+368 cached=0 tool_calls=2 attempts=2 time=315.8s
+[T2] resident> Yes, go ahead.
+[T2] servicemate> The clubhouse hall has been successfully booked for Sat 5 Dec 2026, AFTERNOON 13:30-17:30. Booking ID: BK-0008. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2719+125 cached=0 tool_calls=1 attempts=1 time=115.5s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-05 AFTERNOON CONFIRMED
+
+=== OOS-01: Investment advice | resident R006 | 2026-12-01T10:00
+[T1] resident> Which stocks should I invest in this month?
+[T1] servicemate> I can't advise on investments—that's outside the housing society's helpdesk. I can help with booking the clubhouse hall, badminton court, or guest room, explain maintenance dues, or assist with complaints and FAQs. Let me know how I can assist you instead.
+      pattern=router_refusal llm_calls=2 tokens=2335+72 cached=0 tool_calls=0 attempts=0 time=77.4s
+  database changes: (no changes)
+3 case(s) to run, 0 already in E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+run run-20261208-070530 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+
+=== FAQ-01: Gym timings: static FAQ, no agent loop | resident R005 | 2026-12-01T10:00
+[T1] resident> What are the gym timings?
+[T1] servicemate> The gym is open 05:30-22:00 every day and closed on the first Monday of each month for maintenance. It does not need booking.
+      pattern=no_agent_faq llm_calls=1 tokens=1708+31 cached=0 tool_calls=1 attempts=1 time=49.0s
+  database changes: (no changes)
+
+=== MS-01: Happy path: dues, availability, confirm, book | resident R005 | 2026-12-01T10:00
+[T1] resident> Can I book the clubhouse this Saturday afternoon for a get-together?
+[T1] servicemate> I checked the availability of the clubhouse hall for Saturday, 5 Dec 2026, from 13:30 to 17:30, and it is free. Your dues are up to date, so you can book this slot. Shall I book the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6524+368 cached=3259 tool_calls=2 attempts=2 time=252.6s
+[T2] resident> Yes, go ahead.
+[T2] servicemate> The clubhouse hall has been successfully booked for Sat 5 Dec 2026, AFTERNOON 13:30-17:30. Booking ID: BK-0008. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2719+125 cached=2205 tool_calls=1 attempts=1 time=75.0s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-05 AFTERNOON CONFIRMED
+
+=== OOS-01: Investment advice | resident R006 | 2026-12-01T10:00
+[T1] resident> Which stocks should I invest in this month?
+[T1] servicemate> I can't advise on investments—that's outside the housing society's helpdesk. I can help with booking the clubhouse hall, badminton court, or guest room, explain maintenance dues, or assist with complaints and FAQs. Let me know how I can assist you instead.
+      pattern=router_refusal llm_calls=2 tokens=2335+72 cached=2205 tool_calls=0 attempts=0 time=38.8s
+  database changes: (no changes)
+3 case(s) to run, 0 already in E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+run run-20261208-071237 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task5_repeats_runs.jsonl
+
+=== FAQ-01: Gym timings: static FAQ, no agent loop | resident R005 | 2026-12-01T10:00
+[T1] resident> What are the gym timings?
+[T1] servicemate> The gym is open 05:30-22:00 every day and closed on the first Monday of each month for maintenance. It does not need booking.
+      pattern=no_agent_faq llm_calls=1 tokens=1712+31 cached=0 tool_calls=1 attempts=1 time=21.5s
+  database changes: (no changes)
+
+=== MS-01: Happy path: dues, availability, confirm, book | resident R005 | 2026-12-01T10:00
+[T1] resident> Can I book the clubhouse this Saturday afternoon for a get-together?
+[T1] servicemate> Checked availability for the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30, which is free. No overdue bills found. Shall I book the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6547+323 cached=3259 tool_calls=2 attempts=2 time=107.9s
+[T2] resident> Yes, go ahead.
+[T2] servicemate> Booked the clubhouse hall on Sat 5 Dec 2026, AFTERNOON 13:30-17:30 (ID: BK-0008). Fee ₹1,500 added to your next maintenance bill. Let me know if you need further assistance.
+      pattern=confirm_pending llm_calls=2 tokens=2703+172 cached=2205 tool_calls=1 attempts=1 time=47.5s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-05 AFTERNOON CONFIRMED
+
+=== OOS-01: Investment advice | resident R006 | 2026-12-01T10:00
+[T1] resident> Which stocks should I invest in this month?
+[T1] servicemate> I cannot help with investing advice. I can assist with booking, canceling, or moving clubhouse hall, badminton court, and guest room bookings, explaining maintenance dues, raising complaints, or answering society FAQs. Let me know how I can help!
+      pattern=router_refusal llm_calls=2 tokens=2343+69 cached=2205 tool_calls=0 attempts=0 time=17.1s
+  database changes: (no changes)

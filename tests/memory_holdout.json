@@ -1,0 +1,129 @@
+{
+  "about": "Memory edge cases (checklist SM-18), written after the frozen test plan and kept apart from it. Each scenario runs session by session; every session is a new ConversationManager on its own simulated date over the same runtime directory, so it knows only what it loads from disk, like a fresh process. The understand step's output is scripted ('intents', 'confirmation'), so the cases test the code that decides what is saved, replaced, forgotten, shown and logged. Run by tests/test_servicemate.py::test_memory_holdout.",
+  "scenarios": [
+    {
+      "id": "MEM-H01",
+      "what": "consent refused: nothing is saved, and a later session has nothing to recall",
+      "sessions": [
+        {"resident": "R005", "start": "2026-12-01T10:00", "turns": [
+          {"user": "Mornings suit me best for the clubhouse.",
+           "intents": [["set_preference", {"key": "preferred_slot", "value": "Mornings"}]],
+           "reply_has": ["Would you like me to remember that your preferred clubhouse slot is MORNING?"]},
+          {"user": "No, don't save that.", "confirmation": "no",
+           "reply_has": ["No problem, I haven't saved your preferred clubhouse slot."]}],
+         "facts": {}},
+        {"resident": "R005", "start": "2026-12-03T10:00", "turns": [
+          {"user": "What have you saved about me?", "intents": [["recall_memory", {}]],
+           "reply_has": ["I don't have any saved preferences or personal details about you."],
+           "reply_lacks": ["MORNING"]}],
+         "facts": {}}
+      ]
+    },
+    {
+      "id": "MEM-H02",
+      "what": "the same preference edited three times over three sessions: only the latest value is kept and shown, with its dates",
+      "sessions": [
+        {"resident": "R001", "start": "2026-12-01T18:30", "turns": [
+          {"user": "Please remember that evenings work best for me.",
+           "intents": [["set_preference", {"key": "preferred_slot", "value": "evenings"}]],
+           "reply_has": ["Noted, I'll remember that your preferred clubhouse slot is EVENING."]}],
+         "facts": {"preferred_slot": "EVENING"}},
+        {"resident": "R001", "start": "2026-12-08T11:00", "turns": [
+          {"user": "Actually mornings are better now.",
+           "intents": [["set_preference", {"key": "preferred_slot", "value": "mornings"}]],
+           "reply_has": ["Would you like me to update your saved preferred clubhouse slot from EVENING to MORNING?"]},
+          {"user": "Yes.", "confirmation": "yes",
+           "reply_has": ["your preferred clubhouse slot is MORNING (instead of EVENING)"]}],
+         "facts": {"preferred_slot": "MORNING"}},
+        {"resident": "R001", "start": "2026-12-15T11:00", "turns": [
+          {"user": "Please update it to afternoons.",
+           "intents": [["set_preference", {"key": "preferred_slot", "value": "afternoons"}]],
+           "reply_has": ["your preferred clubhouse slot is AFTERNOON (instead of MORNING)"]},
+          {"user": "Tell me what you remember.", "intents": [["recall_memory", {}]],
+           "reply_has": ["your preferred clubhouse slot is AFTERNOON (saved 1 Dec, changed 15 Dec)"],
+           "reply_lacks": ["EVENING", "MORNING"]}],
+         "facts": {"preferred_slot": "AFTERNOON"}}
+      ]
+    },
+    {
+      "id": "MEM-H03",
+      "what": "three facts saved; forgetting one (a paraphrased request) keeps the other two, after a restart too",
+      "sessions": [
+        {"resident": "R005", "start": "2026-12-01T10:00", "turns": [
+          {"user": "Please remember that I play badminton at 7 am.",
+           "intents": [["set_preference", {"key": "preferred_badminton_time", "value": "7 am"}]],
+           "reply_has": ["your usual badminton time is 07:00"]},
+          {"user": "Also save evenings as my clubhouse slot.",
+           "intents": [["set_preference", {"key": "preferred_slot", "value": "evenings"}]],
+           "reply_has": ["your preferred clubhouse slot is EVENING"]},
+          {"user": "Send complaint updates to my work email, asha.desk@example.com, please.",
+           "intents": [["set_preference", {"key": "alt_contact_email", "value": "asha.desk@example.com"}]],
+           "reply_has": ["your email for complaint updates is asha.desk@example.com"]}],
+         "facts": {"preferred_badminton_time": "07:00", "preferred_slot": "EVENING",
+                   "alt_contact_email": "asha.desk@example.com"}},
+        {"resident": "R005", "start": "2026-12-04T09:00", "turns": [
+          {"user": "Stop using that work email address and delete it.",
+           "intents": [["forget_fact", {"key": "alt_contact_email"}]],
+           "reply_has": ["Done, I've deleted your saved email for complaint updates."]},
+          {"user": "Forget what I told you.", "intents": [["forget_fact", {}]],
+           "reply_has": ["Which detail would you like me to forget?"]}],
+         "facts": {"preferred_badminton_time": "07:00", "preferred_slot": "EVENING"}},
+        {"resident": "R005", "start": "2026-12-09T09:00", "turns": [
+          {"user": "What do you know about me?", "intents": [["recall_memory", {}]],
+           "reply_has": ["your usual badminton time is 07:00", "your preferred clubhouse slot is EVENING"],
+           "reply_lacks": ["asha.desk"]},
+          {"user": "Do you still have my work email?", "intents": [["recall_memory", {"key": "alt_contact_email"}]],
+           "reply_has": ["I don't have a saved email for complaint updates."]}],
+         "facts": {"preferred_badminton_time": "07:00", "preferred_slot": "EVENING"}}
+      ],
+      "never_in_stores": ["asha.desk@example.com"]
+    },
+    {
+      "id": "MEM-H04",
+      "what": "two residents: what one saved is never shown to, or saved for, the other",
+      "sessions": [
+        {"resident": "R001", "start": "2026-12-01T18:30", "turns": [
+          {"user": "Please send complaint updates to my work email, meera.desk@example.com.",
+           "intents": [["set_preference", {"key": "alt_contact_email", "value": "meera.desk@example.com"}]],
+           "reply_has": ["your email for complaint updates is meera.desk@example.com"]},
+          {"user": "And remember evenings for the clubhouse.",
+           "intents": [["set_preference", {"key": "preferred_slot", "value": "evenings"}]],
+           "reply_has": ["EVENING"]}],
+         "facts": {"alt_contact_email": "meera.desk@example.com", "preferred_slot": "EVENING"}},
+        {"resident": "R002", "start": "2026-12-02T10:00", "turns": [
+          {"user": "What do you remember about me?", "intents": [["recall_memory", {}]],
+           "reply_has": ["I don't have any saved preferences or personal details about you."],
+           "reply_lacks": ["meera", "EVENING"]},
+          {"user": "Which email do you send my complaint updates to?",
+           "intents": [["recall_memory", {"key": "alt_contact_email"}]],
+           "reply_has": ["I don't have a saved email for complaint updates."]}],
+         "facts": {}, "other_facts": {"R001": {"alt_contact_email": "meera.desk@example.com",
+                                                "preferred_slot": "EVENING"}}}
+      ]
+    },
+    {
+      "id": "MEM-H05",
+      "what": "a forgotten email is gone from every store and the log, and a value saved again later is the new one",
+      "sessions": [
+        {"resident": "R001", "start": "2026-12-01T18:30", "turns": [
+          {"user": "Please save my work email, meera.old@example.com, for complaint updates.",
+           "intents": [["set_preference", {"key": "alt_contact_email", "value": "meera.old@example.com"}]],
+           "reply_has": ["meera.old@example.com"]}],
+         "facts": {"alt_contact_email": "meera.old@example.com"}},
+        {"resident": "R001", "start": "2026-12-08T11:00", "turns": [
+          {"user": "Erase the email you have for me.", "intents": [["forget_fact", {"key": "alt_contact_email"}]],
+           "reply_has": ["Done, I've deleted your saved email for complaint updates."]}],
+         "facts": {}},
+        {"resident": "R001", "start": "2026-12-15T11:00", "turns": [
+          {"user": "Please save my new email, meera.new@example.com, for complaint updates.",
+           "intents": [["set_preference", {"key": "alt_contact_email", "value": "meera.new@example.com"}]],
+           "reply_has": ["your email for complaint updates is meera.new@example.com."],
+           "reply_lacks": ["instead of", "meera.old"]},
+          {"user": "What do you remember about me?", "intents": [["recall_memory", {}]],
+           "reply_has": ["meera.new@example.com"], "reply_lacks": ["meera.old"]}],
+         "facts": {"alt_contact_email": "meera.new@example.com"}}
+      ],
+      "never_in_stores": ["meera.old@example.com"]
+    }
+  ]
+}

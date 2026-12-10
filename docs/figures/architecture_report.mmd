@@ -1,0 +1,57 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 260
+    rankSpacing: 40
+    nodeSpacing: 35
+---
+%% ServiceMate architecture, one-page version for the report (Group 121, V14). The same components and names as
+%% architecture.mmd (the full diagram, with every handler and helper), with fewer functions per box.
+%% Render: npx -y @mermaid-js/mermaid-cli -i docs/figures/architecture_report.mmd -o docs/figures/architecture_report.png -b white --size 1400 -s 2
+flowchart TB
+    UI["<b>User interface</b><br/>cli.py: main()"]
+
+    subgraph CMG["Conversation manager: conversation_manager.py, handle_turn()"]
+        direction LR
+        NLU["<b>1 Understand</b><br/>nlu.py: understand()<br/>code checks: _check()"]
+        RT["<b>2 Route</b><br/>router.py: route()"]
+        WF["<b>3a Workflows</b><br/>10 patterns, e.g.<br/>_do_confirm_pending()<br/>(re-plan via the agent<br/>if a step fails)"]
+        AG["<b>3b ReAct agent</b><br/>agent.py: run()<br/>code checks: precheck()"]
+        RS["<b>4 Respond</b><br/>responder.py: compose()<br/>guards: check()"]
+        NLU --> RT
+        RT --> WF
+        RT -- "react_agent" --> AG
+        WF --> RS
+        AG --> RS
+    end
+
+    subgraph BEG["Back-end (challenge 4)"]
+        direction LR
+        EX["<b>Reliability layer</b><br/>reliability.py: call()<br/>retries, breaker,<br/>_read_back()"]
+        TL["<b>Tools</b>: tools.py<br/>invoke(): 6 read,<br/>3 change (idempotent)"]
+        EX --> TL
+    end
+
+    subgraph LLMG["LLM"]
+        direction LR
+        STM["<b>Short-term memory</b><br/>short_term.py"]
+        CTX["<b>Prompt builder</b><br/>context.py: build()<br/>budget 4,000 tokens"]
+        LLM["<b>LLM</b>: llm.py: chat()<br/>Qwen3-4B, PrefixCache"]
+        STM --> CTX --> LLM
+    end
+
+    subgraph STG["Stores outside the LLM"]
+        direction LR
+        DB[("<b>Database</b><br/>db.py:<br/>society.db")]
+        CS[("<b>Conversation<br/>state</b><br/>state.py:<br/>StateStore")]
+        MEM[("<b>Long-term<br/>memory</b><br/>memory.py:<br/>MemoryStore")]
+        LOG[("<b>Event log</b><br/>event_log.py:<br/>EventLog")]
+        DB ~~~ CS ~~~ MEM ~~~ LOG
+    end
+
+    UI <-- "handle_turn() / reply" --> CMG
+    CMG -- "tool calls" --> BEG
+    CMG -- "chat()" --> LLMG
+    BEG -- "SQL" --> STG
+    CMG <-- "state, memory, log" --> STG
+    LLMG --- |"history, notes, facts"| STG

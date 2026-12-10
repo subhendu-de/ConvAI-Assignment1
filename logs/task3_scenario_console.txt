@@ -1,0 +1,23 @@
+
+run run-20261206-160840 -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task3_scenario_runs.jsonl
+
+=== X3-01: Move interrupted by a crash after the new booking was saved: the cancellation still runs after the restart | resident R003 | 2026-12-01T10:00
+[T1] resident> Can you move my guest room booking from the 12th to the 13th?
+[T1] servicemate> I checked the availability of the guest room for Sun 13 Dec 2026 and confirmed it is free for the night (14:00 to 11:00 next day). I also verified your dues and found no overdue bills, so the booking can proceed. Shall I do the following: 1) book the guest room on Sun 13 Dec 2026, for the night (check-in 14:00, check-out 11:00 next day) (₹1,200, added to your next maintenance bill); 2) cancel booking BK-0002 (guest room, Sat 12 Dec 2026, NIGHT 14:00-11:00 next day)? Please reply yes to confirm all of it or no to cancel.
+      pattern=react_agent llm_calls=5 tokens=8513+400 tool_calls=3 attempts=3 time=261.0s
+[T2] resident> Yes please.
+[T2] !! process crashed: process stopped after book_amenity committed
+      -- restart after turn 2: new process, state loaded from disk --
+[T3] resident> Hello? Did the move go through?
+[T3] servicemate> Booked the guest room on Sun 13 Dec 2026, for the night (check-in 14:00, check-out 11:00 next day) (₹1,200, added to your next maintenance bill) - reference BK-0008. Cancelled booking BK-0002 (guest room, Sat 12 Dec 2026, NIGHT 14:00-11:00 next day) - reference BK-0002. Here is what I remember: on Tue 1 Dec 2026: Cancelled booking BK-0002 (guest room, Sat 12 Dec 2026, NIGHT 14:00-11:00 next day); on Tue 1 Dec 2026: Booked the guest room on Sun 13 Dec 2026, for the night (check-in 14:00, check-out 11:00 next day) (₹1,200, added to your next maintenance bill) - booking BK-0008. You can ask me to forget any of it.
+      pattern=memory_op llm_calls=1 tokens=1888+28 tool_calls=2 attempts=2 time=36.2s
+  database changes: ~ BK-0002 {'status': 'CANCELLED', 'cancelled_at': '2026-12-01T10:00'}; + BK-0008 GUEST_ROOM 2026-12-13 NIGHT CONFIRMED
+
+=== X3-02: Move where the new night is taken between the check and the yes: the old booking is kept | resident R003 | 2026-12-01T10:00
+[T1] resident> Can you move my guest room booking from the 12th to the 13th?
+[T1] servicemate> I checked the availability of the guest room for Sun 13 Dec 2026 and confirmed it is free for the night (14:00 to 11:00 next day). I also verified your dues and found no overdue bills, so the booking can proceed. Shall I do the following: 1) book the guest room on Sun 13 Dec 2026, for the night (check-in 14:00, check-out 11:00 next day) (₹1,200, added to your next maintenance bill); 2) cancel booking BK-0002 (guest room, Sat 12 Dec 2026, NIGHT 14:00-11:00 next day)? Please reply yes to confirm all of it or no to cancel.
+      pattern=react_agent llm_calls=5 tokens=8513+400 tool_calls=3 attempts=3 time=370.2s
+[T2] resident> Yes please.
+[T2] servicemate> I'm sorry, but the guest room on Sun 13 Dec 2026 is already booked and there are no other available slots that day. I can't move your booking to that date. However, I can assist with other amenity bookings, maintenance dues, or complaints. Please let me know how I can help.
+      pattern=confirm_pending llm_calls=4 tokens=8320+260 tool_calls=2 attempts=2 time=248.5s
+  database changes: (no changes)

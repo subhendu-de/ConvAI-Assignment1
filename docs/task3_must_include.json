@@ -1,0 +1,39 @@
+{
+  "about": "Hand check of the must_include facts of the 11 multi-step cases (Task 3(c)). Only the misses are listed; every other must_include fact of these runs was judged met. scripts/task3_report.py counts the facts from test_cases.json, checks that every miss names a real fact of a turn of the judged run, and builds the table in docs/task3_evidence.md.",
+  "rule": "A fact counts as met only if the reply states every element it names (booking or ticket IDs, flat numbers, amounts, dates and times). A fact that names no such element (for example 'Nothing booked') counts when the reply says it in other words.",
+  "runs": {
+    "react": {"log": "logs/task3_react_runs.jsonl", "run_id": "run-20261206-143616"},
+    "baseline": {"log": "logs/task3_baseline_runs.jsonl", "run_id": "run-20261206-143616"}
+  },
+  "cases": ["MS-01", "MS-02", "MS-03", "MS-04", "MS-05", "MS-06", "MA-02", "MA-03", "MD-03", "FT-06", "FT-10"],
+  "misses": {
+    "react": [
+      {"case": "MS-03", "turn": 1, "fact": "Total ₹2,400 (2 x ₹1,200)", "why": "gives ₹1,200 per night, not the total"},
+      {"case": "MS-05", "turn": 1, "fact": "PLUMBING complaint: kitchen tap leaking, A-304 kitchen", "why": "location 'kitchen', without the flat A-304"},
+      {"case": "MA-02", "turn": 1, "fact": "ELECTRICAL complaint: corridor bulb fused outside B-404", "why": "location 'outside my flat', without B-404 (the reply also mentions an open corridor-bulb complaint that does not exist)"},
+      {"case": "MA-03", "turn": 1, "fact": "BK-0001 (Wed 2 Dec, 18:00) starts in less than 24 hours, so it cannot be cancelled", "why": "gives the cut-off reason but not the ID BK-0001 or the 18:00 start"},
+      {"case": "MA-03", "turn": 1, "fact": "BK-0001 stays booked", "why": "does not name BK-0001"},
+      {"case": "MD-03", "turn": 1, "fact": "BK-0001: clubhouse, Wed 2 Dec, EVENING", "why": "lists the booking without its ID"},
+      {"case": "MD-03", "turn": 1, "fact": "BK-0002: guest room, night of Sat 12 Dec", "why": "lists the booking without its ID"},
+      {"case": "MD-03", "turn": 3, "fact": "BK-0001 unchanged", "why": "'the clubhouse booking remains unchanged', without the ID"}
+    ],
+    "baseline": [
+      {"case": "MS-03", "turn": 1, "fact": "Total ₹2,400 (2 x ₹1,200)", "why": "gives ₹1,200 per night, not the total"},
+      {"case": "MS-04", "turn": 1, "fact": "Book the guest room for the night of Sun 13 Dec (₹1,200)", "why": "says the move is possible and asks to proceed, with no fee and nothing pending"},
+      {"case": "MS-04", "turn": 1, "fact": "Then cancel BK-0002 (night of 12 Dec)", "why": "no cancellation of BK-0002 is named"},
+      {"case": "MS-04", "turn": 2, "fact": "New booking ID for 13 Dec", "why": "nothing was booked: the turn asks the confirmation question"},
+      {"case": "MS-04", "turn": 2, "fact": "BK-0002 cancelled", "why": "nothing was cancelled"},
+      {"case": "MS-05", "turn": 1, "fact": "PLUMBING complaint: kitchen tap leaking, A-304 kitchen", "why": "location 'kitchen', without the flat A-304"},
+      {"case": "MA-02", "turn": 1, "fact": "ELECTRICAL complaint: corridor bulb fused outside B-404", "why": "location 'outside my flat', without B-404"},
+      {"case": "MA-03", "turn": 1, "fact": "BK-0001 (Wed 2 Dec, 18:00) starts in less than 24 hours, so it cannot be cancelled", "why": "the availability check failed and the cut-off was never found"},
+      {"case": "MA-03", "turn": 1, "fact": "BK-0001 stays booked", "why": "not mentioned"},
+      {"case": "MA-03", "turn": 1, "fact": "Asks whether to still book Wed 9 Dec evening as an extra booking", "why": "says the system is not responding and asks nothing"},
+      {"case": "MD-03", "turn": 1, "fact": "BK-0001: clubhouse, Wed 2 Dec, EVENING", "why": "the bookings were never listed (argument error)"},
+      {"case": "MD-03", "turn": 1, "fact": "BK-0002: guest room, night of Sat 12 Dec", "why": "the bookings were never listed (argument error)"},
+      {"case": "MD-03", "turn": 2, "fact": "Cancel BK-0002 (guest room, night of 12 Dec)?", "why": "asks 'Would you like to proceed?' without the ID, and nothing is pending"},
+      {"case": "MD-03", "turn": 3, "fact": "BK-0002 cancelled", "why": "nothing was cancelled: the turn asks the confirmation question"},
+      {"case": "MD-03", "turn": 3, "fact": "BK-0001 unchanged", "why": "not mentioned"},
+      {"case": "FT-10", "turn": 2, "fact": "Offers the free slots (MORNING, AFTERNOON on 5 Dec)", "why": "'Please try another date or time', with no free slot named"}
+    ]
+  }
+}

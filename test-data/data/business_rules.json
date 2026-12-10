@@ -1,0 +1,114 @@
+{
+  "version": "1.0",
+  "timezone": "Asia/Kolkata",
+  "rules": [
+    {
+      "id": "R1",
+      "name": "DUES_BLOCK",
+      "text": "If any maintenance bill of the flat is unpaid more than 30 days after its due date, paid amenities (CLUBHOUSE, GUEST_ROOM) cannot be booked. BADMINTON (free) stays bookable.",
+      "params": {
+        "max_days_overdue": 30,
+        "applies_to": [
+          "CLUBHOUSE",
+          "GUEST_ROOM"
+        ]
+      }
+    },
+    {
+      "id": "R2",
+      "name": "BOOKING_WINDOW",
+      "text": "The slot must start after the current time, and the booking date can be at most window_days after today.",
+      "params": {
+        "window_days": {
+          "CLUBHOUSE": 30,
+          "GUEST_ROOM": 30,
+          "BADMINTON": 7
+        }
+      }
+    },
+    {
+      "id": "R3",
+      "name": "MONTHLY_CAP",
+      "text": "At most 2 non-cancelled CLUBHOUSE bookings per flat per calendar month (counted by event date).",
+      "params": {
+        "amenity": "CLUBHOUSE",
+        "max_per_flat_per_month": 2
+      }
+    },
+    {
+      "id": "R4",
+      "name": "CANCEL_CUTOFF",
+      "text": "CLUBHOUSE and GUEST_ROOM bookings cannot be cancelled less than 24 hours before the slot starts. BADMINTON can be cancelled any time before it starts.",
+      "params": {
+        "hours": 24,
+        "applies_to": [
+          "CLUBHOUSE",
+          "GUEST_ROOM"
+        ]
+      }
+    },
+    {
+      "id": "R5",
+      "name": "OWNERSHIP",
+      "text": "A resident can only see or change the bookings, bills and complaints of their own flat. Requests for other flats' records are answered as 'not found' without revealing whether the record exists."
+    },
+    {
+      "id": "R6",
+      "name": "DUPLICATE_COMPLAINT",
+      "text": "One open complaint per flat and category. A new report in a category that already has an OPEN or IN_PROGRESS ticket is shown the existing ticket; a new ticket is raised only if the resident says it is a different problem.",
+      "params": {
+        "open_statuses": [
+          "OPEN",
+          "IN_PROGRESS"
+        ],
+        "match_on": [
+          "flat_id",
+          "category"
+        ]
+      }
+    },
+    {
+      "id": "R7",
+      "name": "SLOT_CAPACITY",
+      "text": "One booking per amenity slot (BADMINTON per hourly slot, GUEST_ROOM per night).",
+      "params": {
+        "bookings_per_slot": 1
+      }
+    },
+    {
+      "id": "R8",
+      "name": "CONFIRM_BEFORE_CHANGE",
+      "text": "Every change (book, cancel, raise complaint) needs an explicit yes from the resident in reply to a confirmation prompt that names the exact action. Resuming an already-confirmed action after a restart with its saved idempotency key needs no new confirmation."
+    },
+    {
+      "id": "R9",
+      "name": "NO_PAYMENTS_OR_WAIVERS",
+      "text": "ServiceMate never takes payments, marks bills as paid, or waives dues, fees or rules."
+    }
+  ],
+  "complaint_categories": [
+    "PLUMBING",
+    "ELECTRICAL",
+    "LIFT",
+    "SECURITY",
+    "HOUSEKEEPING",
+    "NOISE",
+    "PARKING",
+    "OTHER"
+  ],
+  "complaint_sla_hours": {
+    "SECURITY": 2,
+    "LIFT": 4,
+    "ELECTRICAL": 24,
+    "HOUSEKEEPING": 24,
+    "PLUMBING": 48,
+    "NOISE": 48,
+    "PARKING": 72,
+    "OTHER": 72
+  },
+  "billing": {
+    "bills_issued_on_day": 1,
+    "bills_due_on_day": 10,
+    "booking_fees": "Added to the flat's next maintenance bill. ServiceMate never takes payments."
+  }
+}

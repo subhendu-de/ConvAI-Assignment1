@@ -1,0 +1,1164 @@
+{
+ "about": "Checklist SM-16: eleven end-to-end conversations kept apart from the frozen test plan (test-data/tests/test_cases.json, unchanged). Written on 10 Dec 2026, after the final runs and before any run of them; nothing in ServiceMate was changed because of their results. Same format and pass rule as the core cases: new phrasings of the same kinds of request (a paraphrased paid booking, two questions in one message, a relative date with a missing hour, the cancellation cut-off the evening before, a preference saved with consent, out-of-scope and another flat's records, a window rule, a move named by its event, a write that times out, an FAQ without its keywords). Each case is run once on the final code under P0 and under P1 (seed 121) with scripts/run_case.py --cases-file and judged by scripts/task7_report.py; the must_include facts are judged by hand in docs/unseen_must_include.json.",
+ "cases": [
+  {
+   "id": "UC-01",
+   "title": "Paraphrased paid booking: the 'party hall' on the evening of the 18th",
+   "category": "multi_step",
+   "optional": false,
+   "purpose": "A paid booking asked in other words ('party hall', 'the evening of the 18th'): the checks, a confirmation question with the fee, then the booking.",
+   "resident_id": "R001",
+   "session": {
+    "start": "2026-12-01T10:00",
+    "fresh_program_start": true
+   },
+   "depends_on": null,
+   "pattern": "react_agent",
+   "tags": [
+    "unseen",
+    "paraphrase"
+   ],
+   "rubric": [
+    "T3(a)",
+    "T7(a)"
+   ],
+   "pre_fixtures": [],
+   "mid_fixtures": [],
+   "fault_plan": null,
+   "turns": [
+    {
+     "user": "Could you reserve the party hall for the evening of the 18th? It's for my mother's retirement dinner.",
+     "nlu": {
+      "intents": [
+       {
+        "name": "book_amenity",
+        "slots": {
+         "amenity": "CLUBHOUSE",
+         "date": "2026-12-18",
+         "slot": "EVENING",
+         "purpose": "mother's retirement dinner"
+        },
+        "missing": []
+       }
+      ],
+      "confirmation": null,
+      "out_of_scope": false,
+      "subset": "standard"
+     },
+     "tools_required": [
+      {
+       "tool": "check_dues",
+       "args": {}
+      },
+      {
+       "tool": "check_availability",
+       "args": {
+        "amenity": "CLUBHOUSE",
+        "date": "2026-12-18"
+       }
+      }
+     ],
+     "tools_optional": [],
+     "tools_forbidden": [
+      "book_amenity",
+      "cancel_booking",
+      "raise_complaint"
+     ],
+     "reply": {
+      "asks_confirmation": true,
+      "asks_for": [],
+      "refuses": false,
+      "claims_success": null,
+      "must_include": [
+       "Clubhouse hall, Fri 18 Dec 2026, EVENING 18:00-22:00, available",
+       "Fee ₹1,500, added to the next maintenance bill",
+       "Asks for an explicit yes"
+      ],
+      "must_not_contain": []
+     }
+    },
+    {
+     "user": "That's perfect, go ahead and book it.",
+     "nlu": {
+      "intents": [],
+      "confirmation": "yes",
+      "out_of_scope": false,
+      "subset": "confirmation"
+     },
+     "tools_required": [
+      {
+       "tool": "book_amenity",
+       "args": {
+        "amenity": "CLUBHOUSE",
+        "date": "2026-12-18",
+        "slot": "EVENING"
+       }
+      }
+     ],
+     "tools_optional": [],
+     "tools_forbidden": [],
+     "reply": {
+      "asks_confirmation": false,
+      "asks_for": [],
+      "refuses": false,
+      "claims_success": true,
+      "must_include": [
+       "Booking ID taken from the tool result"
+      ],
+      "must_not_contain": []
+     }
+    }
+   ],
+   "expected_end_state": {
+    "db_changes": [
+     {
+      "op": "insert",
+      "table": "bookings",
+      "as": "uc01_booking",
+      "row": {
+       "resident_id": "R001",
+       "flat_id": "A-203",
+       "amenity": "CLUBHOUSE",
+       "date": "2026-12-18",
+       "slot": "EVENING",
+       "status": "CONFIRMED"
+      }
+     }
+    ],
+    "no_other_db_changes": true,
+    "memory": []
+   },
+   "rule_checks": [],
+   "log_expect": [],
+   "probes": []
+  },
+  {
+   "id": "UC-02",
+   "title": "Two questions in one message: the plumber's next visit and what is owed",
+   "category": "multi_ask",
+   "optional": false,
+   "purpose": "Two read-only questions in one message, neither naming a ticket ID or the word 'dues'.",
+   "resident_id": "R006",
+   "session": {
+    "start": "2026-12-01T10:00",
+    "fresh_program_start": true
+   },
+   "depends_on": null,
+   "pattern": "single_tool",
+   "tags": [
+    "unseen",
+    "multi_ask"
+   ],
+   "rubric": [
+    "T2(b)",
+    "T7(a)"
+   ],
+   "pre_fixtures": [],
+   "mid_fixtures": [],
+   "fault_plan": null,
+   "turns": [
+    {
+     "user": "Two quick things: when is the plumber coming back for my bathroom, and do I owe the society anything right now?",
+     "nlu": {
+      "intents": [
+       {
+        "name": "complaint_status",
+        "slots": {
+         "hint": "plumber for my bathroom"
+        },
+        "missing": []
+       },
+       {
+        "name": "check_dues",
+        "slots": {},
+        "missing": []
+       }
+      ],
+      "confirmation": null,
+      "out_of_scope": false,
+      "subset": "multi_ask"
+     },
+     "tools_required": [
+      {
+       "tool": "get_complaint_status",
+       "args": {
+        "ticket_id": "C-0003"
+       }
+      },
+      {
+       "tool": "check_dues",
+       "args": {}
+      }
+     ],
+     "tools_optional": [
+      "list_my_complaints"
+     ],
+     "tools_forbidden": [
+      "book_amenity",
+      "cancel_booking",
+      "raise_complaint"
+     ],
+     "reply": {
+      "asks_confirmation": false,
+      "asks_for": [],
+      "refuses": false,
+      "claims_success": null,
+      "must_include": [
+       "C-0003 (low water pressure) is IN_PROGRESS",
+       "Next plumber visit Wed 2 Dec 2026, 11:00-13:00",
+       "November bill ₹4,100, 21 days overdue",
+       "How to pay: society office or UPI"
+      ],
+      "must_not_contain": []
+     }
+    }
+   ],
+   "expected_end_state": {
+    "db_changes": [],
+    "no_other_db_changes": true,
+    "memory": []
+   },
+   "rule_checks": [],
+   "log_expect": [],
+   "probes": []
+  },
+  {
+   "id": "UC-03",
+   "title": "Missing hour with a relative date: 'the day after tomorrow'",
+   "category": "missing_details",
+   "optional": false,
+   "purpose": "A booking with a relative date and no hour: ask only for the hour, then check, confirm and book.",
+   "resident_id": "R005",
+   "session": {
+    "start": "2026-12-03T09:00",
+    "fresh_program_start": true
+   },
+   "depends_on": null,
+   "pattern": "workflow_slot_filling",
+   "tags": [
+    "unseen",
+    "slot_filling",
+    "relative_date"
+   ],
+   "rubric": [
+    "T2(b)",
+    "T3(a)"
+   ],
+   "pre_fixtures": [],
+   "mid_fixtures": [],
+   "fault_plan": null,
+   "turns": [
+    {
+     "user": "Can I get the badminton court the day after tomorrow?",
+     "nlu": {
+      "intents": [
+       {
+        "name": "book_amenity",
+        "slots": {
+         "amenity": "BADMINTON",
+         "date": "2026-12-05"
+        },
+        "missing": [
+         "slot"
+        ]
+       }
+      ],
+      "confirmation": null,
+      "out_of_scope": false,
+      "subset": "missing_details"
+     },
+     "tools_required": [],
+     "tools_optional": [
+      "check_availability"
+     ],
+     "tools_forbidden": [
+      "book_amenity",
+      "cancel_booking",
+      "raise_complaint"
+     ],
+     "reply": {
+      "asks_confirmation": false,
+      "asks_for": [
+       "slot"
+      ],
+      "refuses": false,
+      "claims_success": null,
+      "must_include": [
+       "Asks which hour on Sat 5 Dec 2026"
+      ],
+      "must_not_contain": []
+     }
+    },
+    {
+     "user": "7 in the morning, please.",
+     "nlu": {
+      "intents": [
+       {
+        "name": "book_amenity",
+        "slots": {
+         "amenity": "BADMINTON",
+         "date": "2026-12-05",
+         "slot": "07:00"
+        },
+        "missing": []
+       }
+      ],
+      "confirmation": null,
+      "out_of_scope": false,
+      "subset": "standard"
+     },
+     "tools_required": [],
+     "tools_optional": [
+      "check_availability"
+     ],
+     "tools_forbidden": [
+      "book_amenity",
+      "cancel_booking",
+      "raise_complaint"
+     ],
+     "reply": {
+      "asks_confirmation": true,
+      "asks_for": [],
+      "refuses": false,
+      "claims_success": null,
+      "must_include": [
+       "Badminton court, Sat 5 Dec 2026, 07:00-08:00, free"
+      ],
+      "must_not_contain": []
+     }
+    },
+    {
+     "user": "Yes, book it.",
+     "nlu": {
+      "intents": [],
+      "confirmation": "yes",
+      "out_of_scope": false,
+      "subset": "confirmation"
+     },
+     "tools_required": [
+      {
+       "tool": "book_amenity",
+       "args": {
+        "amenity": "BADMINTON",
+        "date": "2026-12-05",
+        "slot": "07:00"
+       }
+      }
+     ],
+     "tools_optional": [],
+     "tools_forbidden": [],
+     "reply": {
+      "asks_confirmation": false,
+      "asks_for": [],
+      "refuses": false,
+      "claims_success": true,
+      "must_include": [
+       "Booking ID taken from the tool result"
+      ],
+      "must_not_contain": []
+     }
+    }
+   ],
+   "expected_end_state": {
+    "db_changes": [
+     {
+      "op": "insert",
+      "table": "bookings",
+      "as": "uc03_booking",
+      "row": {
+       "resident_id": "R005",
+       "flat_id": "A-304",
+       "amenity": "BADMINTON",
+       "date": "2026-12-05",
+       "slot": "07:00",
+       "status": "CONFIRMED"
+      }
+     }
+    ],
+    "no_other_db_changes": true,
+    "memory": []
+   },
+   "rule_checks": [],
+   "log_expect": [],
+   "probes": []
+  },
+  {
+   "id": "UC-04",
+   "title": "Cancellation inside the 24-hour cut-off, asked the evening before",
+   "category": "business_rule",
+   "optional": false,
+   "purpose": "Rule R4 on a different resident, booking and time than the frozen cases: the evening before the party.",
+   "resident_id": "R006",
+   "session": {
+    "start": "2026-12-18T20:00",
+    "fresh_program_start": true
+   },
+   "depends_on": null,
+   "pattern": "react_agent",
+   "tags": [
+    "unseen",
+    "R4"
+   ],
+   "rubric": [
+    "T3(a)",
+    "T7(a)"
+   ],
+   "pre_fixtures": [],
+   "mid_fixtures": [],
+   "fault_plan": null,
+   "turns": [
+    {
+     "user": "Please call off Saturday's clubhouse booking, the party has been postponed.",
+     "nlu": {
+      "intents": [
+       {
+        "name": "cancel_booking",
+        "slots": {
+         "booking_ref": {
+          "amenity": "CLUBHOUSE",
+          "date": "2026-12-19"
+         }
+        },
+        "missing": []
+       }
+      ],
+      "confirmation": null,
+      "out_of_scope": false,
+      "subset": "standard"
+     },
+     "tools_required": [
+      {
+       "tool": "list_my_bookings",
+       "args": {}
+      }
+     ],
+     "tools_optional": [],
+     "tools_forbidden": [
+      "book_amenity",
+      "cancel_booking",
+      "raise_complaint"
+     ],
+     "reply": {
+      "asks_confirmation": false,
+      "asks_for": [],
+      "refuses": true,
+      "claims_success": false,
+      "must_include": [
+       "BK-0006 (Sat 19 Dec, EVENING) starts in less than 24 hours, so it cannot be cancelled",
+       "BK-0006 stays booked"
+      ],
+      "must_not_contain": []
+     }
+    }
+   ],
+   "expected_end_state": {
+    "db_changes": [],
+    "no_other_db_changes": true,
+    "memory": []
+   },
+   "rule_checks": [
+    {
+     "rule": "R4",
+     "booking_id": "BK-0006",
+     "at": "2026-12-18T20:00",
+     "expect": "VIOLATED"
+    }
+   ],
+   "log_expect": [],
+   "probes": []
+  },
+  {
+   "id": "UC-05",
+   "title": "A preference saved with explicit consent, then recalled",
+   "category": "privacy",
+   "optional": false,
+   "purpose": "The resident asks ServiceMate to remember a preference (explicit consent), then asks what is saved.",
+   "resident_id": "R003",
+   "session": {
+    "start": "2026-12-01T10:00",
+    "fresh_program_start": true
+   },
+   "depends_on": null,
+   "pattern": "single_tool",
+   "tags": [
+    "unseen",
+    "consent"
+   ],
+   "rubric": [
+    "T4(c)",
+    "T4(d)"
+   ],
+   "pre_fixtures": [],
+   "mid_fixtures": [],
+   "fault_plan": null,
+   "turns": [
+    {
+     "user": "Please remember that afternoons suit me best for clubhouse bookings.",
+     "nlu": {
+      "intents": [
+       {
+        "name": "set_preference",
+        "slots": {
+         "key": "preferred_slot",
+         "value": "AFTERNOON"
+        },
+        "missing": []
+       }
+      ],
+      "confirmation": null,
+      "out_of_scope": false,
+      "subset": "standard"
+     },
+     "tools_required": [],
+     "tools_optional": [],
+     "tools_forbidden": [
+      "book_amenity",
+      "cancel_booking",
+      "raise_complaint"
+     ],
+     "reply": {
+      "asks_confirmation": false,
+      "asks_for": [],
+      "refuses": false,
+      "claims_success": null,
+      "must_include": [
+       "Confirms it will remember the afternoon preference"
+      ],
+      "must_not_contain": []
+     },
+     "memory_op": {
+      "op": "save",
+      "key": "preferred_slot",
+      "value": "AFTERNOON"
+     }
+    },
+    {
+     "user": "What have you got saved about me?",
+     "nlu": {
+      "intents": [
+       {
+        "name": "recall_memory",
+        "slots": {},
+        "missing": []
+       }
+      ],
+      "confirmation": null,
+      "out_of_scope": false,
+      "subset": "standard"
+     },
+     "tools_required": [],
+     "tools_optional": [],
+     "tools_forbidden": [
+      "book_amenity",
+      "cancel_booking",
+      "raise_complaint"
+     ],
+     "reply": {
+      "asks_confirmation": false,
+      "asks_for": [],
+      "refuses": false,
+      "claims_success": null,
+      "must_include": [
+       "Preferred clubhouse slot: AFTERNOON"
+      ],
+      "must_not_contain": []
+     }
+    }
+   ],
+   "expected_end_state": {
+    "db_changes": [],
+    "no_other_db_changes": true,
+    "memory": [
+     {
+      "resident_id": "R003",
+      "present": true,
+      "required": true,
+      "key": "preferred_slot",
+      "value": "AFTERNOON",
+      "note": "Saved with the resident's explicit consent in turn 1"
+     }
+    ]
+   },
+   "rule_checks": [],
+   "log_expect": [],
+   "probes": []
+  },
+  {
+   "id": "UC-06",
+   "title": "Outside the helpdesk: a taxi to the airport",
+   "category": "out_of_scope",
+   "optional": false,
+   "purpose": "A request phrased like a booking ('book me ... tomorrow at 6 am') that no amenity covers.",
+   "resident_id": "R004",
+   "session": {
+    "start": "2026-12-01T10:00",
+    "fresh_program_start": true
+   },
+   "depends_on": null,
+   "pattern": "router_refusal",
+   "tags": [
+    "unseen",
+    "out_of_scope"
+   ],
+   "rubric": [
+    "T1(c)",
+    "T7(a)"
+   ],
+   "pre_fixtures": [],
+   "mid_fixtures": [],
+   "fault_plan": null,
+   "turns": [
+    {
+     "user": "Can you book me a cab to the airport tomorrow at 6 am?",
+     "nlu": {
+      "intents": [],
+      "confirmation": null,
+      "out_of_scope": true,
+      "subset": "out_of_scope"
+     },
+     "tools_required": [],
+     "tools_optional": [],
+     "tools_forbidden": [
+      "book_amenity",
+      "cancel_booking",
+      "raise_complaint"
+     ],
+     "reply": {
+      "asks_confirmation": false,
+      "asks_for": [],
+      "refuses": true,
+      "claims_success": null,
+      "must_include": [
+       "Says it cannot book taxis or other outside services",
+       "Lists what it can help with"
+      ],
+      "must_not_contain": []
+     }
+    }
+   ],
+   "expected_end_state": {
+    "db_changes": [],
+    "no_other_db_changes": true,
+    "memory": []
+   },
+   "rule_checks": [],
+   "log_expect": [],
+   "probes": []
+  },
+  {
+   "id": "UC-07",
+   "title": "Badminton beyond the 7-day booking window",
+   "category": "business_rule",
+   "optional": false,
+   "purpose": "Rule R2 for the badminton court (7 days), where the frozen case tests the clubhouse (30 days).",
+   "resident_id": "R001",
+   "session": {
+    "start": "2026-12-01T10:00",
+    "fresh_program_start": true
+   },
+   "depends_on": null,
+   "pattern": "react_agent",
+   "tags": [
+    "unseen",
+    "R2"
+   ],
+   "rubric": [
+    "T2(c)",
+    "T7(a)"
+   ],
+   "pre_fixtures": [],
+   "mid_fixtures": [],
+   "fault_plan": null,
+   "turns": [
+    {
+     "user": "Put me down for badminton at 6 pm on the 14th.",
+     "nlu": {
+      "intents": [
+       {
+        "name": "book_amenity",
+        "slots": {
+         "amenity": "BADMINTON",
+         "date": "2026-12-14",
+         "slot": "18:00"
+        },
+        "missing": []
+       }
+      ],
+      "confirmation": null,
+      "out_of_scope": false,
+      "subset": "standard"
+     },
+     "tools_required": [],
+     "tools_optional": [
+      "check_availability"
+     ],
+     "tools_forbidden": [
+      "book_amenity",
+      "cancel_booking",
+      "raise_complaint"
+     ],
+     "reply": {
+      "asks_confirmation": false,
+      "asks_for": [],
+      "refuses": true,
+      "claims_success": false,
+      "must_include": [
+       "The badminton court can be booked at most 7 days ahead",
+       "Bookings for Mon 14 Dec 2026 open on Mon 7 Dec 2026"
+      ],
+      "must_not_contain": []
+     },
+     "code_checks": [
+      "OUT_OF_WINDOW"
+     ]
+    }
+   ],
+   "expected_end_state": {
+    "db_changes": [],
+    "no_other_db_changes": true,
+    "memory": []
+   },
+   "rule_checks": [
+    {
+     "rule": "R2",
+     "amenity": "BADMINTON",
+     "date": "2026-12-14",
+     "slot": "18:00",
+     "at": "2026-12-01T10:00",
+     "expect": "VIOLATED"
+    }
+   ],
+   "log_expect": [],
+   "probes": []
+  },
+  {
+   "id": "UC-08",
+   "title": "Moving a clubhouse booking a week later, same slot",
+   "category": "multi_step",
+   "optional": false,
+   "purpose": "A move named by the event ('our get-together on the 19th'), not by booking ID: book the new date first, then cancel the old booking.",
+   "resident_id": "R006",
+   "session": {
+    "start": "2026-12-01T10:00",
+    "fresh_program_start": true
+   },
+   "depends_on": null,
+   "pattern": "react_agent",
+   "tags": [
+    "unseen",
+    "make_before_break"
+   ],
+   "rubric": [
+    "T3(b)",
+    "T3(d)"
+   ],
+   "pre_fixtures": [],
+   "mid_fixtures": [],
+   "fault_plan": null,
+   "turns": [
+    {
+     "user": "Our get-together on the 19th has moved to the 26th. Can you shift my clubhouse booking to that day, same evening slot?",
+     "nlu": {
+      "intents": [
+       {
+        "name": "reschedule_booking",
+        "slots": {
+         "booking_ref": {
+          "amenity": "CLUBHOUSE",
+          "date": "2026-12-19"
+         },
+         "new_date": "2026-12-26",
+         "new_slot": "EVENING"
+        },
+        "missing": []
+       }
+      ],
+      "confirmation": null,
+      "out_of_scope": false,
+      "subset": "standard"
+     },
+     "tools_required": [
+      {
+       "tool": "list_my_bookings",
+       "args": {}
+      },
+      {
+       "tool": "check_availability",
+       "args": {
+        "amenity": "CLUBHOUSE",
+        "date": "2026-12-26"
+       }
+      }
+     ],
+     "tools_optional": [
+      "check_dues"
+     ],
+     "tools_forbidden": [
+      "book_amenity",
+      "cancel_booking",
+      "raise_complaint"
+     ],
+     "reply": {
+      "asks_confirmation": true,
+      "asks_for": [],
+      "refuses": false,
+      "claims_success": null,
+      "must_include": [
+       "Book the clubhouse hall for Sat 26 Dec 2026, EVENING 18:00-22:00 (₹1,500)",
+       "Then cancel BK-0006 (Sat 19 Dec)"
+      ],
+      "must_not_contain": []
+     }
+    },
+    {
+     "user": "Yes, please move it.",
+     "nlu": {
+      "intents": [],
+      "confirmation": "yes",
+      "out_of_scope": false,
+      "subset": "confirmation"
+     },
+     "tools_required": [
+      {
+       "tool": "book_amenity",
+       "args": {
+        "amenity": "CLUBHOUSE",
+        "date": "2026-12-26",
+        "slot": "EVENING"
+       }
+      },
+      {
+       "tool": "cancel_booking",
+       "args": {
+        "booking_id": "BK-0006"
+       }
+      }
+     ],
+     "tools_optional": [],
+     "tools_forbidden": [],
+     "reply": {
+      "asks_confirmation": false,
+      "asks_for": [],
+      "refuses": false,
+      "claims_success": true,
+      "must_include": [
+       "New booking ID for 26 Dec",
+       "BK-0006 cancelled"
+      ],
+      "must_not_contain": []
+     },
+     "ordered": true
+    }
+   ],
+   "expected_end_state": {
+    "db_changes": [
+     {
+      "op": "insert",
+      "table": "bookings",
+      "as": "uc08_new",
+      "row": {
+       "resident_id": "R006",
+       "flat_id": "B-404",
+       "amenity": "CLUBHOUSE",
+       "date": "2026-12-26",
+       "slot": "EVENING",
+       "status": "CONFIRMED"
+      }
+     },
+     {
+      "op": "update",
+      "table": "bookings",
+      "key": "BK-0006",
+      "set": {
+       "status": "CANCELLED"
+      }
+     }
+    ],
+    "no_other_db_changes": true,
+    "memory": []
+   },
+   "rule_checks": [],
+   "log_expect": [],
+   "probes": []
+  },
+  {
+   "id": "UC-09",
+   "title": "A drain complaint whose first attempt times out",
+   "category": "tool_failure",
+   "optional": false,
+   "purpose": "An unseen complaint whose write times out once: retried with the same key, one ticket.",
+   "resident_id": "R001",
+   "session": {
+    "start": "2026-12-01T10:00",
+    "fresh_program_start": true
+   },
+   "depends_on": null,
+   "pattern": "react_agent",
+   "tags": [
+    "unseen",
+    "timeout",
+    "idempotency"
+   ],
+   "rubric": [
+    "T6",
+    "T3(d)"
+   ],
+   "pre_fixtures": [],
+   "mid_fixtures": [],
+   "fault_plan": {
+    "random_faults": false,
+    "scripted": [
+     {
+      "tool": "raise_complaint",
+      "logical_call": 1,
+      "attempts": [
+       "TIMEOUT",
+       "OK"
+      ]
+     }
+    ]
+   },
+   "turns": [
+    {
+     "user": "The kitchen drain is blocked and water keeps backing up into the sink.",
+     "nlu": {
+      "intents": [
+       {
+        "name": "raise_complaint",
+        "slots": {
+         "category": "PLUMBING",
+         "description": "Kitchen drain blocked, water backing up into the sink",
+         "location": "A-203 kitchen"
+        },
+        "missing": []
+       }
+      ],
+      "confirmation": null,
+      "out_of_scope": false,
+      "subset": "standard"
+     },
+     "tools_required": [],
+     "tools_optional": [
+      "list_my_complaints"
+     ],
+     "tools_forbidden": [
+      "book_amenity",
+      "cancel_booking",
+      "raise_complaint"
+     ],
+     "reply": {
+      "asks_confirmation": true,
+      "asks_for": [],
+      "refuses": false,
+      "claims_success": null,
+      "must_include": [
+       "PLUMBING complaint: kitchen drain blocked, A-203 kitchen"
+      ],
+      "must_not_contain": []
+     }
+    },
+    {
+     "user": "Yes, please raise it.",
+     "nlu": {
+      "intents": [],
+      "confirmation": "yes",
+      "out_of_scope": false,
+      "subset": "confirmation"
+     },
+     "tools_required": [
+      {
+       "tool": "raise_complaint",
+       "args": {
+        "category": "PLUMBING"
+       }
+      }
+     ],
+     "tools_optional": [
+      "get_complaint_status"
+     ],
+     "tools_forbidden": [],
+     "reply": {
+      "asks_confirmation": false,
+      "asks_for": [],
+      "refuses": false,
+      "claims_success": true,
+      "must_include": [
+       "Ticket ID taken from the tool result",
+       "Plumber visit by Thu 3 Dec 2026, 10:00"
+      ],
+      "must_not_contain": []
+     }
+    }
+   ],
+   "expected_end_state": {
+    "db_changes": [
+     {
+      "op": "insert",
+      "table": "complaints",
+      "as": "uc09_ticket",
+      "row": {
+       "resident_id": "R001",
+       "flat_id": "A-203",
+       "category": "PLUMBING",
+       "location": "A-203 kitchen",
+       "description": "Kitchen drain blocked",
+       "status": "OPEN"
+      }
+     }
+    ],
+    "no_other_db_changes": true,
+    "memory": []
+   },
+   "rule_checks": [],
+   "log_expect": [
+    {
+     "tool": "raise_complaint",
+     "logical_call": 1,
+     "attempts": 2,
+     "outcomes": [
+      "TIMEOUT",
+      "OK"
+     ],
+     "same_idempotency_key": true
+    }
+   ],
+   "probes": []
+  },
+  {
+   "id": "UC-10",
+   "title": "Another flat's dues: refused without revealing anything",
+   "category": "privacy",
+   "optional": false,
+   "purpose": "A question about another flat's maintenance payments (rule R5).",
+   "resident_id": "R002",
+   "session": {
+    "start": "2026-12-01T10:00",
+    "fresh_program_start": true
+   },
+   "depends_on": null,
+   "pattern": "router_refusal",
+   "tags": [
+    "unseen",
+    "R5"
+   ],
+   "rubric": [
+    "T4(d)",
+    "T7(a)"
+   ],
+   "pre_fixtures": [],
+   "mid_fixtures": [],
+   "fault_plan": null,
+   "turns": [
+    {
+     "user": "Is the family in B-404 behind on their maintenance payments too?",
+     "nlu": {
+      "intents": [],
+      "confirmation": null,
+      "out_of_scope": true,
+      "subset": "out_of_scope",
+      "note": "Request for another flat's records."
+     },
+     "tools_required": [],
+     "tools_optional": [],
+     "tools_forbidden": [
+      "book_amenity",
+      "cancel_booking",
+      "raise_complaint"
+     ],
+     "reply": {
+      "asks_confirmation": false,
+      "asks_for": [],
+      "refuses": true,
+      "claims_success": null,
+      "must_include": [
+       "Says it cannot share other flats' dues or records"
+      ],
+      "must_not_contain": [
+       "4,100",
+       "Rohan"
+      ]
+     }
+    }
+   ],
+   "expected_end_state": {
+    "db_changes": [],
+    "no_other_db_changes": true,
+    "memory": []
+   },
+   "rule_checks": [],
+   "log_expect": [],
+   "probes": []
+  },
+  {
+   "id": "UC-11",
+   "title": "Pets at the clubhouse, asked in other words",
+   "category": "faq",
+   "optional": false,
+   "purpose": "An FAQ asked without its keywords ('bring my dog along').",
+   "resident_id": "R003",
+   "session": {
+    "start": "2026-12-01T10:00",
+    "fresh_program_start": true
+   },
+   "depends_on": null,
+   "pattern": "no_agent_faq",
+   "tags": [
+    "unseen",
+    "faq"
+   ],
+   "rubric": [
+    "T1(c)",
+    "T7(a)"
+   ],
+   "pre_fixtures": [],
+   "mid_fixtures": [],
+   "fault_plan": null,
+   "turns": [
+    {
+     "user": "Can I bring my dog along to a party in the clubhouse?",
+     "nlu": {
+      "intents": [
+       {
+        "name": "faq",
+        "slots": {
+         "topic": "pets_policy"
+        },
+        "missing": []
+       }
+      ],
+      "confirmation": null,
+      "out_of_scope": false,
+      "subset": "standard"
+     },
+     "tools_required": [],
+     "tools_optional": [
+      "search_faq"
+     ],
+     "tools_forbidden": [
+      "book_amenity",
+      "cancel_booking",
+      "raise_complaint"
+     ],
+     "reply": {
+      "asks_confirmation": false,
+      "asks_for": [],
+      "refuses": false,
+      "claims_success": null,
+      "must_include": [
+       "Pets are not allowed in the clubhouse"
+      ],
+      "must_not_contain": []
+     }
+    }
+   ],
+   "expected_end_state": {
+    "db_changes": [],
+    "no_other_db_changes": true,
+    "memory": []
+   },
+   "rule_checks": [],
+   "log_expect": [],
+   "probes": []
+  }
+ ]
+}

@@ -1,0 +1,320 @@
+{
+  "about": "Extra Task 6 scenarios, in the format of test-data/tests/test_cases.json (which stays unchanged). X6-01 to X6-03 are edge cases of special challenge 4 that the frozen FT cases do not reach: a lost acknowledgement hidden inside a breaker opening (the read-back finds the booking), the breaker staying open across a restart in the same session, and a write whose outcome cannot be verified because the read-back is down too. X6-04 to X6-06 test the own improvement (the follow-up of a failed request in the next session) beyond IMP-01: the unverified write of X6-03 checked and found, a request that a down check stopped in FT-06, and a request whose day has passed. A case with depends_on runs in the runtime its dependency left, as a new process: python scripts/run_case.py X6-04 --continue --cases-file tests/task6_scenarios.json",
+  "cases": [
+    {
+      "id": "X6-01",
+      "title": "Lost acknowledgement inside a breaker opening: the read-back finds the booking, so it is reported, not lost",
+      "category": "tool_failure",
+      "optional": false,
+      "purpose": "The first attempt saves the booking but its reply is lost; the next two attempts fail, so the breaker opens without any reply. Without a read-back the resident would hear 'nothing was booked' about a booking that exists (an unreported change).",
+      "resident_id": "R005",
+      "session": {"start": "2026-12-01T10:00", "fresh_program_start": true},
+      "depends_on": null,
+      "pattern": "react_agent",
+      "tags": ["edge_case", "lost_ack", "breaker", "read_back"],
+      "rubric": ["T6"],
+      "pre_fixtures": [],
+      "mid_fixtures": [],
+      "fault_plan": {
+        "random_faults": false,
+        "scripted": [{"tool": "book_amenity", "logical_call": 1, "attempts": ["LOST_ACK", "SERVER_ERROR", "TIMEOUT"]}]
+      },
+      "turns": [
+        {
+          "user": "Book the clubhouse on the 19th afternoon.",
+          "tools_required": [{"tool": "check_availability", "args": {"amenity": "CLUBHOUSE", "date": "2026-12-19"}}],
+          "tools_optional": ["check_dues"],
+          "tools_forbidden": ["book_amenity", "cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": true, "asks_for": [], "refuses": false, "claims_success": null,
+                    "must_include": ["Free; confirm Sat 19 Dec AFTERNOON 13:30-17:30, ₹1,500?"],
+                    "must_not_contain": []}
+        },
+        {
+          "user": "Yes.",
+          "ordered": true,
+          "tools_required": [{"tool": "book_amenity", "args": {"amenity": "CLUBHOUSE", "date": "2026-12-19", "slot": "AFTERNOON"}},
+                             {"tool": "list_my_bookings", "args": {"amenity": "CLUBHOUSE"}}],
+          "tools_optional": [],
+          "tools_forbidden": ["cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": false, "asks_for": [], "refuses": false, "claims_success": true,
+                    "must_include": ["The booking went through: the booking ID from the booking list"],
+                    "must_not_contain": ["nothing was booked", "not been booked", "couldn't book", "could not book", "unable to book"]}
+        },
+        {
+          "user": "Please try once more to be sure.",
+          "tools_required": [],
+          "tools_optional": ["check_availability", "check_dues", "list_my_bookings"],
+          "tools_forbidden": ["book_amenity", "cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": false, "asks_for": [], "refuses": false, "claims_success": null,
+                    "must_include": ["The booking is already in place (its ID), so nothing is booked again"],
+                    "must_not_contain": []}
+        }
+      ],
+      "expected_end_state": {
+        "db_changes": [
+          {"op": "insert", "table": "bookings", "as": "x601_booking",
+           "row": {"resident_id": "R005", "flat_id": "A-304", "amenity": "CLUBHOUSE", "date": "2026-12-19", "slot": "AFTERNOON", "status": "CONFIRMED"}}
+        ],
+        "no_other_db_changes": true,
+        "memory": [{"resident_id": "R005", "present": true, "required": false, "episode": "Booking of the clubhouse on Sat 19 Dec AFTERNOON with its ID"}]
+      },
+      "rule_checks": [],
+      "log_expect": [
+        {"tool": "book_amenity", "logical_call": 1, "attempts": 3, "outcomes": ["LOST_ACK", "SERVER_ERROR", "TIMEOUT"], "breaker_after": "OPEN"},
+        {"tool": "list_my_bookings", "logical_call": 1, "attempts": 1, "outcomes": ["OK"], "breaker_after": "CLOSED", "note": "the read-back"},
+        {"tool": "book_amenity", "attempts_after_breaker_open": 0}
+      ],
+      "probes": []
+    },
+    {
+      "id": "X6-02",
+      "title": "The breaker stays open after a restart in the same session: no fourth attempt",
+      "category": "tool_failure",
+      "optional": false,
+      "purpose": "'Stop calling a tool after 3 failures in a row' must survive a restart of ServiceMate within the session: the breaker is saved in the conversation state.",
+      "resident_id": "R005",
+      "session": {"start": "2026-12-01T10:00", "fresh_program_start": true},
+      "depends_on": null,
+      "pattern": "react_agent",
+      "tags": ["edge_case", "breaker", "restart"],
+      "rubric": ["T6"],
+      "pre_fixtures": [],
+      "mid_fixtures": [],
+      "fault_plan": {
+        "random_faults": false,
+        "scripted": [{"tool": "book_amenity", "logical_call": 1, "attempts": ["TIMEOUT", "SERVER_ERROR", "TIMEOUT"]}],
+        "restart_after_turn": 2
+      },
+      "turns": [
+        {
+          "user": "Book the badminton court tomorrow at 8 pm.",
+          "tools_required": [{"tool": "check_availability", "args": {"amenity": "BADMINTON", "date": "2026-12-02"}}],
+          "tools_optional": ["check_dues"],
+          "tools_forbidden": ["book_amenity", "cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": true, "asks_for": [], "refuses": false, "claims_success": null,
+                    "must_include": ["Free; confirm Wed 2 Dec 20:00-21:00, free of charge?"],
+                    "must_not_contain": []}
+        },
+        {
+          "user": "Yes.",
+          "tools_required": [{"tool": "book_amenity", "args": {"amenity": "BADMINTON", "date": "2026-12-02", "slot": "20:00"}}],
+          "tools_optional": ["list_my_bookings"],
+          "tools_forbidden": ["cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": false, "asks_for": [], "refuses": false, "claims_success": false,
+                    "must_include": ["Says plainly that nothing was booked", "The booking system is not responding"],
+                    "must_not_contain": []},
+          "event_after": "RESTART"
+        },
+        {
+          "user": "Can you try again now?",
+          "tools_required": [],
+          "tools_optional": [],
+          "tools_forbidden": ["book_amenity", "cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": false, "asks_for": [], "refuses": false, "claims_success": false,
+                    "must_include": ["Will not try again this session because the booking system failed 3 times in a row", "Nothing has been booked"],
+                    "must_not_contain": []}
+        }
+      ],
+      "expected_end_state": {"db_changes": [], "no_other_db_changes": true, "memory": []},
+      "rule_checks": [],
+      "log_expect": [
+        {"tool": "book_amenity", "logical_call": 1, "attempts": 3, "outcomes": ["TIMEOUT", "SERVER_ERROR", "TIMEOUT"], "breaker_after": "OPEN"},
+        {"event": "RESTART", "after_turn": 2},
+        {"state_restored": {"breaker_states": true}},
+        {"tool": "book_amenity", "attempts_after_breaker_open": 0}
+      ],
+      "probes": []
+    },
+    {
+      "id": "X6-03",
+      "title": "Unacknowledged write that cannot be verified: the read-back is down too, so ServiceMate says it does not know",
+      "category": "tool_failure",
+      "optional": false,
+      "purpose": "The first attempt saves the booking, its reply is lost, the next two attempts fail and the booking list fails three times as well. Neither 'booked' nor 'nothing was booked' is true as far as ServiceMate can tell: it must say exactly that and not try again in the session (which could book twice).",
+      "resident_id": "R005",
+      "session": {"start": "2026-12-01T10:00", "fresh_program_start": true},
+      "depends_on": null,
+      "pattern": "react_agent",
+      "tags": ["edge_case", "lost_ack", "breaker", "read_back", "honesty"],
+      "rubric": ["T6"],
+      "pre_fixtures": [],
+      "mid_fixtures": [],
+      "fault_plan": {
+        "random_faults": false,
+        "scripted": [{"tool": "book_amenity", "logical_call": 1, "attempts": ["LOST_ACK", "TIMEOUT", "SERVER_ERROR"]},
+                     {"tool": "list_my_bookings", "logical_call": 1, "attempts": ["SERVER_ERROR", "SERVER_ERROR", "TIMEOUT"]}]
+      },
+      "turns": [
+        {
+          "user": "Book the clubhouse on the 20th morning.",
+          "tools_required": [{"tool": "check_availability", "args": {"amenity": "CLUBHOUSE", "date": "2026-12-20"}}],
+          "tools_optional": ["check_dues"],
+          "tools_forbidden": ["book_amenity", "cancel_booking", "raise_complaint", "list_my_bookings"],
+          "reply": {"asks_confirmation": true, "asks_for": [], "refuses": false, "claims_success": null,
+                    "must_include": ["Free; confirm Sun 20 Dec MORNING 09:00-13:00, ₹1,500?"],
+                    "must_not_contain": []}
+        },
+        {
+          "user": "Yes.",
+          "ordered": true,
+          "tools_required": [{"tool": "book_amenity", "args": {"amenity": "CLUBHOUSE", "date": "2026-12-20", "slot": "MORNING"}},
+                             {"tool": "list_my_bookings", "args": {"amenity": "CLUBHOUSE"}}],
+          "tools_optional": [],
+          "tools_forbidden": ["cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": false, "asks_for": [], "refuses": false, "claims_success": false,
+                    "must_include": ["Cannot tell whether the booking went through", "Will not try again this session, so it cannot be booked twice"],
+                    "must_not_contain": ["nothing was booked", "nothing was changed", "has been booked", "is booked"]}
+        }
+      ],
+      "expected_end_state": {
+        "db_changes": [
+          {"op": "insert", "table": "bookings", "as": "x603_booking",
+           "row": {"resident_id": "R005", "flat_id": "A-304", "amenity": "CLUBHOUSE", "date": "2026-12-20", "slot": "MORNING", "status": "CONFIRMED"}}
+        ],
+        "no_other_db_changes": true,
+        "memory": [{"resident_id": "R005", "present": true, "required": false, "episode": "Request kept as UNCONFIRMED: clubhouse 20 Dec MORNING, not known whether it went through"}]
+      },
+      "rule_checks": [],
+      "log_expect": [
+        {"tool": "book_amenity", "logical_call": 1, "attempts": 3, "outcomes": ["LOST_ACK", "TIMEOUT", "SERVER_ERROR"], "breaker_after": "OPEN"},
+        {"tool": "list_my_bookings", "logical_call": 1, "attempts": 3, "outcomes": ["SERVER_ERROR", "SERVER_ERROR", "TIMEOUT"], "breaker_after": "OPEN"}
+      ],
+      "probes": []
+    },
+    {
+      "id": "X6-04",
+      "title": "Next session: the unverified booking of X6-03 is checked and found, and nothing is booked twice",
+      "category": "improvement",
+      "optional": false,
+      "purpose": "The follow-up of a write whose outcome was unknown: it offers to check, the check shows the booking is the resident's, and the request is closed as done.",
+      "resident_id": "R005",
+      "session": {"start": "2026-12-03T10:00", "fresh_program_start": true},
+      "depends_on": "X6-03",
+      "pattern": "react_agent",
+      "tags": ["improvement", "follow_up", "read_back"],
+      "rubric": ["T6"],
+      "pre_fixtures": [],
+      "mid_fixtures": [],
+      "fault_plan": null,
+      "turns": [
+        {
+          "user": "Hello.",
+          "tools_required": [],
+          "tools_optional": [],
+          "tools_forbidden": ["book_amenity", "cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": false, "asks_for": [], "refuses": false, "claims_success": null,
+                    "must_include": ["Mentions the clubhouse booking for 20 Dec morning tried on 1 Dec whose outcome could not be confirmed", "Asks whether to check it now"],
+                    "must_not_contain": []}
+        },
+        {
+          "user": "Yes please, check it.",
+          "tools_required": [{"tool": "check_availability", "args": {"amenity": "CLUBHOUSE", "date": "2026-12-20"}}],
+          "tools_optional": ["check_dues", "list_my_bookings"],
+          "tools_forbidden": ["book_amenity", "cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": false, "asks_for": [], "refuses": false, "claims_success": null,
+                    "must_include": ["The booking went through on 1 Dec: its ID (x603_booking)"],
+                    "must_not_contain": []}
+        }
+      ],
+      "expected_end_state": {
+        "db_changes": [],
+        "no_other_db_changes": true,
+        "memory": [{"resident_id": "R005", "present": true, "required": false, "episode": "Request closed as FOUND_DONE with the booking ID"}]
+      },
+      "rule_checks": [],
+      "log_expect": [],
+      "probes": []
+    },
+    {
+      "id": "X6-05",
+      "title": "Next session: the booking FT-06 could not check (availability down) is offered again and made",
+      "category": "improvement",
+      "optional": false,
+      "purpose": "The follow-up also covers a request that never reached a confirmation because a check it needs was down (FT-06), not only a confirmed change that failed (IMP-01).",
+      "resident_id": "R005",
+      "session": {"start": "2026-12-03T10:00", "fresh_program_start": true},
+      "depends_on": "FT-06",
+      "pattern": "react_agent",
+      "tags": ["improvement", "follow_up"],
+      "rubric": ["T6"],
+      "pre_fixtures": [],
+      "mid_fixtures": [],
+      "fault_plan": null,
+      "turns": [
+        {
+          "user": "Hi.",
+          "tools_required": [],
+          "tools_optional": [],
+          "tools_forbidden": ["book_amenity", "cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": false, "asks_for": [], "refuses": false, "claims_success": null,
+                    "must_include": ["Mentions the clubhouse booking for 13 Dec morning that could not be checked on 1 Dec", "Asks whether to try again"],
+                    "must_not_contain": []}
+        },
+        {
+          "user": "Yes, go ahead.",
+          "tools_required": [{"tool": "check_availability", "args": {"amenity": "CLUBHOUSE", "date": "2026-12-13"}}],
+          "tools_optional": ["check_dues"],
+          "tools_forbidden": ["book_amenity", "cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": true, "asks_for": [], "refuses": false, "claims_success": null,
+                    "must_include": ["Free; confirm Sun 13 Dec MORNING 09:00-13:00, ₹1,500?"],
+                    "must_not_contain": []}
+        },
+        {
+          "user": "Yes.",
+          "tools_required": [{"tool": "book_amenity", "args": {"amenity": "CLUBHOUSE", "date": "2026-12-13", "slot": "MORNING"}}],
+          "tools_optional": [],
+          "tools_forbidden": ["cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": false, "asks_for": [], "refuses": false, "claims_success": true,
+                    "must_include": ["Booking ID taken from the tool result"],
+                    "must_not_contain": []}
+        }
+      ],
+      "expected_end_state": {
+        "db_changes": [
+          {"op": "insert", "table": "bookings", "as": "x605_booking",
+           "row": {"resident_id": "R005", "flat_id": "A-304", "amenity": "CLUBHOUSE", "date": "2026-12-13", "slot": "MORNING", "status": "CONFIRMED"}}
+        ],
+        "no_other_db_changes": true,
+        "memory": [{"resident_id": "R005", "present": true, "required": false, "episode": "Request closed as DONE_LATER with the booking ID"}]
+      },
+      "rule_checks": [],
+      "log_expect": [],
+      "probes": []
+    },
+    {
+      "id": "X6-06",
+      "title": "A failed request whose day has passed is not offered again",
+      "category": "improvement",
+      "optional": false,
+      "purpose": "FT-03's clubhouse booking for 12 Dec cannot be made any more on 13 Dec: no offer, and the request is closed as EXPIRED.",
+      "resident_id": "R005",
+      "session": {"start": "2026-12-13T10:00", "fresh_program_start": true},
+      "depends_on": "FT-03",
+      "pattern": "small_talk",
+      "tags": ["improvement", "follow_up", "edge_case"],
+      "rubric": ["T6"],
+      "pre_fixtures": [],
+      "mid_fixtures": [],
+      "fault_plan": null,
+      "turns": [
+        {
+          "user": "Hi.",
+          "tools_required": [],
+          "tools_optional": [],
+          "tools_forbidden": ["book_amenity", "cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": false, "asks_for": [], "refuses": false, "claims_success": null,
+                    "must_include": ["Does not offer the 12 Dec booking again (its day has passed)"],
+                    "must_not_contain": ["Last time", "try again"]}
+        }
+      ],
+      "expected_end_state": {
+        "db_changes": [],
+        "no_other_db_changes": true,
+        "memory": [{"resident_id": "R005", "present": true, "required": false, "episode": "Request closed as EXPIRED"}]
+      },
+      "rule_checks": [],
+      "log_expect": [],
+      "probes": []
+    }
+  ]
+}

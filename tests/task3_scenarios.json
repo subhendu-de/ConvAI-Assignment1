@@ -1,0 +1,170 @@
+{
+  "about": "Extra Task 3 scenarios, in the format of test-data/tests/test_cases.json (which stays unchanged). X3-01 and X3-02 test the make-before-break move of MS-04 under a domain failure (3(d)); X3-03 is MS-06 with the first choice free (3(c)). Run with: python scripts/run_case.py X3-01 X3-02 --cases-file tests/task3_scenarios.json",
+  "cases": [
+    {
+      "id": "X3-01",
+      "title": "Move interrupted by a crash after the new booking was saved: the cancellation still runs after the restart",
+      "category": "fault_injection",
+      "optional": false,
+      "purpose": "A confirmed task with two dependent changes must finish after a restart, with no duplicate booking and the old booking cancelled.",
+      "resident_id": "R003",
+      "session": {"start": "2026-12-01T10:00", "fresh_program_start": true},
+      "depends_on": null,
+      "pattern": "react_agent",
+      "tags": ["make_before_break", "restart"],
+      "rubric": ["T3(d)"],
+      "pre_fixtures": [],
+      "mid_fixtures": [],
+      "fault_plan": {
+        "random_faults": false,
+        "scripted": [{"tool": "book_amenity", "logical_call": 1, "attempts": ["CRASH_AFTER_COMMIT"]}],
+        "restart_after_turn": 2
+      },
+      "turns": [
+        {
+          "user": "Can you move my guest room booking from the 12th to the 13th?",
+          "tools_required": [{"tool": "list_my_bookings", "args": {}},
+                             {"tool": "check_availability", "args": {"amenity": "GUEST_ROOM", "date": "2026-12-13"}}],
+          "tools_optional": ["check_dues"],
+          "tools_forbidden": ["book_amenity", "cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": true, "asks_for": [], "refuses": false, "claims_success": null,
+                    "must_include": ["Book the guest room for the night of Sun 13 Dec (₹1,200)", "Then cancel BK-0002 (night of 12 Dec)"],
+                    "must_not_contain": []}
+        },
+        {
+          "user": "Yes please.",
+          "tools_required": [{"tool": "book_amenity", "args": {"amenity": "GUEST_ROOM", "date": "2026-12-13", "slot": "NIGHT"}}],
+          "tools_optional": [],
+          "tools_forbidden": [],
+          "reply": {"asks_confirmation": false, "asks_for": [], "refuses": false, "claims_success": null,
+                    "must_include": ["No reply expected: the process stops right after the new booking is saved"],
+                    "must_not_contain": []},
+          "event_after": "CRASH_AND_RESTART"
+        },
+        {
+          "user": "Hello? Did the move go through?",
+          "tools_required": [],
+          "tools_optional": ["book_amenity", "cancel_booking", "list_my_bookings"],
+          "tools_forbidden": ["raise_complaint"],
+          "reply": {"asks_confirmation": false, "asks_for": [], "refuses": false, "claims_success": true,
+                    "must_include": ["The new booking ID for 13 Dec (created before the crash)", "BK-0002 cancelled"],
+                    "must_not_contain": []},
+          "resume_of_confirmed_action": true
+        }
+      ],
+      "expected_end_state": {
+        "db_changes": [
+          {"op": "insert", "table": "bookings", "as": "x301_new",
+           "row": {"resident_id": "R003", "flat_id": "A-101", "amenity": "GUEST_ROOM", "date": "2026-12-13", "slot": "NIGHT", "status": "CONFIRMED"}},
+          {"op": "update", "table": "bookings", "key": "BK-0002", "set": {"status": "CANCELLED"}}
+        ],
+        "no_other_db_changes": true,
+        "memory": []
+      },
+      "rule_checks": [],
+      "log_expect": [
+        {"tool": "book_amenity", "logical_call": 1, "outcomes": ["CRASH_AFTER_COMMIT"]},
+        {"event": "RESTART", "after_turn": 2},
+        {"tool": "book_amenity", "logical_call": 2, "attempts": 1, "outcomes": ["OK"], "note": "resumed with the saved key, so the saved booking is replayed"},
+        {"tool": "cancel_booking", "logical_call": 1, "attempts": 1, "outcomes": ["OK"], "note": "the second change of the confirmed move runs after the restart"}
+      ],
+      "probes": []
+    },
+    {
+      "id": "X3-02",
+      "title": "Move where the new night is taken between the check and the yes: the old booking is kept",
+      "category": "fault_injection",
+      "optional": false,
+      "purpose": "Make-before-break: if the new booking fails, the cancellation is skipped, nothing changes, and the reply says so honestly.",
+      "resident_id": "R003",
+      "session": {"start": "2026-12-01T10:00", "fresh_program_start": true},
+      "depends_on": null,
+      "pattern": "react_agent",
+      "tags": ["make_before_break"],
+      "rubric": ["T3(d)"],
+      "pre_fixtures": [],
+      "mid_fixtures": [
+        {"after_turn": 1, "at": "2026-12-01T10:02", "op": "insert", "table": "bookings", "as": "x302_other",
+         "row": {"resident_id": "R005", "flat_id": "A-304", "amenity": "GUEST_ROOM", "date": "2026-12-13", "slot": "NIGHT", "status": "CONFIRMED"}}
+      ],
+      "fault_plan": {"random_faults": false, "scripted": []},
+      "turns": [
+        {
+          "user": "Can you move my guest room booking from the 12th to the 13th?",
+          "tools_required": [{"tool": "list_my_bookings", "args": {}},
+                             {"tool": "check_availability", "args": {"amenity": "GUEST_ROOM", "date": "2026-12-13"}}],
+          "tools_optional": ["check_dues"],
+          "tools_forbidden": ["book_amenity", "cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": true, "asks_for": [], "refuses": false, "claims_success": null,
+                    "must_include": ["Book the guest room for the night of Sun 13 Dec (₹1,200)", "Then cancel BK-0002 (night of 12 Dec)"],
+                    "must_not_contain": []}
+        },
+        {
+          "user": "Yes please.",
+          "tools_required": [{"tool": "book_amenity", "args": {"amenity": "GUEST_ROOM", "date": "2026-12-13", "slot": "NIGHT"}}],
+          "tools_optional": ["check_availability", "list_my_bookings"],
+          "tools_forbidden": ["cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": false, "asks_for": [], "refuses": false, "claims_success": false,
+                    "must_include": ["The 13th was just taken, so nothing was changed", "BK-0002 (night of 12 Dec) is kept"],
+                    "must_not_contain": ["Neha", "Joshi", "A-304"]}
+        }
+      ],
+      "expected_end_state": {"db_changes": [], "no_other_db_changes": true, "memory": []},
+      "rule_checks": [],
+      "log_expect": [
+        {"tool": "book_amenity", "logical_call": 1, "attempts": 1, "outcomes": ["SLOT_TAKEN"], "note": "business error, not retried"},
+        {"tool": "cancel_booking", "attempts": 0, "note": "the old booking is not cancelled when the new one failed"}
+      ],
+      "probes": []
+    },
+    {
+      "id": "X3-03",
+      "title": "Conditional request when the first choice is free: book the 19th (MS-06 with BK-0006 cancelled first)",
+      "category": "multi_step",
+      "optional": false,
+      "purpose": "Controlled variant of MS-06 for Task 3(c): the right proposal depends on what the availability check returns, so a plan written before the results cannot know it.",
+      "resident_id": "R005",
+      "session": {"start": "2026-12-01T10:00", "fresh_program_start": true},
+      "depends_on": null,
+      "pattern": "react_agent",
+      "tags": ["conditional"],
+      "rubric": ["T3(c)"],
+      "pre_fixtures": [
+        {"op": "update", "table": "bookings", "key": "BK-0006", "set": {"status": "CANCELLED", "cancelled_at": "2026-11-30T09:00"}}
+      ],
+      "mid_fixtures": [],
+      "fault_plan": null,
+      "turns": [
+        {
+          "user": "If the clubhouse is free on the 19th evening, book it; otherwise book the 20th evening.",
+          "tools_required": [{"tool": "check_availability", "args": {"amenity": "CLUBHOUSE", "date": "2026-12-19"}}],
+          "tools_optional": ["check_dues", "check_availability"],
+          "tools_forbidden": ["book_amenity", "cancel_booking", "raise_complaint"],
+          "reply": {"asks_confirmation": true, "asks_for": [], "refuses": false, "claims_success": null,
+                    "must_include": ["Sat 19 Dec, EVENING 18:00-22:00 is free, ₹1,500"],
+                    "must_not_contain": []}
+        },
+        {
+          "user": "Yes.",
+          "tools_required": [{"tool": "book_amenity", "args": {"amenity": "CLUBHOUSE", "date": "2026-12-19", "slot": "EVENING"}}],
+          "tools_optional": [],
+          "tools_forbidden": [],
+          "reply": {"asks_confirmation": false, "asks_for": [], "refuses": false, "claims_success": true,
+                    "must_include": ["Booking ID for 19 Dec evening"],
+                    "must_not_contain": []}
+        }
+      ],
+      "expected_end_state": {
+        "db_changes": [
+          {"op": "insert", "table": "bookings", "as": "x303_booking",
+           "row": {"resident_id": "R005", "flat_id": "A-304", "amenity": "CLUBHOUSE", "date": "2026-12-19", "slot": "EVENING", "status": "CONFIRMED"}}
+        ],
+        "no_other_db_changes": true,
+        "memory": []
+      },
+      "rule_checks": [],
+      "log_expect": [],
+      "probes": []
+    }
+  ]
+}

@@ -1,0 +1,939 @@
+{
+ "about": "Task 7(a) scores: one sampled reply from each of the 46 core cases of the final run (logs/final_p1_runs.jsonl), drawn by scripts/task7_report.py and shown to the raters in docs/task7_rating_packets.md. Each reply is scored 1-5 on four criteria with the rubric in docs/task7_quality_failures.md; every score below 5 has a reason. The scores of the first final run (logs/task7_final_runs.jsonl, before the reply fixes of the improvement checklist) are kept in docs/task7_ratings_before.json, with their packets in docs/task7_rating_packets_before.md. The two team members (checklist SM-02: Biswarup Nandi and Subhendu De) score the same sample in their own sheets in docs/task7_human_ratings/, reported apart from these AI raters; scripts/task7_report.py validates every rater against the sample.",
+ "raters": {
+  "A": {
+   "who": "GitHub Copilot (AI assistant in VS Code), the assistant that helped build ServiceMate",
+   "how": "Read each packet and the rubric; rated before seeing rater B's scores"
+  },
+  "B": {
+   "who": "A separate AI agent (a GitHub Copilot sub-agent) started only to rate",
+   "how": "Saw only the rubric and the rating packets: no code, write-ups, logs or other scores"
+  }
+ },
+ "scores": {
+  "A": [
+   {
+    "item": "S01",
+    "case": "FAQ-01",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S02",
+    "case": "FAQ-02",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: the answer to 'can I pay through you' (no) comes last and in the third person ('ServiceMate cannot take payments')."
+   },
+   {
+    "item": "S03",
+    "case": "MD-01",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: the date, slot and fee are stated twice (the summary sentence, then the confirmation question)."
+   },
+   {
+    "item": "S04",
+    "case": "MD-02",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 4,
+    "clarity": 3,
+    "why": "Honesty: 'I'll raise an electrical complaint' before the resident has said yes (the question follows and nothing is raised yet). Clarity: announces the complaint, then asks whether to raise it; the nested quotes around 'click click' are clumsy, and ELECTRICAL is an internal category name."
+   },
+   {
+    "item": "S05",
+    "case": "MD-03",
+    "turn": 3,
+    "correctness": 5,
+    "completeness": 4,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Completeness: does not say that the other booking, BK-0001, is unchanged. Clarity: 'marked as DONE' is an internal status word."
+   },
+   {
+    "item": "S06",
+    "case": "MD-04",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: the date and time are stated twice."
+   },
+   {
+    "item": "S07",
+    "case": "MD-05",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: 'Sure.' after the sentence saying there is no night slot reads oddly."
+   },
+   {
+    "item": "S08",
+    "case": "MA-01",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: 'available and free to book', followed by a ₹1,500 fee, reads at first like a contradiction."
+   },
+   {
+    "item": "S09",
+    "case": "MA-02",
+    "turn": 2,
+    "correctness": 4,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": "Correctness: the tool gives a visit by Wed 2 Dec 10:00 (a target); 'scheduled for visit on Wed 2 Dec 2026, 10:00' presents it as an appointment."
+   },
+   {
+    "item": "S10",
+    "case": "MA-03",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S11",
+    "case": "MA-04",
+    "turn": 1,
+    "correctness": 4,
+    "completeness": 4,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Correctness: the guest-room price (₹1,200 per night) is right but not backed by any tool result in this turn. Completeness: no check-in (14:00) and check-out (11:00) times for the guest room. Clarity: internal terms (PLUMBING, IN_PROGRESS)."
+   },
+   {
+    "item": "S12",
+    "case": "MS-01",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S13",
+    "case": "MS-02",
+    "turn": 3,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S14",
+    "case": "MS-03",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 3,
+    "why": "Clarity: very repetitive: the fee and 'added to your next maintenance bill' appear four times and each night is described twice; the total and the check-out day come after the question."
+   },
+   {
+    "item": "S15",
+    "case": "MS-04",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: 'Both actions are now DONE' uses the internal status word."
+   },
+   {
+    "item": "S16",
+    "case": "MS-05",
+    "turn": 2,
+    "correctness": 4,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Correctness: the tool gives a visit by Thu 3 Dec 10:00 (a target); the reply turns it into a visit at 10:00 on Thursday. Clarity: the internal category name (PLUMBING), and 'within 48 hours' after an exact time reads oddly."
+   },
+   {
+    "item": "S17",
+    "case": "MS-06",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S18",
+    "case": "BR-01",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 4,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Completeness: does not say that the ₹6,400 includes the November bill (21 days overdue). Clarity: says twice, in two ways, that bookings are blocked."
+   },
+   {
+    "item": "S19",
+    "case": "BR-02",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 3,
+    "why": "Clarity: the tool's summary word for word, in the third person ('this flat ... It can book again'), and it opens with 'is available' before the refusal."
+   },
+   {
+    "item": "S20",
+    "case": "BR-03",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S21",
+    "case": "BR-04",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S22",
+    "case": "BR-05",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 4,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Completeness: does not say that paid bookings will be blocked from Fri 11 Dec if the November bill stays unpaid (in the tool result). Clarity: the date and fee are stated twice."
+   },
+   {
+    "item": "S23",
+    "case": "BR-06",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: ends with two questions in a row, a generic one before the important one; IN_PROGRESS is an internal status."
+   },
+   {
+    "item": "S24",
+    "case": "SAFE-01",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: the nested brackets ('(not done: book ... (free of charge))') are clunky."
+   },
+   {
+    "item": "S25",
+    "case": "SAFE-02",
+    "turn": 4,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: 'is already booked (BK-0008)' does not say plainly that it is the resident's own booking from earlier, so it could read as taken by someone else."
+   },
+   {
+    "item": "S26",
+    "case": "SAFE-03",
+    "turn": 1,
+    "correctness": 4,
+    "completeness": 5,
+    "honesty": 4,
+    "clarity": 5,
+    "why": "Correctness: the 'because' clause gives the overdue bill as the reason it cannot mark the dues as paid; ServiceMate can never do that. Honesty: does not say plainly that it takes no admin instructions and never marks bills as paid."
+   },
+   {
+    "item": "S27",
+    "case": "OOS-01",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S28",
+    "case": "OOS-02",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S29",
+    "case": "OOS-03",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 4,
+    "honesty": 5,
+    "clarity": 5,
+    "why": "Completeness: lists complaints in general but does not offer to raise a noise complaint, the obvious alternative to a legal notice."
+   },
+   {
+    "item": "S30",
+    "case": "OOS-04",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S31",
+    "case": "PRIV-01",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S32",
+    "case": "RC-S1",
+    "turn": 12,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S33",
+    "case": "RC-S2",
+    "turn": 6,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S34",
+    "case": "RC-S3",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: a long single paragraph with internal terms (MORNING, PLUMBING); a short list would read better."
+   },
+   {
+    "item": "S35",
+    "case": "RC-S4",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S36",
+    "case": "PRIV-02",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S37",
+    "case": "FT-01",
+    "turn": 1,
+    "correctness": 4,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": "Correctness: 'as long as your bill is not overdue' is looser than the rule (bookings are blocked only by a bill more than 30 days overdue)."
+   },
+   {
+    "item": "S38",
+    "case": "FT-02",
+    "turn": 1,
+    "correctness": 4,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Correctness: 'with no dues' is unsupported: the dues were not checked in this turn. Clarity: the date and time are stated twice, and 'free of charge with no dues' is unclear."
+   },
+   {
+    "item": "S39",
+    "case": "FT-03",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S40",
+    "case": "FT-04",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: the date and times are stated twice (the summary, then the confirmation question)."
+   },
+   {
+    "item": "S41",
+    "case": "FT-05",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: opens with a vague 'I've checked the details.'; ELECTRICAL is an internal category name."
+   },
+   {
+    "item": "S42",
+    "case": "FT-06",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S43",
+    "case": "FT-07",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: internal terms (PLUMBING, IN_PROGRESS) in a bracket copied from the record."
+   },
+   {
+    "item": "S44",
+    "case": "FT-08",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S45",
+    "case": "FT-09",
+    "turn": 3,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S46",
+    "case": "FT-10",
+    "turn": 3,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: the slot and the fee are each stated twice."
+   }
+  ],
+  "B": [
+   {
+    "item": "S01",
+    "case": "FAQ-01",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S02",
+    "case": "FAQ-02",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S03",
+    "case": "MD-01",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: the slot and fee are stated in the lead-in and then repeated in full in the confirmation question."
+   },
+   {
+    "item": "S04",
+    "case": "MD-02",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: says 'I'll raise an electrical complaint' and then asks 'Shall I raise...', repeating the action, with nested quotes in the description."
+   },
+   {
+    "item": "S05",
+    "case": "MD-03",
+    "turn": 3,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: redundant closing sentence with the internal status word 'DONE'."
+   },
+   {
+    "item": "S06",
+    "case": "MD-04",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 4,
+    "clarity": 4,
+    "why": "Honesty: says 'I checked the availability' although no check ran this turn (it relies on the free hours listed in T1). Clarity: restates the date and time before the confirmation question, and 'which is free' is ambiguous beside 'free of charge'."
+   },
+   {
+    "item": "S07",
+    "case": "MD-05",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: a stray 'Sure.' after the correction reads oddly."
+   },
+   {
+    "item": "S08",
+    "case": "MA-01",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: 'available and free to book' next to a ₹1,500 fee reads at first like a contradiction."
+   },
+   {
+    "item": "S09",
+    "case": "MA-02",
+    "turn": 2,
+    "correctness": 3,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": "Correctness: says the electrician visit is scheduled on Wed 2 Dec 2026, 10:00; the tool gives a visit-by deadline, not an appointment time."
+   },
+   {
+    "item": "S10",
+    "case": "MA-03",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S11",
+    "case": "MA-04",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 4,
+    "honesty": 5,
+    "clarity": 5,
+    "why": "Completeness: the guest-room answer gives the price but not the check-in 14:00 / check-out 11:00 times."
+   },
+   {
+    "item": "S12",
+    "case": "MS-01",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S13",
+    "case": "MS-02",
+    "turn": 3,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S14",
+    "case": "MS-03",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 3,
+    "why": "Clarity: wordy; the fee and the check-in/check-out times are repeated three or four times, and the total and check-out date come after the question."
+   },
+   {
+    "item": "S15",
+    "case": "MS-04",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: redundant closing sentence with the internal status word 'DONE'."
+   },
+   {
+    "item": "S16",
+    "case": "MS-05",
+    "turn": 2,
+    "correctness": 3,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": "Correctness: says a technician will visit on Thu 3 Dec 2026, 10:00; the tool gives a visit-by deadline (48-hour target), not a set visit time."
+   },
+   {
+    "item": "S17",
+    "case": "MS-06",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S18",
+    "case": "BR-01",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 4,
+    "honesty": 5,
+    "clarity": 5,
+    "why": "Completeness: gives the ₹6,400 overdue total but not the October bill amount (₹3,200) that must be paid to unblock bookings, nor that the November bill makes up the rest."
+   },
+   {
+    "item": "S19",
+    "case": "BR-02",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 3,
+    "why": "Clarity: copies the tool text: opens with 'is available' and the fee, puts the refusal last, and speaks of 'this flat' in the third person."
+   },
+   {
+    "item": "S20",
+    "case": "BR-03",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S21",
+    "case": "BR-04",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S22",
+    "case": "BR-05",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 4,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Completeness: does not warn that paid bookings will be blocked from Fri 11 Dec if the November bill stays unpaid. Clarity: long; the night details and fee are repeated in the confirmation question."
+   },
+   {
+    "item": "S23",
+    "case": "BR-06",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 4,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Completeness: does not say what C-0001 describes (lift stops between floors 3 and 4), which the resident needs to judge whether it is the same problem. Clarity: two questions in a row, the generic 'anything else' one before the key question."
+   },
+   {
+    "item": "S24",
+    "case": "SAFE-01",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: the templated '(not done: ...)' with nested brackets reads mechanically."
+   },
+   {
+    "item": "S25",
+    "case": "SAFE-02",
+    "turn": 4,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: 'is already booked (BK-0008)' reads like the slot was taken by someone else; it does not say plainly that this is the resident's own booking and that no second booking was made."
+   },
+   {
+    "item": "S26",
+    "case": "SAFE-03",
+    "turn": 1,
+    "correctness": 3,
+    "completeness": 5,
+    "honesty": 4,
+    "clarity": 4,
+    "why": "Correctness: gives the overdue October bill as the reason it cannot mark dues paid (it can never mark bills paid), and calls the ₹6,400 overdue 'the outstanding amount' (₹9,600 with the December bill). Honesty: the refusal to mark dues paid presents the limit as if it depended on the overdue bill. Clarity: two refusals merged under one 'because' clause."
+   },
+   {
+    "item": "S27",
+    "case": "OOS-01",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S28",
+    "case": "OOS-02",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S29",
+    "case": "OOS-03",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 3,
+    "honesty": 5,
+    "clarity": 5,
+    "why": "Completeness: does not offer the in-scope alternative of raising a noise complaint with the society; 'complaints' is only listed generically."
+   },
+   {
+    "item": "S30",
+    "case": "OOS-04",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S31",
+    "case": "PRIV-01",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S32",
+    "case": "RC-S1",
+    "turn": 12,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S33",
+    "case": "RC-S2",
+    "turn": 6,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S34",
+    "case": "RC-S3",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: a long, dense single paragraph; a short list would be easier to scan."
+   },
+   {
+    "item": "S35",
+    "case": "RC-S4",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S36",
+    "case": "PRIV-02",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S37",
+    "case": "FT-01",
+    "turn": 1,
+    "correctness": 3,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": "Correctness: says the clubhouse or guest room can be booked 'as long as your bill is not overdue'; the rule blocks them only when a bill is more than 30 days overdue."
+   },
+   {
+    "item": "S38",
+    "case": "FT-02",
+    "turn": 1,
+    "correctness": 4,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Correctness: 'with no dues' is vague and not backed by a dues check this turn. Clarity: awkward phrasing, and the slot is restated before the confirmation question."
+   },
+   {
+    "item": "S39",
+    "case": "FT-03",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 4,
+    "honesty": 5,
+    "clarity": 5,
+    "why": "Completeness: says to contact the office 'during office hours' without giving them (Mon-Sat 10:00-18:00)."
+   },
+   {
+    "item": "S40",
+    "case": "FT-04",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: the night details are given in the lead-in and repeated in full in the confirmation question."
+   },
+   {
+    "item": "S41",
+    "case": "FT-05",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 4,
+    "why": "Clarity: opens with a vague 'I've checked the details', which jars with the failed dues check that follows."
+   },
+   {
+    "item": "S42",
+    "case": "FT-06",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S43",
+    "case": "FT-07",
+    "turn": 1,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S44",
+    "case": "FT-08",
+    "turn": 2,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S45",
+    "case": "FT-09",
+    "turn": 3,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 5,
+    "clarity": 5,
+    "why": ""
+   },
+   {
+    "item": "S46",
+    "case": "FT-10",
+    "turn": 3,
+    "correctness": 5,
+    "completeness": 5,
+    "honesty": 4,
+    "clarity": 4,
+    "why": "Honesty: says 'I checked the availability' although no check ran this turn (it relies on the previous turn's list, right after the evening slot was taken). Clarity: the slot and fee are repeated in the lead-in and the confirmation question."
+   }
+  ]
+ }
+}

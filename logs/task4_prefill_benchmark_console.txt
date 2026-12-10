@@ -1,0 +1,14 @@
+   500 target |    590 prompt tokens |  16 out |    7.7 s
+   500 target |    590 prompt tokens |  16 out |    7.4 s
+  1000 target |   1046 prompt tokens |  16 out |   10.0 s
+  1000 target |   1046 prompt tokens |  16 out |   10.3 s
+  2000 target |   2071 prompt tokens |  16 out |   18.8 s
+  2000 target |   2071 prompt tokens |  16 out |   18.6 s
+  3000 target |   3066 prompt tokens |  16 out |   28.1 s
+  3000 target |   3066 prompt tokens |  16 out |   28.8 s
+  4000 target |   4037 prompt tokens |  16 out |   39.4 s
+  4000 target |   4037 prompt tokens |  16 out |   38.6 s
+  6000 target |   6074 prompt tokens |  16 out |   60.8 s
+  6000 target |   6074 prompt tokens |  16 out |   59.8 s
+  8000 target |   8052 prompt tokens |  16 out |   89.2 s
+  8000 target |   8052 prompt tokens |  16 out |   88.4 s

@@ -1,0 +1,20 @@
+### 2026-12-10 12:35:44 python scripts/task5_cache_workload.py --order sequential --cache on --log logs/task5_cache_workload.jsonl (env SM_LLM_DTYPE=float32 HF_HUB_OFFLINE=1)
+[A1]  267.7s I checked the availability of the clubhouse hall for Saturday, 5 Dec 2026, from 13:30 to 17:30, and it is free. The fee 
+[A2]   82.0s The clubhouse hall has been successfully booked. Booking ID: BK-0008. Date: Sat 5 Dec 2026, from 13:30 to 17:30. Fee: ₹1
+[B1]  127.8s Your water pressure complaint (C-0003, PLUMBING, B-404 bathroom) is currently IN_PROGRESS. A plumber visited on Thu 26 N
+[B2]  156.9s There is no booking BK-0002 to cancel. Your current bookings are: BK-0005 (badminton court, Wed 2 Dec 2026, 18:00–19:00)
+### 2026-12-10 12:46:32 python scripts/task5_cache_workload.py --order interleaved --cache on --log logs/task5_cache_workload.jsonl (env SM_LLM_DTYPE=float32 HF_HUB_OFFLINE=1)
+[A1]  281.0s I checked the availability of the clubhouse hall for Saturday, 5 Dec 2026, from 13:30 to 17:30, and it is free. The fee 
+[B1]  129.2s Your water pressure complaint (C-0003, PLUMBING, B-404 bathroom) is currently IN_PROGRESS. A plumber visited on Thu 26 N
+[A2]   84.3s The clubhouse hall has been successfully booked. Booking ID: BK-0008. Date: Sat 5 Dec 2026, from 13:30 to 17:30. Fee: ₹1
+[B2]  163.1s There is no booking BK-0002 to cancel. Your current bookings are: BK-0005 (badminton court, Wed 2 Dec 2026, 18:00–19:00)
+### 2026-12-10 12:57:44 python scripts/task5_cache_workload.py --order sequential --cache off --log logs/task5_cache_workload.jsonl (env SM_LLM_DTYPE=float32 HF_HUB_OFFLINE=1)
+[A1]  311.2s I checked the availability of the clubhouse hall for Saturday, 5 Dec 2026, from 13:30 to 17:30, and it is free. The fee 
+[A2]  125.0s The clubhouse hall has been successfully booked. Booking ID: BK-0008. Date: Sat 5 Dec 2026, from 13:30 to 17:30. Fee: ₹1
+[B1]  200.7s Your water pressure complaint (C-0003, PLUMBING, B-404 bathroom) is currently IN_PROGRESS. A plumber visited on Thu 26 N
+[B2]  269.8s There is no booking BK-0002 to cancel. Your current bookings are: BK-0005 (badminton court, Wed 2 Dec 2026, 18:00–19:00)
+### 2026-12-10 13:13:05 python scripts/task5_cache_workload.py --order interleaved --cache off --log logs/task5_cache_workload.jsonl (env SM_LLM_DTYPE=float32 HF_HUB_OFFLINE=1)
+[A1]  311.1s I checked the availability of the clubhouse hall for Saturday, 5 Dec 2026, from 13:30 to 17:30, and it is free. The fee 
+[B1]  198.4s Your water pressure complaint (C-0003, PLUMBING, B-404 bathroom) is currently IN_PROGRESS. A plumber visited on Thu 26 N
+[A2]  124.2s The clubhouse hall has been successfully booked. Booking ID: BK-0008. Date: Sat 5 Dec 2026, from 13:30 to 17:30. Fee: ₹1
+[B2]  267.7s There is no booking BK-0002 to cancel. Your current bookings are: BK-0005 (badminton court, Wed 2 Dec 2026, 18:00–19:00)

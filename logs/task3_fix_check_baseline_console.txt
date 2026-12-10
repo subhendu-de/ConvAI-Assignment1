@@ -1,0 +1,20 @@
+
+run run-20261206-161452 -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task3_fix_check_baseline_runs.jsonl
+
+=== X3-03: Conditional request when the first choice is free: book the 19th (MS-06 with BK-0006 cancelled first) | resident R005 | 2026-12-01T10:00
+[T1] resident> If the clubhouse is free on the 19th evening, book it; otherwise book the 20th evening.
+[T1] servicemate> The clubhouse hall on Saturday, 19th December 2026, evening (18:00–22:00), is free and available. I'll book that slot for you. A booking fee of ₹1500 will be added to your next maintenance bill. Would you like to proceed?
+      pattern=react_agent llm_calls=3 tokens=4476+344 tool_calls=2 attempts=2 time=380.3s
+[T2] resident> Yes.
+[T2] servicemate> I checked the availability of the clubhouse hall on Saturday, 19th December 2026, evening (18:00–22:00), and confirmed it is free. I also verified your dues and found no overdue bills. Shall I book the clubhouse hall on Sat 19 Dec 2026, EVENING 18:00-22:00 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=3 tokens=5166+351 tool_calls=2 attempts=3 time=324.2s
+  database changes: (no changes)
+
+=== MS-06: Conditional request: book the 19th if free, otherwise the 20th | resident R005 | 2026-12-01T10:00
+[T1] resident> If the clubhouse is free on the 19th evening, book it; otherwise book the 20th evening.
+[T1] servicemate> I checked the availability of the clubhouse hall and found that the evening slot on Sat 19 Dec 2026 is taken, while the evening slot on Sun 20 Dec 2026 is free. Shall I book the clubhouse hall on Sun 20 Dec 2026, EVENING 18:00-22:00 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=3 tokens=4816+343 tool_calls=3 attempts=4 time=243.5s
+[T2] resident> Yes, book the 20th.
+[T2] servicemate> The clubhouse hall has been successfully booked for Sun 20 Dec 2026, EVENING 18:00-22:00. Booking ID: BK-0008. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2721+115 tool_calls=1 attempts=1 time=97.9s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-20 EVENING CONFIRMED

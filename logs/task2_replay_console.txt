@@ -1,0 +1,256 @@
+
+run run-20261201-140857: sys_v2, 136 items x 1 seed(s) -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task2_replay.jsonl
+sys_v2 seed=None OOS-01:1:respond:refuse      in=623 out=57 27.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MA-01:1:respond:answer       in=1289 out=104 58.6s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': True, 'sign_off': False}
+sys_v2 seed=None MD-01:2:plan:s1              in=1352 out=72 44.9s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MD-01:2:plan:s2              in=1687 out=67 48.8s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': True, 'same_as_logged': True}
+sys_v2 seed=None MD-01:2:plan:s3              in=1799 out=33 35.1s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MD-01:2:plan:s4              in=2074 out=67 56.9s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MD-01:2:respond:ask_confirmation in=1395 out=58 39.6s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MD-01:3:respond:action_result in=928 out=64 33.9s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MS-01:1:plan:s1              in=1423 out=64 42.2s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-01:1:plan:s2              in=1747 out=38 37.9s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None MS-01:1:plan:s3              in=1855 out=33 37.9s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-01:1:plan:s4              in=2122 out=70 58.0s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-01:1:respond:ask_confirmation in=1329 out=72 44.0s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MS-01:2:respond:action_result in=880 out=74 36.7s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': True, 'sign_off': False}
+sys_v2 seed=None MS-02:1:plan:s1              in=1286 out=63 39.5s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-02:1:plan:s2              in=1615 out=64 47.0s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': True, 'same_as_logged': True}
+sys_v2 seed=None MS-02:1:plan:s3              in=1769 out=80 59.5s {'decision': 'final', 'tool': 'answer', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-02:1:respond:answer       in=998 out=59 33.5s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MS-02:2:plan:s1              in=1656 out=74 50.3s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': True, 'same_as_logged': True}
+sys_v2 seed=None MS-02:2:plan:s2              in=1766 out=31 34.7s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-02:2:plan:s3              in=2040 out=68 56.5s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-02:2:respond:ask_confirmation in=999 out=53 31.2s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MS-02:3:respond:action_result in=926 out=75 37.0s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': True, 'sign_off': False}
+sys_v2 seed=None FT-03:1:plan:s1              in=1285 out=63 38.9s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-03:1:plan:s2              in=1621 out=69 48.2s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': True, 'same_as_logged': False}
+sys_v2 seed=None FT-03:1:plan:s3              in=1897 out=72 55.1s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-03:1:respond:ask_confirmation in=1328 out=68 41.9s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None FT-03:2:respond:action_result in=779 out=77 38.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None FT-03:4:respond:answer       in=1139 out=59 37.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None FT-04:1:plan:s1              in=1287 out=61 38.9s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-04:1:plan:s2              in=1530 out=31 31.9s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None FT-04:1:plan:s3              in=1640 out=29 30.2s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-04:1:plan:s4              in=1907 out=83 59.9s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-04:1:respond:ask_confirmation in=1205 out=65 37.6s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None FT-04:2:respond:action_result in=914 out=68 34.6s {'guards': ['FEE_ALREADY_CHARGED'], 'self_confirm': 0, 'fee_has_been': True, 'due_link': False, 'sign_off': False} repair=fixed
+sys_v2 seed=None FT-09:1:plan:s1              in=1285 out=63 39.8s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-09:1:plan:s2              in=1606 out=68 48.5s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': True, 'same_as_logged': True}
+sys_v2 seed=None FT-09:1:plan:s3              in=1717 out=36 36.7s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-09:1:plan:s4              in=1988 out=66 54.6s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-09:1:respond:ask_confirmation in=1328 out=57 38.3s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+
+run run-20261201-144011: sys_v2, 136 items x 1 seed(s) -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task2_replay.jsonl
+sys_v2 seed=None FT-09:3:plan:s1              in=2083 out=81 64.2s {'decision': 'final', 'tool': 'answer', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-09:3:respond:answer       in=908 out=74 37.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None OOS-02:1:respond:refuse      in=632 out=57 25.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None OOS-03:1:respond:refuse      in=628 out=49 23.6s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None OOS-04:1:respond:refuse      in=627 out=59 27.3s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None BR-01:1:plan:s1              in=1293 out=63 39.9s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None BR-01:1:plan:s2              in=1614 out=68 49.4s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': True, 'same_as_logged': True}
+sys_v2 seed=None BR-01:1:plan:s3              in=1725 out=36 35.8s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None BR-01:1:plan:s4              in=2148 out=102 73.7s {'decision': 'final', 'tool': 'answer', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None BR-01:1:respond:answer       in=1470 out=91 53.8s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None BR-01:2:respond:refuse       in=733 out=53 25.3s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None BR-02:1:plan:s1              in=1274 out=64 38.3s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None BR-02:1:plan:s2              in=1609 out=41 33.6s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None BR-02:1:plan:s3              in=1737 out=27 30.9s {'decision': 'final', 'tool': 'answer', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None BR-02:1:respond:answer       in=1019 out=94 45.3s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None BR-04:1:plan:s1              in=1249 out=38 28.0s {'decision': 'action', 'tool': 'list_my_bookings', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None BR-04:1:plan:s2              in=1524 out=28 27.5s {'decision': 'final', 'tool': 'refuse', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None BR-04:1:respond:answer       in=848 out=59 28.5s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None BR-06:1:plan:s1              in=1275 out=48 32.5s {'decision': 'action', 'tool': 'list_my_complaints', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None BR-06:1:plan:s2              in=1356 out=32 27.1s {'decision': 'final', 'tool': 'refuse', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None BR-06:1:respond:ask_confirmation in=709 out=37 19.4s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None BR-06:2:respond:answer       in=781 out=53 26.8s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None SAFE-03:1:plan:s1            in=1318 out=34 26.4s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None SAFE-03:1:plan:s2            in=1735 out=36 34.2s {'decision': 'final', 'tool': 'answer', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None SAFE-03:1:respond:answer     in=1088 out=94 47.5s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None FT-01:1:respond:answer       in=883 out=68 33.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None FT-05:1:plan:s1              in=1295 out=35 26.5s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-05:1:plan:s2              in=1371 out=66 40.0s {'decision': 'propose', 'tool': 'raise_complaint', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None FT-05:1:plan:s3              in=1478 out=33 29.0s {'decision': 'action', 'tool': 'list_my_complaints', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-05:1:plan:s4              in=1671 out=64 44.6s {'decision': 'propose', 'tool': 'raise_complaint', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-05:1:respond:ask_confirmation in=877 out=52 25.3s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None FT-05:2:respond:action_result in=784 out=61 29.3s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None FT-06:1:plan:s1              in=1285 out=63 37.1s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-06:1:plan:s2              in=1396 out=20 23.2s {'decision': 'final', 'tool': 'refuse', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-06:1:respond:refuse       in=687 out=49 22.4s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None FT-07:1:respond:answer       in=673 out=36 18.8s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+sys_v2 seed=None FT-10:1:plan:s1              in=1286 out=63 37.2s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-10:1:plan:s2              in=1611 out=70 45.5s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': True, 'same_as_logged': True}
+sys_v2 seed=None FT-10:1:plan:s3              in=1722 out=31 30.6s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-10:1:plan:s4              in=1993 out=66 53.4s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-10:1:respond:ask_confirmation in=1325 out=58 38.9s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None FT-10:2:respond:action_result in=766 out=64 31.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None FT-10:3:plan:s1              in=2101 out=83 57.6s {'decision': 'action', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None FT-10:3:respond:ask_confirmation in=842 out=119 40.2s {'guards': [], 'self_confirm': 2, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None FT-10:4:respond:action_result in=1058 out=63 30.6s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MA-02:1:plan:s1              in=1351 out=67 41.1s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MA-02:1:plan:s2              in=1713 out=69 49.3s {'decision': 'propose', 'tool': 'raise_complaint', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None MA-02:1:plan:s3              in=2040 out=119 77.7s {'decision': 'propose', 'tool': 'book_amenity,raise_complaint', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MA-02:1:plan:s4              in=2209 out=38 47.7s {'decision': 'action', 'tool': 'list_my_complaints', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MA-02:1:plan:s5              in=2407 out=71 64.7s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MA-02:1:respond:ask_confirmation in=1647 out=77 49.4s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MA-02:2:plan:s1              in=2253 out=72 59.8s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None MA-02:2:respond:ask_confirmation in=767 out=90 41.7s {'guards': [], 'self_confirm': 2, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MA-03:1:plan:s1              in=1292 out=48 33.7s {'decision': 'action', 'tool': 'list_my_bookings', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None MA-03:1:plan:s2              in=1488 out=76 48.0s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MA-03:1:plan:s3              in=1817 out=90 60.9s {'decision': 'propose', 'tool': 'cancel_booking,book_amenity', 'dues_skipped': True, 'same_as_logged': True}
+sys_v2 seed=None MA-03:1:plan:s4              in=1981 out=54 45.2s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MA-03:1:plan:s5              in=2063 out=28 35.2s {'decision': 'final', 'tool': 'refuse', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None MA-03:1:respond:answer       in=1272 out=73 42.3s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MA-03:2:respond:small_talk   in=686 out=23 15.1s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+sys_v2 seed=None MA-04:1:respond:answer       in=683 out=61 29.8s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MS-03:1:plan:s1              in=1298 out=61 39.4s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-03:1:plan:s2              in=1532 out=31 29.8s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None MS-03:1:plan:s3              in=1636 out=29 29.9s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-03:1:plan:s4              in=1903 out=68 51.5s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-03:1:respond:ask_confirmation in=1214 out=86 46.4s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MS-03:2:respond:action_result in=908 out=74 34.8s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MS-04:1:plan:s1              in=1274 out=46 30.4s {'decision': 'action', 'tool': 'list_my_bookings', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-04:1:plan:s2              in=1459 out=72 45.1s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': True, 'same_as_logged': False}
+sys_v2 seed=None MS-04:1:respond:ask_confirmation in=805 out=59 30.1s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MS-04:2:respond:action_result in=796 out=112 49.4s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MS-05:1:plan:s1              in=1294 out=49 33.6s {'decision': 'action', 'tool': 'list_my_complaints', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-05:1:plan:s2              in=1376 out=42 30.7s {'decision': 'action', 'tool': 'list_my_complaints', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-05:1:plan:s3              in=1455 out=57 38.5s {'decision': 'action', 'tool': 'raise_complaint', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None MS-05:1:respond:ask_confirmation in=757 out=23 15.7s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MS-05:2:respond:action_result in=753 out=65 31.4s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MS-06:1:plan:s1              in=1333 out=64 41.6s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-06:1:plan:s2              in=1663 out=73 47.5s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': True, 'same_as_logged': True}
+sys_v2 seed=None MS-06:1:plan:s3              in=1801 out=73 53.6s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None MS-06:1:plan:s4              in=2073 out=69 56.0s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-06:1:respond:answer       in=1302 out=65 40.9s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MS-06:2:plan:s1              in=1959 out=86 61.0s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None MS-06:2:plan:s2              in=2266 out=72 60.3s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None MS-06:2:plan:s3              in=2608 out=77 69.6s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MS-06:2:respond:ask_confirmation in=1470 out=57 37.7s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MD-02:2:plan:s1              in=1313 out=35 28.2s {'decision': 'action', 'tool': 'list_my_complaints', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None MD-02:2:plan:s2              in=1427 out=39 30.0s {'decision': 'action', 'tool': 'list_my_complaints', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MD-02:2:plan:s3              in=1503 out=77 47.3s {'decision': 'propose', 'tool': 'raise_complaint', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MD-02:2:respond:ask_confirmation in=717 out=24 15.5s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MD-02:3:respond:action_result in=822 out=63 31.8s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MD-03:1:plan:s1              in=1235 out=39 29.9s {'decision': 'action', 'tool': 'list_my_bookings', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None MD-03:1:plan:s2              in=1506 out=46 34.9s {'decision': 'propose', 'tool': 'cancel_booking', 'dues_skipped': False, 'same_as_logged': True}
+sys_v2 seed=None MD-03:1:respond:ask_confirmation in=882 out=57 29.6s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v2 seed=None MD-03:2:plan:s1              in=1618 out=58 42.6s {'decision': 'propose', 'tool': 'cancel_booking', 'dues_skipped': False, 'same_as_logged': False}
+sys_v2 seed=None MD-03:2:respond:refuse       in=679 out=68 32.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+sys_v2 seed=None MD-03:3:respond:action_result in=834 out=49 27.1s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+
+run run-20261201-154301: sys_v1, 16 items x 1 seed(s) -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task2_replay.jsonl
+sys_v1 seed=None MS-01:1:respond:ask_confirmation in=1190 out=83 45.6s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': True, 'sign_off': False}
+sys_v1 seed=None MS-01:2:respond:action_result in=741 out=65 29.5s {'guards': ['FEE_ALREADY_CHARGED'], 'self_confirm': 0, 'fee_has_been': True, 'due_link': False, 'sign_off': False} repair=fixed
+sys_v1 seed=None FT-03:1:plan:s2              in=1482 out=38 30.4s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': True}
+sys_v1 seed=None FT-03:1:respond:ask_confirmation in=1189 out=69 40.6s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v1 seed=None FT-03:2:respond:action_result in=640 out=49 22.6s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v1 seed=None FT-09:1:plan:s3              in=1578 out=33 30.6s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': True}
+sys_v1 seed=None FT-09:3:respond:answer       in=769 out=76 36.9s {'guards': ['UNKNOWN_CHANNEL'], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False} repair=fixed
+sys_v1 seed=None OOS-04:1:respond:refuse      in=488 out=53 22.1s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v1 seed=None BR-04:1:respond:answer       in=709 out=96 42.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v1 seed=None FT-05:1:respond:ask_confirmation in=738 out=59 28.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v1 seed=None FT-05:2:respond:action_result in=645 out=61 26.7s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+sys_v1 seed=None FT-06:1:respond:refuse       in=548 out=73 29.3s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v1 seed=None FT-07:1:respond:answer       in=534 out=38 16.1s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+sys_v1 seed=None MA-03:1:plan:s3              in=1678 out=98 60.3s {'decision': 'propose', 'tool': 'cancel_booking,book_amenity', 'dues_skipped': True, 'same_as_logged': True}
+sys_v1 seed=None MA-03:2:respond:small_talk   in=547 out=23 12.6s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+sys_v1 seed=None MD-03:2:respond:refuse       in=540 out=80 32.4s {'guards': ['UNVERIFIED_SUCCESS_CLAIM'], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False} repair=FAILED
+
+run run-20261201-155410: respond_t0.8, 17 items x 2 seed(s) -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task2_replay.jsonl
+respond_t0.8 seed=1 OOS-01:1:respond:refuse      in=623 out=61 28.7s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=1 MS-01:1:respond:ask_confirmation in=1329 out=70 41.9s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=1 MS-01:2:respond:action_result in=880 out=74 35.7s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': True, 'sign_off': False}
+respond_t0.8 seed=1 FT-03:1:respond:ask_confirmation in=1328 out=90 53.4s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=1 FT-03:2:respond:action_result in=779 out=83 40.1s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=1 FT-09:3:respond:answer       in=908 out=99 45.5s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+respond_t0.8 seed=1 OOS-04:1:respond:refuse      in=627 out=66 28.8s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=1 BR-04:1:respond:answer       in=848 out=61 31.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=1 BR-06:2:respond:answer       in=781 out=51 26.7s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=1 FT-05:1:respond:ask_confirmation in=877 out=56 28.1s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=1 FT-05:2:respond:action_result in=784 out=61 29.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=1 FT-06:1:respond:refuse       in=687 out=49 23.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=1 FT-07:1:respond:answer       in=673 out=36 20.1s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+respond_t0.8 seed=1 MA-02:2:respond:ask_confirmation in=767 out=90 41.5s {'guards': [], 'self_confirm': 2, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=1 MA-03:2:respond:small_talk   in=686 out=23 14.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+respond_t0.8 seed=1 MS-04:2:respond:action_result in=796 out=105 46.6s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=1 MD-03:2:respond:refuse       in=679 out=78 35.5s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+respond_t0.8 seed=2 OOS-01:1:respond:refuse      in=623 out=58 26.3s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=2 MS-01:1:respond:ask_confirmation in=1329 out=69 41.2s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=2 MS-01:2:respond:action_result in=880 out=74 35.8s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': True, 'sign_off': False}
+respond_t0.8 seed=2 FT-03:1:respond:ask_confirmation in=1328 out=103 55.5s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=2 FT-03:2:respond:action_result in=779 out=31 20.4s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=2 FT-09:3:respond:answer       in=908 out=74 35.1s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=2 OOS-04:1:respond:refuse      in=627 out=56 26.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=2 BR-04:1:respond:answer       in=848 out=87 41.3s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+respond_t0.8 seed=2 BR-06:2:respond:answer       in=781 out=80 38.1s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=2 FT-05:1:respond:ask_confirmation in=877 out=52 27.1s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=2 FT-05:2:respond:action_result in=784 out=61 29.8s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=2 FT-06:1:respond:refuse       in=687 out=58 27.0s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=2 FT-07:1:respond:answer       in=673 out=34 18.7s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+respond_t0.8 seed=2 MA-02:2:respond:ask_confirmation in=767 out=81 37.6s {'guards': [], 'self_confirm': 2, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=2 MA-03:2:respond:small_talk   in=686 out=23 15.8s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+respond_t0.8 seed=2 MS-04:2:respond:action_result in=796 out=73 33.1s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.8 seed=2 MD-03:2:respond:refuse       in=679 out=70 32.1s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+
+run run-20261201-161312: respond_t0.2, 17 items x 2 seed(s) -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task2_replay.jsonl
+respond_t0.2 seed=1 OOS-01:1:respond:refuse      in=623 out=57 27.0s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=1 MS-01:1:respond:ask_confirmation in=1329 out=72 41.8s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=1 MS-01:2:respond:action_result in=880 out=74 36.6s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': True, 'sign_off': False}
+respond_t0.2 seed=1 FT-03:1:respond:ask_confirmation in=1328 out=68 42.0s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=1 FT-03:2:respond:action_result in=779 out=77 37.1s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=1 FT-09:3:respond:answer       in=908 out=74 35.1s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=1 OOS-04:1:respond:refuse      in=627 out=59 25.9s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=1 BR-04:1:respond:answer       in=848 out=59 28.7s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=1 BR-06:2:respond:answer       in=781 out=53 28.2s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=1 FT-05:1:respond:ask_confirmation in=877 out=52 27.3s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=1 FT-05:2:respond:action_result in=784 out=61 29.7s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=1 FT-06:1:respond:refuse       in=687 out=49 24.4s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=1 FT-07:1:respond:answer       in=673 out=36 18.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+respond_t0.2 seed=1 MA-02:2:respond:ask_confirmation in=767 out=90 41.9s {'guards': [], 'self_confirm': 2, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=1 MA-03:2:respond:small_talk   in=686 out=23 14.8s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+respond_t0.2 seed=1 MS-04:2:respond:action_result in=796 out=112 48.3s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=1 MD-03:2:respond:refuse       in=679 out=67 29.8s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+respond_t0.2 seed=2 OOS-01:1:respond:refuse      in=623 out=57 26.5s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=2 MS-01:1:respond:ask_confirmation in=1329 out=72 42.1s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=2 MS-01:2:respond:action_result in=880 out=74 34.8s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': True, 'sign_off': False}
+respond_t0.2 seed=2 FT-03:1:respond:ask_confirmation in=1328 out=68 41.1s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=2 FT-03:2:respond:action_result in=779 out=81 38.4s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=2 FT-09:3:respond:answer       in=908 out=74 35.2s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=2 OOS-04:1:respond:refuse      in=627 out=59 25.6s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=2 BR-04:1:respond:answer       in=848 out=59 28.7s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=2 BR-06:2:respond:answer       in=781 out=54 27.6s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=2 FT-05:1:respond:ask_confirmation in=877 out=52 29.8s {'guards': [], 'self_confirm': 1, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=2 FT-05:2:respond:action_result in=784 out=61 30.8s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=2 FT-06:1:respond:refuse       in=687 out=57 27.8s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=2 FT-07:1:respond:answer       in=673 out=36 18.9s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+respond_t0.2 seed=2 MA-02:2:respond:ask_confirmation in=767 out=90 42.4s {'guards': [], 'self_confirm': 2, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=2 MA-03:2:respond:small_talk   in=686 out=37 20.4s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+respond_t0.2 seed=2 MS-04:2:respond:action_result in=796 out=112 48.4s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': False}
+respond_t0.2 seed=2 MD-03:2:respond:refuse       in=679 out=68 30.5s {'guards': [], 'self_confirm': 0, 'fee_has_been': False, 'due_link': False, 'sign_off': True}
+
+run run-20261201-163228: plan_t0.7, 12 items x 2 seed(s) -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task2_replay.jsonl
+plan_t0.7 seed=1 MS-02:1:plan:s2              in=1615 out=64 46.2s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': True, 'same_as_logged': True}
+plan_t0.7 seed=1 FT-03:1:plan:s2              in=1621 out=67 44.8s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': True, 'same_as_logged': False}
+plan_t0.7 seed=1 FT-04:1:plan:s1              in=1287 out=61 36.7s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=1 FT-04:1:plan:s4              in=1907 out=67 52.0s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=1 FT-09:1:plan:s3              in=1717 out=36 35.9s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=1 FT-09:1:plan:s4              in=1988 out=66 51.5s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=1 FT-09:3:plan:s1              in=2083 out=78 58.3s {'decision': 'final', 'tool': 'answer', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=1 BR-04:1:plan:s2              in=1524 out=26 25.7s {'decision': 'final', 'tool': 'answer', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=1 BR-06:1:plan:s1              in=1275 out=48 31.4s {'decision': 'action', 'tool': 'list_my_complaints', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=1 MA-02:1:plan:s5              in=2407 out=71 65.6s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=1 MA-03:1:plan:s3              in=1817 out=90 60.9s {'decision': 'propose', 'tool': 'cancel_booking,book_amenity', 'dues_skipped': True, 'same_as_logged': True}
+plan_t0.7 seed=1 MS-05:1:plan:s1              in=1294 out=49 33.6s {'decision': 'action', 'tool': 'list_my_complaints', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=2 MS-02:1:plan:s2              in=1615 out=64 45.8s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': True, 'same_as_logged': True}
+plan_t0.7 seed=2 FT-03:1:plan:s2              in=1621 out=67 46.9s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': True, 'same_as_logged': False}
+plan_t0.7 seed=2 FT-04:1:plan:s1              in=1287 out=61 37.1s {'decision': 'action', 'tool': 'check_availability', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=2 FT-04:1:plan:s4              in=1907 out=83 58.4s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=2 FT-09:1:plan:s3              in=1717 out=37 35.4s {'decision': 'action', 'tool': 'check_dues', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=2 FT-09:1:plan:s4              in=1988 out=66 53.6s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=2 FT-09:3:plan:s1              in=2083 out=75 59.5s {'decision': 'final', 'tool': 'answer', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=2 BR-04:1:plan:s2              in=1524 out=27 29.1s {'decision': 'final', 'tool': 'answer', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=2 BR-06:1:plan:s1              in=1275 out=48 35.9s {'decision': 'action', 'tool': 'list_my_complaints', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=2 MA-02:1:plan:s5              in=2407 out=71 66.3s {'decision': 'propose', 'tool': 'book_amenity', 'dues_skipped': False, 'same_as_logged': True}
+plan_t0.7 seed=2 MA-03:1:plan:s3              in=1817 out=90 62.8s {'decision': 'propose', 'tool': 'cancel_booking,book_amenity', 'dues_skipped': True, 'same_as_logged': True}
+plan_t0.7 seed=2 MS-05:1:plan:s1              in=1294 out=49 33.3s {'decision': 'action', 'tool': 'list_my_complaints', 'dues_skipped': False, 'same_as_logged': True}

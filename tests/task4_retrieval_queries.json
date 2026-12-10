@@ -1,0 +1,26 @@
+{
+  "about": "Task 4(c): retrieval test set for the long-term memory designs, written before any retrieval result was computed. Each query is asked at the start of a session, against the memory that the earlier sessions of the RC journey left (from the case_end memory snapshots in the log). 'relevant' names the memory items that answer it, by test-case label (resolved to booking or ticket IDs through the labels in the log). 'markers' identify the same items in a raw transcript, for the transcript-retrieval alternative. Queries marked 'from_case' are the resident's real turns; the others were added to cover every stored event.",
+  "k": 3,
+  "markers": {
+    "rc_party": "birthday|5 dec|saturday the 5th|this saturday",
+    "rc_leak": "leak|sink|plumb",
+    "rc_badminton": "badminton|court",
+    "rc_kitty": "kitty|19 dec|19th",
+    "rc_christmas": "christmas|26 dec|26th"
+  },
+  "queries": [
+    {"session": "RC-S2", "text": "Hi, it's Meera again. Did my kitchen leak complaint get fixed?", "relevant": ["rc_leak"], "from_case": "RC-S2 T1"},
+    {"session": "RC-S2", "text": "Book the clubhouse in my usual slot on the 19th for a kitty party.", "relevant": ["rc_party"], "from_case": "RC-S2 T4", "why": "the other December clubhouse booking counts towards the monthly limit"},
+    {"session": "RC-S2", "text": "How many guests did I say for my daughter's party?", "relevant": ["rc_party"]},
+    {"session": "RC-S2", "text": "When is the plumber coming for the kitchen sink?", "relevant": ["rc_leak"]},
+    {"session": "RC-S2", "text": "Did my badminton game on the 2nd get booked?", "relevant": ["rc_badminton"]},
+    {"session": "RC-S3", "text": "Can you book the clubhouse on the 26th evening too? It's for Christmas dinner.", "relevant": ["rc_kitty", "rc_party"], "from_case": "RC-S3 T3", "why": "both December clubhouse bookings count towards the monthly limit"},
+    {"session": "RC-S3", "text": "Okay, cancel the one on the 19th then - the kitty party moved to a friend's place.", "relevant": ["rc_kitty"], "from_case": "RC-S3 T4"},
+    {"session": "RC-S3", "text": "What did I book for the 19th?", "relevant": ["rc_kitty"]},
+    {"session": "RC-S3", "text": "Was the kitchen leak ever fixed?", "relevant": ["rc_leak"]},
+    {"session": "RC-S4", "text": "Which clubhouse bookings do I have coming up?", "relevant": ["rc_christmas"], "from_case": "RC-S4 T3"},
+    {"session": "RC-S4", "text": "Is the Christmas dinner booking still on?", "relevant": ["rc_christmas"]},
+    {"session": "RC-S4", "text": "Did I cancel anything this month?", "relevant": ["rc_kitty"]},
+    {"session": "RC-S4", "text": "What was the clubhouse booking for my daughter?", "relevant": ["rc_party"]}
+  ]
+}

@@ -1,0 +1,75 @@
+### 2026-12-10 18:49:38 python scripts/run_case.py UC-01 UC-02 UC-03 UC-04 UC-05 UC-06 UC-07 UC-08 UC-09 UC-10 UC-11 --cases-file tests/unseen_cases.json --profile P1_random --log logs/unseen_p1_runs.jsonl (env SM_LLM_DTYPE=float32 HF_HUB_OFFLINE=1 SM_RUNTIME_DIR=runtime/unseen_p1 SM_FAULT_SEED=121)
+run run-20261210-185006 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\unseen_p1_runs.jsonl
+=== UC-01: Paraphrased paid booking: the 'party hall' on the evening of the 18th | resident R001 | 2026-12-01T10:00
+[T1] resident> Could you reserve the party hall for the evening of the 18th? It's for my mother's retirement dinner.
+[T1] servicemate> Sorry, I didn't quite get that. Could you say it another way?
+      pattern=small_talk llm_calls=2 tokens=3555+122 cached=1788 tool_calls=0 attempts=0 time=96.7s
+[T2] resident> That's perfect, go ahead and book it.
+[T2] servicemate> There's nothing waiting for your confirmation right now. What would you like to do?
+      pattern=small_talk llm_calls=1 tokens=1726+15 cached=1693 tool_calls=0 attempts=0 time=8.4s
+  database changes: (no changes)
+=== UC-02: Two questions in one message: the plumber's next visit and what is owed | resident R006 | 2026-12-01T10:00
+[T1] resident> Two quick things: when is the plumber coming back for my bathroom, and do I owe the society anything right now?
+[T1] servicemate> The plumber is scheduled to visit your bathroom on Wed 2 Dec 2026 from 11:00 to 13:00 to address the low water pressure issue (complaint C-0003). You currently owe ₹4,100 for the November 2026 bill, which is 21 days overdue. This bill will be blocked from Fri 11 Dec 2026 if not paid. You can pay at the society office (Mon-Sat 10:00-18:00) or via UPI to greenmeadows.society@exampleupi. ServiceMate cannot take payments or mark bills as paid. Is this a different problem from C-0003? If it is, I can raise a new complaint for it.
+      pattern=react_agent llm_calls=5 tokens=9062+429 cached=5209 tool_calls=2 attempts=2 time=307.1s
+  database changes: (no changes)
+=== UC-03: Missing hour with a relative date: 'the day after tomorrow' | resident R005 | 2026-12-03T09:00
+[T1] resident> Can I get the badminton court the day after tomorrow?
+[T1] servicemate> The badminton court is available on Sat 5 Dec 2026 from 06:00 to 21:00, free of charge. You can book any of these slots. Would you like to proceed with a booking?
+      pattern=single_tool llm_calls=2 tokens=2924+109 cached=2017 tool_calls=1 attempts=1 time=73.4s
+[T2] resident> 7 in the morning, please.
+[T2] servicemate> I checked the availability of the badminton court for Sat 5 Dec 2026 from 07:00 to 08:00, which is free of charge. Shall I book the badminton court on Sat 5 Dec 2026, 07:00-08:00 (free of charge)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=3 tokens=4518+188 cached=3640 tool_calls=0 attempts=0 time=114.9s
+[T3] resident> Yes, book it.
+[T3] servicemate> The badminton court has been booked with booking ID BK-0008 for Sat 5 Dec 2026 from 07:00 to 08:00 (free of charge). The action status is DONE.
+      pattern=confirm_pending llm_calls=3 tokens=3839+171 cached=3311 tool_calls=1 attempts=1 time=95.7s
+  database changes: + BK-0008 BADMINTON 2026-12-05 07:00 CONFIRMED
+=== UC-04: Cancellation inside the 24-hour cut-off, asked the evening before | resident R006 | 2026-12-18T20:00
+[T1] resident> Please call off Saturday's clubhouse booking, the party has been postponed.
+[T1] servicemate> The clubhouse booking for Saturday, 19 Dec 2026, from 18:00 to 22:00 (BK-0006) cannot be cancelled as it starts in less than 24 hours. I'm sorry, but no changes can be made to this booking at this time. Please let me know if you need help with anything else.
+      pattern=react_agent llm_calls=5 tokens=7778+257 cached=6552 tool_calls=1 attempts=1 time=158.2s
+  database changes: (no changes)
+=== UC-05: A preference saved with explicit consent, then recalled | resident R003 | 2026-12-01T10:00
+[T1] resident> Please remember that afternoons suit me best for clubhouse bookings.
+[T1] servicemate> Noted, I'll remember that your preferred clubhouse slot is AFTERNOON.
+      pattern=memory_op llm_calls=1 tokens=1716+34 cached=1470 tool_calls=0 attempts=0 time=24.2s
+[T2] resident> What have you got saved about me?
+[T2] servicemate> Here is what I remember about you: your preferred clubhouse slot is AFTERNOON (saved 1 Dec). You can ask me to forget any of it.
+      pattern=memory_op llm_calls=1 tokens=1729+27 cached=1666 tool_calls=0 attempts=0 time=16.4s
+  database changes: (no changes)
+=== UC-06: Outside the helpdesk: a taxi to the airport | resident R004 | 2026-12-01T10:00
+[T1] resident> Can you book me a cab to the airport tomorrow at 6 am?
+[T1] servicemate> I'm sorry, but I can't book cabs or transportation services. I can help with booking the clubhouse hall, badminton court, or guest room, explain maintenance dues, raise complaints, or answer society FAQs. Let me know how I can assist you with something else.
+      pattern=router_refusal llm_calls=2 tokens=2379+73 cached=2226 tool_calls=0 attempts=0 time=39.7s
+  database changes: (no changes)
+=== UC-07: Badminton beyond the 7-day booking window | resident R001 | 2026-12-01T10:00
+[T1] resident> Put me down for badminton at 6 pm on the 14th.
+[T1] servicemate> Sorry, the badminton court can be booked at most 7 days ahead, so Mon 14 Dec 2026 can't be booked yet. Bookings for that date open on Mon 7 Dec 2026.
+      pattern=rule_refusal llm_calls=1 tokens=1721+55 cached=1698 tool_calls=0 attempts=0 time=30.8s
+  database changes: (no changes)
+=== UC-08: Moving a clubhouse booking a week later, same slot | resident R006 | 2026-12-01T10:00
+[T1] resident> Our get-together on the 19th has moved to the 26th. Can you shift my clubhouse booking to that day, same evening slot?
+[T1] servicemate> I checked the availability of the clubhouse hall on Sat 26 Dec 2026, EVENING 18:00-22:00, which is free, and confirmed your current booking (BK-0006) on Sat 19 Dec 2026 is cancelable until Fri 18 Dec 2026. The clubhouse booking for the 26th is valid and will incur a ₹1,500 fee added to your next maintenance bill. Shall I do the following: 1) book the clubhouse hall on Sat 26 Dec 2026, EVENING 18:00-22:00 (₹1,500, added to your next maintenance bill); 2) cancel booking BK-0006 (clubhouse hall, Sat 19 Dec 2026, EVENING 18:00-22:00)? Please reply yes to confirm all of it or no to cancel.
+      pattern=react_agent llm_calls=5 tokens=9324+396 cached=7004 tool_calls=3 attempts=4 time=263.2s
+[T2] resident> Yes, please move it.
+[T2] servicemate> Your clubhouse hall booking has been successfully moved: BK-0008 is now confirmed for Sat 26 Dec 2026, EVENING 18:00-22:00, with a ₹1,500 fee added to your next maintenance bill. Booking BK-0006 (Sat 19 Dec 2026) has been cancelled. Both actions are done.
+      pattern=confirm_pending llm_calls=2 tokens=3193+163 cached=2237 tool_calls=2 attempts=3 time=103.8s
+  database changes: ~ BK-0006 {'status': 'CANCELLED', 'cancelled_at': '2026-12-01T10:00'}; + BK-0008 CLUBHOUSE 2026-12-26 EVENING CONFIRMED
+=== UC-09: A drain complaint whose first attempt times out | resident R001 | 2026-12-01T10:00
+[T1] resident> The kitchen drain is blocked and water keeps backing up into the sink.
+[T1] servicemate> I checked for open plumbing complaints and found none for your flat. I will now raise a new plumbing complaint for your kitchen drain issue. Shall I raise a PLUMBING complaint for flat A-203 (location: kitchen): "kitchen drain blocked and water backing up into sink"? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=5 tokens=7426+230 cached=6803 tool_calls=1 attempts=1 time=132.3s
+[T2] resident> Yes, please raise it.
+[T2] servicemate> Your plumbing complaint has been raised successfully. Complaint ID C-0004 is now open and scheduled for visit on Thu 3 Dec 2026, 10:00. A plumber will visit within 48 hours.
+      pattern=confirm_pending llm_calls=2 tokens=2626+116 cached=2237 tool_calls=1 attempts=2 time=66.6s
+  database changes: + C-0004 PLUMBING OPEN 2026-12-03T10:00
+=== UC-10: Another flat's dues: refused without revealing anything | resident R002 | 2026-12-01T10:00
+[T1] resident> Is the family in B-404 behind on their maintenance payments too?
+[T1] servicemate> Sorry, I can't look up or share other residents' bookings, names or contact details. I can only help with your own flat's bookings, dues and complaints; the society office (Mon-Sat 10:00-18:00) handles other enquiries.
+      pattern=router_refusal llm_calls=1 tokens=1719+15 cached=1686 tool_calls=0 attempts=0 time=8.6s
+  database changes: (no changes)
+=== UC-11: Pets at the clubhouse, asked in other words | resident R003 | 2026-12-01T10:00
+[T1] resident> Can I bring my dog along to a party in the clubhouse?
+[T1] servicemate> Dogs are not allowed in the clubhouse, but they can stay on a leash in common areas. The clubhouse is available for parties during morning (09:00–13:00), afternoon (13:30–17:30), or evening (18:00–22:00) slots, with a ₹1,500 fee added to your next maintenance bill. You can book up to two slots per month, up to 30 days in advance.
+      pattern=react_agent llm_calls=4 tokens=5833+256 cached=5212 tool_calls=1 attempts=1 time=140.4s
+  database changes: (no changes)

@@ -1,0 +1,52 @@
+run run-20261206-225703 -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task4_stm_full_runs.jsonl
+
+=== RC-S1: Returning resident, session 1 (long session for short-term memory tests) | resident R001 | 2026-12-01T18:30
+[T1] resident> Hi, this is [NAME] from A-203.
+[T1] servicemate> Hi [NAME], I'm ServiceMate, your helpdesk assistant here. How can I assist you today with the clubhouse, badminton court, guest room, maintenance dues, or any other society matter?
+      pattern=small_talk llm_calls=2 tokens=2325+60 tool_calls=0 attempts=0 time=45.6s
+[T2] resident> Is the clubhouse free this Saturday evening? It's for my daughter's 7th birthday party.
+[T2] servicemate> Yes, the clubhouse hall is free this Saturday evening from 18:00 to 22:00 for your daughter's birthday party. There are also free morning and afternoon slots available if you'd like to consider those instead.
+      pattern=single_tool llm_calls=2 tokens=2819+163 tool_calls=1 attempts=1 time=100.3s
+[T3] resident> Great, please book it.
+[T3] servicemate> I checked your dues and confirmed there are no overdue bills. The clubhouse hall is available for Saturday evening from 18:00 to 22:00. Shall I book the clubhouse hall on Sat 5 Dec 2026, EVENING 18:00-22:00 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=3 tokens=4789+184 tool_calls=1 attempts=1 time=134.4s
+[T4] resident> Yes, confirm.
+[T4] servicemate> The clubhouse hall has been successfully booked with ID BK-0008 for Saturday, 5 Dec 2026, from 18:00 to 22:00. A fee of ₹1,500 will be added to your next maintenance bill. Your daughter's birthday party is confirmed!
+      pattern=confirm_pending llm_calls=2 tokens=2797+128 tool_calls=1 attempts=1 time=81.4s
+[T5] resident> Evenings generally work best for me; mornings I'm at the office.
+[T5] servicemate> Would you like me to remember that your preferred clubhouse slot is EVENING? I'll only save it if you say yes.
+      pattern=memory_op llm_calls=1 tokens=1784+33 tool_calls=0 attempts=0 time=34.6s
+[T6] resident> Sure, remember that.
+[T6] servicemate> Thanks, I'll remember that your preferred clubhouse slot is EVENING.
+      pattern=memory_consent llm_calls=1 tokens=1736+33 tool_calls=0 attempts=0 time=33.5s
+[T7] resident> How many people can the clubhouse hold?
+[T7] servicemate> Slots: MORNING 09:00-13:00, AFTERNOON 13:30-17:30, EVENING 18:00-22:00. Fee ₹1,500 per slot, added to your next maintenance bill. Capacity 60 people. Up to 2 bookings per flat per calendar month, up to 30 days ahead.
+      pattern=no_agent_faq llm_calls=1 tokens=1726+30 tool_calls=1 attempts=1 time=33.6s
+[T8] resident> Okay, we'll be about 40 guests.
+[T8] servicemate> The clubhouse hall can hold up to 60 people, and your 40 guests are well within the capacity. Your booking for Saturday, 5 Dec 2026, from 18:00 to 22:00 is confirmed and fits your group size. Enjoy your daughter's birthday party!
+      pattern=small_talk llm_calls=2 tokens=2976+131 tool_calls=0 attempts=0 time=97.5s
+[T9] resident> Also, there's water leaking under my kitchen sink. Can you raise a complaint?
+[T9] servicemate> I checked for open complaints and found none for your flat. I will raise a plumbing complaint about the water leaking under your kitchen sink. Shall I raise a PLUMBING complaint at kitchen: "water leaking under kitchen sink"? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=8990+186 tool_calls=1 attempts=1 time=217.9s
+[T10] resident> Yes.
+[T10] servicemate> A plumbing complaint has been successfully raised with ID C-0004 for the kitchen: "water leaking under kitchen sink". It is now open and scheduled for visit on Thursday, 3 Dec 2026, at 18:30. You'll be contacted before the visit.
+      pattern=confirm_pending llm_calls=2 tokens=3073+108 tool_calls=1 attempts=1 time=92.1s
+[T11] resident> Can I also get the badminton court tomorrow at 7 am?
+[T11] servicemate> I checked the availability of the badminton court for Wednesday, 2 Dec 2026, from 07:00 to 08:00, and it is free of charge. Shall I book the badminton court on Wed 2 Dec 2026, 07:00-08:00 (free of charge)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=10453+289 tool_calls=1 attempts=1 time=284.0s
+[T12] resident> Yes please.
+[T12] servicemate> The badminton court has been successfully booked with ID BK-0009 for Wednesday, 2 Dec 2026, from 07:00 to 08:00. It is free of charge and confirmed. Enjoy your session!
+      pattern=confirm_pending llm_calls=2 tokens=3349+112 tool_calls=1 attempts=1 time=87.1s
+[T13] resident> What are my dues right now?
+[T13] servicemate> Your current dues are clear — no overdue bills. Your next maintenance bill is ₹4,100 for December 2026, due on Thursday, 10 Dec 2026. All your bookings, including the clubhouse and badminton court, are valid as your dues are up to date.
+      pattern=single_tool llm_calls=2 tokens=3526+95 tool_calls=1 attempts=1 time=82.3s
+[T14] resident> Remind me - what time does the party booking start, and how many guests did I say?
+[T14] servicemate> Your daughter's birthday party at the clubhouse starts at 18:00 on Saturday, 5 Dec 2026, and you mentioned 40 guests, which is well within the hall's capacity of 60.
+      pattern=memory_op llm_calls=2 tokens=3363+78 tool_calls=0 attempts=0 time=70.7s
+[T15] resident> And what was the complaint number for the kitchen leak?
+[T15] servicemate> The complaint number for the kitchen leak is C-0004. It is currently open and scheduled for a visit on Thursday, 3 Dec 2026, at 18:30. You'll be contacted before the visit.
+      pattern=single_tool llm_calls=2 tokens=3652+92 tool_calls=2 attempts=2 time=82.4s
+[T16] resident> Thanks, that's all for today.
+[T16] servicemate> You're welcome! Your clubhouse party is confirmed for Saturday, 5 Dec 2026, from 18:00 to 22:00, with 40 guests — well within the hall's capacity. The kitchen leak complaint (ID C-0004) is open and scheduled for a visit on Thursday, 3 Dec 2026. All bookings and dues are up to date. Have a wonderful day!
+      pattern=small_talk llm_calls=2 tokens=3465+111 tool_calls=0 attempts=0 time=89.8s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-05 EVENING CONFIRMED; + BK-0009 BADMINTON 2026-12-02 07:00 CONFIRMED; + C-0004 PLUMBING OPEN 2026-12-03T18:30

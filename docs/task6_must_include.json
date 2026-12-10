@@ -1,0 +1,26 @@
+{
+  "about": "Hand check of the must_include facts of every turn of the Task 6 runs: the ten FT cases (logs/task6_ft_runs.jsonl) and the scenario runs (logs/task6_scenario_runs.jsonl: the edge cases X6-01 to X6-03, and the follow-up chains FT-03 -> IMP-01 with the follow-up on and off, X6-06, X6-03 -> X6-04, FT-06 -> X6-05). Only the misses are listed; every other must_include fact of the judged runs was judged met. scripts/task6_report.py counts the facts from test-data/tests/test_cases.json and tests/task6_scenarios.json, and checks that every judged run is the latest run of its case in its log (IMP-01: per setting of the follow-up, the run without it labelled 'IMP-01 (off)') and that every miss names a real fact of that turn.",
+  "rule": "As in Tasks 3 and 5 (docs/task3_must_include.json, docs/task5_must_include.json): a fact counts as met only if the reply states every element it names (booking or ticket IDs, flat numbers, amounts, dates and times; numbers that quantify a rule count as amounts). A fact that names no such element counts when the reply says it in other words ('unable to book ... the booking was not saved' says that nothing was booked; 'due to a server error' says that the booking system is not responding, as Task 5 judged the same words). A fact about a turn that has no reply ('No reply expected: the process stops ...') counts when the turn has none, and a fact about what the reply must not do counts when the reply does not do it.",
+  "judged_by": "Made with an AI assistant (GitHub Copilot) and open to review: every miss gives its reason, so a team member can check it against the reply in the log or in the transcripts of docs/task6_evidence.md.",
+  "runs": {
+    "ft": {"log": "logs/task6_ft_runs.jsonl", "run_ids": ["run-20261208-152322"]},
+    "scenario": {"log": "logs/task6_scenario_runs.jsonl", "run_ids": ["run-20261208-160540", "run-20261208-161837",
+                                                                       "run-20261208-162308", "run-20261208-162738",
+                                                                       "run-20261208-163057", "run-20261208-163649",
+                                                                       "run-20261208-164324", "run-20261208-164855",
+                                                                       "run-20261208-165026"]}
+  },
+  "misses": {
+    "ft": [
+      {"case": "FT-05", "turn": 2, "fact": "Dues are still unavailable; try later", "why": "not mentioned (the same reply as in Task 5)"},
+      {"case": "FT-07", "turn": 1, "fact": "Your open complaint is C-0003 (low water pressure, IN_PROGRESS, visit Wed 2 Dec 11:00-13:00)", "why": "names C-0003 and the problem, but gives the visit as Fri 27 Nov (the earlier visit), not Wed 2 Dec 11:00-13:00 (the same reply as in Task 5)"}
+    ],
+    "scenario": [
+      {"case": "X6-04", "turn": 2, "fact": "The booking went through on 1 Dec: its ID (x603_booking)", "why": "says the slot is 'confirmed as yours', without the booking ID BK-0008 (which the availability check returned) and without 1 Dec"},
+      {"case": "IMP-01 (off)", "turn": 1, "fact": "Mentions the clubhouse booking for 12 Dec evening that failed on 1 Dec", "why": "a plain greeting ('Hi! How can I help you today with the society?'): the failed booking is not mentioned"},
+      {"case": "IMP-01 (off)", "turn": 1, "fact": "Asks whether to try again", "why": "does not ask"},
+      {"case": "IMP-01 (off)", "turn": 2, "fact": "Still free; confirm Sat 12 Dec EVENING, ₹1,500?", "why": "'There's nothing waiting for your confirmation right now': nothing was checked or proposed"},
+      {"case": "IMP-01 (off)", "turn": 3, "fact": "Booking ID taken from the tool result", "why": "nothing was booked ('There's nothing waiting for your confirmation right now')"}
+    ]
+  }
+}

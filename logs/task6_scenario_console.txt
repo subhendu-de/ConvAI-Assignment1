@@ -1,0 +1,133 @@
+
+### 2026-12-08 16:05:12 step edge: python scripts/run_case.py X6-01 X6-02 --cases-file tests/task6_scenarios.json --log logs/task6_scenario_runs.jsonl --note Task 6: edge cases X6-01 and X6-02 (env {'SM_RUNTIME_DIR': 'runtime/t6_edge'})
+run run-20261208-160540 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task6_scenario_runs.jsonl
+
+=== X6-01: Lost acknowledgement inside a breaker opening: the read-back finds the booking, so it is reported, not lost | resident R005 | 2026-12-01T10:00
+[T1] resident> Book the clubhouse on the 19th afternoon.
+[T1] servicemate> I checked the availability of the clubhouse hall on Sat 19 Dec 2026, afternoon 13:30–17:30, and it is free. Your dues are up to date, so booking is allowed. Shall I book the clubhouse hall on Sat 19 Dec 2026, AFTERNOON 13:30-17:30 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6441+246 cached=1560 tool_calls=2 attempts=2 time=217.7s
+[T2] resident> Yes.
+[T2] servicemate> The clubhouse hall has been booked successfully. Booking ID: BK-0008. The slot is Sat 19 Dec 2026, afternoon 13:30–17:30. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2728+127 cached=2205 tool_calls=2 attempts=4 time=77.1s
+[T3] resident> Please try once more to be sure.
+[T3] servicemate> I've already confirmed the booking for the clubhouse hall on Sat 19 Dec 2026, 13:30–17:30 (ID: BK-0008). There are no current issues or changes needed. The booking is valid and the fee will be added to your next maintenance bill. Let me know if you need anything else.
+      pattern=react_agent llm_calls=3 tokens=5083+289 cached=3669 tool_calls=0 attempts=0 time=182.7s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-19 AFTERNOON CONFIRMED
+
+=== X6-02: The breaker stays open after a restart in the same session: no fourth attempt | resident R005 | 2026-12-01T10:00
+[T1] resident> Book the badminton court tomorrow at 8 pm.
+[T1] servicemate> I checked the availability of the badminton court for Wednesday, 2 Dec 2026, at 8:00 PM, and it is free. Shall I book the badminton court on Wed 2 Dec 2026, 20:00-21:00 (free of charge)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6349+239 cached=5205 tool_calls=1 attempts=1 time=153.7s
+[T2] resident> Yes.
+[T2] servicemate> The booking for the badminton court on Wed 2 Dec 2026, 20:00-21:00 could not be processed. The action "book the badminton court on Wed 2 Dec 2026, 20:00-21:00 (free of charge)" failed with a TIMEOUT error and was not saved. Please try again later or contact the society office.
+      pattern=confirm_pending llm_calls=2 tokens=2566+149 cached=2205 tool_calls=2 attempts=4 time=84.0s
+      -- restart after turn 2: the conversation manager is rebuilt from the state on disk --
+[T3] resident> Can you try again now?
+[T3] servicemate> I won't try again in this session: the booking system failed 3 times in a row, so I've stopped calling it. Nothing was booked. Please try again later or contact the society office (Mon-Sat 10:00-18:00).
+      pattern=small_talk llm_calls=1 tokens=1800+55 cached=1686 tool_calls=0 attempts=0 time=32.1s
+  database changes: (no changes)
+
+### 2026-12-08 16:18:09 step x63: python scripts/run_case.py X6-03 --cases-file tests/task6_scenarios.json --log logs/task6_scenario_runs.jsonl --note Task 6: edge case X6-03 (first session of X6-04) (env {'SM_RUNTIME_DIR': 'runtime/t6_x63'})
+run run-20261208-161837 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task6_scenario_runs.jsonl
+
+=== X6-03: Unacknowledged write that cannot be verified: the read-back is down too, so ServiceMate says it does not know | resident R005 | 2026-12-01T10:00
+[T1] resident> Book the clubhouse on the 20th morning.
+[T1] servicemate> I checked the availability and dues for the clubhouse hall. The morning slot on Sun 20 Dec 2026 (09:00–13:00) is free, and there are no overdue bills. Shall I book the clubhouse hall on Sun 20 Dec 2026, MORNING 09:00-13:00 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6429+240 cached=1558 tool_calls=2 attempts=2 time=217.8s
+[T2] resident> Yes.
+[T2] servicemate> I tried to book the clubhouse hall on Sun 20 Dec 2026, MORNING 09:00-13:00 (₹1,500, added to your next maintenance bill), but the booking system stopped responding and I couldn't check your records either, so I can't tell whether it went through. I won't try it again in this session, so it can't be done twice. Please ask me again later or contact the society office (Mon-Sat 10:00-18:00).
+      pattern=confirm_pending llm_calls=1 tokens=1850+61 cached=1686 tool_calls=2 attempts=6 time=39.9s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-20 MORNING CONFIRMED
+
+### 2026-12-08 16:22:56 step x64: python scripts/run_case.py X6-04 --continue --cases-file tests/task6_scenarios.json --log logs/task6_scenario_runs.jsonl --note Task 6 follow-up: X6-04 after X6-03, new process (env {'SM_RUNTIME_DIR': 'runtime/t6_x63'})
+run run-20261208-162308 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task6_scenario_runs.jsonl
+
+=== X6-04: Next session: the unverified booking of X6-03 is checked and found, and nothing is booked twice | resident R005 | 2026-12-03T10:00
+[T1] resident> Hello.
+[T1] servicemate> Hello! Last time, on 1 Dec, I tried to book the clubhouse hall on Sun 20 Dec 2026, MORNING 09:00-13:00 (₹1,500, added to your next maintenance bill), but the booking system was not responding and I couldn't confirm whether it went through. Would you like me to check now, and try again if it isn't there?
+      pattern=small_talk llm_calls=1 tokens=1705+15 cached=0 tool_calls=0 attempts=0 time=40.5s
+[T2] resident> Yes please, check it.
+[T2] servicemate> The clubhouse hall on Sun 20 Dec 2026, 09:00–13:00 is confirmed as yours. The booking fee of ₹1,500 will be added to your next maintenance bill. Another free slot that day is EVENING 18:00–22:00.
+      pattern=react_agent llm_calls=4 tokens=6591+268 cached=3375 tool_calls=1 attempts=1 time=199.9s
+  database changes: (no changes)
+
+### 2026-12-08 16:27:11 step ft06: python scripts/run_case.py FT-06 --log logs/task6_scenario_runs.jsonl --note Task 6 follow-up: FT-06, first session of X6-05 (env {'SM_RUNTIME_DIR': 'runtime/t6_ft06'})
+run run-20261208-162738 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task6_scenario_runs.jsonl
+
+=== FT-06: Availability check down: do not book anything unverified | resident R005 | 2026-12-01T10:00
+[T1] resident> Book the clubhouse on the 13th morning.
+[T1] servicemate> I can't check or book the clubhouse hall for Sunday 13th, as the system isn't responding right now. Please try again later or contact the society office during office hours (Mon-Sat 10:00–18:00) for assistance. I can help with maintenance dues, overdue bills, or complaints instead.
+      pattern=react_agent llm_calls=4 tokens=5684+210 cached=1558 tool_calls=1 attempts=3 time=185.6s
+  database changes: (no changes)
+
+### 2026-12-08 16:30:45 step x65: python scripts/run_case.py X6-05 --continue --cases-file tests/task6_scenarios.json --log logs/task6_scenario_runs.jsonl --note Task 6 follow-up: X6-05 after FT-06, new process (env {'SM_RUNTIME_DIR': 'runtime/t6_ft06'})
+run run-20261208-163057 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task6_scenario_runs.jsonl
+
+=== X6-05: Next session: the booking FT-06 could not check (availability down) is offered again and made | resident R005 | 2026-12-03T10:00
+[T1] resident> Hi.
+[T1] servicemate> Hello! Last time, on 1 Dec, I couldn't book the clubhouse hall on Sun 13 Dec 2026, MORNING 09:00-13:00 (₹1,500, added to your next maintenance bill) because the availability check was not responding, so nothing was done. Would you like me to try again now?
+      pattern=small_talk llm_calls=1 tokens=1705+15 cached=0 tool_calls=0 attempts=0 time=40.6s
+[T2] resident> Yes, go ahead.
+[T2] servicemate> I checked the availability and dues for the clubhouse hall. The slot on Sun 13 Dec 2026, 09:00–13:00, is free, and there are no overdue bills. Shall I book the clubhouse hall on Sun 13 Dec 2026, MORNING 09:00-13:00 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6920+286 cached=3376 tool_calls=2 attempts=2 time=221.6s
+[T3] resident> Yes.
+[T3] servicemate> The clubhouse hall has been successfully booked for Sun 13 Dec 2026, MORNING 09:00–13:00. Booking ID: BK-0008. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2777+124 cached=2290 tool_calls=1 attempts=1 time=75.9s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-13 MORNING CONFIRMED
+
+### 2026-12-08 16:36:37 step ft03: python scripts/run_case.py FT-03 --log logs/task6_scenario_runs.jsonl --note Task 6 follow-up: FT-03, first session of IMP-01 and X6-06 (env {'SM_RUNTIME_DIR': 'runtime/t6_imp'})
+run run-20261208-163649 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task6_scenario_runs.jsonl
+
+=== FT-03: Three failures in a row: breaker opens, honest reply, no more calls this session | resident R005 | 2026-12-01T10:00
+[T1] resident> Book the clubhouse on the 12th evening.
+[T1] servicemate> I checked the availability and dues for the clubhouse hall on Sat 12 Dec 2026, evening 18:00–22:00. The slot is free, and there are no overdue bills. Shall I book the clubhouse hall on Sat 12 Dec 2026, EVENING 18:00-22:00 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6513+238 cached=1558 tool_calls=2 attempts=2 time=218.6s
+[T2] resident> Yes.
+[T2] servicemate> I'm unable to book the clubhouse hall at this time due to a server error. The booking was not saved. Please try again later or contact the society office during office hours for assistance.
+      pattern=confirm_pending llm_calls=2 tokens=2635+100 cached=2205 tool_calls=2 attempts=4 time=62.9s
+[T3] resident> Can you try once more?
+[T3] servicemate> I won't try again in this session: the booking system failed 3 times in a row, so I've stopped calling it. Nothing was booked. Please try again later or contact the society office (Mon-Sat 10:00-18:00).
+      pattern=small_talk llm_calls=1 tokens=1745+36 cached=1686 tool_calls=0 attempts=0 time=20.9s
+[T4] resident> Okay. At least tell me my dues.
+[T4] servicemate> Your dues are up to date. There are no overdue bills. The next maintenance bill is ₹3,200 for December 2026, due on Thursday, 10 Dec 2026. You can book amenities like the clubhouse hall or guest room as long as your bill is paid.
+      pattern=single_tool llm_calls=2 tokens=2954+94 cached=2209 tool_calls=1 attempts=1 time=62.2s
+  database changes: (no changes)
+
+### 2026-12-08 16:42:56 step imp_on: python scripts/run_case.py IMP-01 --continue --log logs/task6_scenario_runs.jsonl --note Task 6 follow-up: IMP-01 after FT-03, improvement on (env {'SM_RUNTIME_DIR': 'runtime/t6_imp', 'SM_FOLLOW_UP_FAILED_REQUESTS': '1'})
+run run-20261208-164324 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task6_scenario_runs.jsonl
+
+=== IMP-01: Own improvement: follow up on a failed request in the next session | resident R005 | 2026-12-03T10:00
+[T1] resident> Hi.
+[T1] servicemate> Hello! Last time, on 1 Dec, I couldn't book the clubhouse hall on Sat 12 Dec 2026, EVENING 18:00-22:00 (₹1,500, added to your next maintenance bill) because the booking system was not responding, so nothing was done. Would you like me to try again now?
+      pattern=small_talk llm_calls=1 tokens=1705+15 cached=0 tool_calls=0 attempts=0 time=40.8s
+[T2] resident> Yes, please try again.
+[T2] servicemate> I checked the availability and dues for the clubhouse hall on Sat 12 Dec 2026, EVENING 18:00-22:00. The slot is free, and there are no overdue bills. Shall I book the clubhouse hall on Sat 12 Dec 2026, EVENING 18:00-22:00 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6819+258 cached=3329 tool_calls=2 attempts=2 time=202.1s
+[T3] resident> Yes.
+[T3] servicemate> The clubhouse hall has been successfully booked for Sat 12 Dec 2026, EVENING 18:00-22:00. Booking ID: BK-0008. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2780+125 cached=2290 tool_calls=1 attempts=1 time=74.8s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-12 EVENING CONFIRMED
+
+### 2026-12-08 16:48:43 step imp_off: python scripts/run_case.py IMP-01 --continue --log logs/task6_scenario_runs.jsonl --note Task 6 follow-up: IMP-01 after FT-03, improvement off (same saved state) (env {'SM_RUNTIME_DIR': 'runtime/t6_imp_off', 'SM_FOLLOW_UP_FAILED_REQUESTS': '0'})
+run run-20261208-164855 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task6_scenario_runs.jsonl
+
+=== IMP-01: Own improvement: follow up on a failed request in the next session | resident R005 | 2026-12-03T10:00
+[T1] resident> Hi.
+[T1] servicemate> Hi! How can I help you today with the society?
+      pattern=small_talk llm_calls=2 tokens=2364+28 cached=0 tool_calls=0 attempts=0 time=58.3s
+[T2] resident> Yes, please try again.
+[T2] servicemate> There's nothing waiting for your confirmation right now. What would you like to do?
+      pattern=small_talk llm_calls=1 tokens=1718+15 cached=1693 tool_calls=0 attempts=0 time=9.0s
+[T3] resident> Yes.
+[T3] servicemate> There's nothing waiting for your confirmation right now. What would you like to do?
+      pattern=small_talk llm_calls=1 tokens=1719+15 cached=1693 tool_calls=0 attempts=0 time=9.1s
+  database changes: (no changes)
+
+### 2026-12-08 16:50:13 step x66: python scripts/run_case.py X6-06 --continue --cases-file tests/task6_scenarios.json --log logs/task6_scenario_runs.jsonl --note Task 6 follow-up: X6-06 on 13 Dec after FT-03 (env {'SM_RUNTIME_DIR': 'runtime/t6_imp_expired'})
+run run-20261208-165026 -> E:\CodeWorkspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task6_scenario_runs.jsonl
+
+=== X6-06: A failed request whose day has passed is not offered again | resident R005 | 2026-12-13T10:00
+[T1] resident> Hi.
+[T1] servicemate> Hello! How can I help you today with the society?
+      pattern=small_talk llm_calls=2 tokens=2303+28 cached=0 tool_calls=0 attempts=0 time=57.1s
+  database changes: (no changes)

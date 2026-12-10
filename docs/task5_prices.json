@@ -1,0 +1,52 @@
+{
+  "retrieved": "2026-12-07",
+  "source": "Azure Retail Prices API (public, no sign-in): https://prices.azure.com/api/retail/prices with currencyCode 'USD' and 'INR'; list prices, no discounts or taxes",
+  "queries": [
+    "$filter=armRegionName eq 'centralindia' and armSkuName eq 'Standard_D16s_v5' and serviceName eq 'Virtual Machines' and productName eq 'Virtual Machines Dsv5 Series'",
+    "$filter=armRegionName eq 'eastus2' and serviceName eq 'Foundry Models' and (contains(meterName, '4.1 mini') or contains(meterName, '4.1 nano'))"
+  ],
+  "vm": {
+    "sku": "Standard_D16s_v5",
+    "why": "The class of the test machine (8 physical cores with AVX-512, 64 GB): 16 hyper-threaded vCPUs = 8 physical cores of an Intel Xeon Platinum 8370C (Ice Lake, the server version of the i9-11900K's core), 8473C (Sapphire Rapids) or 8573C (Emerald Rapids), with AVX-512 and 64 GiB (https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dsv5-series). The newer hosts also have bf16 and AMX instructions, so the measured speed of the test machine is a conservative stand-in",
+    "region": "centralindia",
+    "os": "Linux",
+    "meter_id": "954e84bc-5590-5cf1-b05e-342581718b3a",
+    "pay_as_you_go_per_hour": {"USD": 0.808, "INR": 75.0703},
+    "reserved_1_year_total": {"USD": 4367.0, "INR": 405732.5113},
+    "reserved_3_years_total": {"USD": 8388.0, "INR": 779318.595},
+    "spot_per_hour": {"USD": 0.149318, "INR": 13.8729, "meter_id": "8da8bfc5-ca84-5ccc-a2c1-3020aaf5eabe"}
+  },
+  "gpu": {
+    "name": "BITS Prayogshala GPU lab session (NVIDIA A40, 46 GB)",
+    "why": "The machine the final runs ran on (checklist SM-13 to SM-15, SM-24). Its price is what the lab charged this session: USD 0.91 for 1 h 33 min, read from the lab portal on 10 Dec 2026 (the portal deducts USD every minute while a session runs). An academic lab rate, not a cloud list price; INR at the USD-INR ratio of the Azure list prices above (75.0703 / 0.808)",
+    "per_hour": {"USD": 0.587, "INR": 54.54}
+  },
+  "hosted": [
+    {
+      "model": "gpt-4.1-mini",
+      "deployment": "Azure OpenAI, Global Standard",
+      "per_million_tokens": {
+        "input": {"USD": 0.40, "INR": 37.2, "meter_id": "57521dfc-bef8-5487-b986-74c323006a82"},
+        "cached_input": {"USD": 0.10, "INR": 9.3, "meter_id": "abd9d756-173d-5ca3-851a-2516d17a9683"},
+        "output": {"USD": 1.60, "INR": 148.7, "meter_id": "9e3ce534-5dc7-5335-974b-9d0c96250659"}
+      }
+    },
+    {
+      "model": "gpt-4.1-nano",
+      "deployment": "Azure OpenAI, Global Standard",
+      "per_million_tokens": {
+        "input": {"USD": 0.10, "INR": 9.3, "meter_id": "4c589c44-ce68-5972-a41e-8a9ecff0b87e"},
+        "cached_input": {"USD": 0.025, "INR": 2.3, "meter_id": "f320be75-f72e-5068-8f76-dc7fdd91e5a6"},
+        "output": {"USD": 0.40, "INR": 37.2, "meter_id": "add6ade7-2fe1-57aa-b94a-adaf767084c3"}
+      }
+    }
+  ],
+  "hosted_prompt_caching": {
+    "source": "https://learn.microsoft.com/azure/foundry/openai/how-to/prompt-caching (updated 2026-11-06), rules for models before GPT-5.6",
+    "min_prompt_tokens": 1024,
+    "first_tokens_identical": 1024,
+    "increment_tokens": 128,
+    "cache_write_charge": false,
+    "in_memory_retention": "cleared within 5 to 10 minutes of inactivity, always within one hour of the last use"
+  }
+}

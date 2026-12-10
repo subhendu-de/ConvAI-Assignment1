@@ -1,0 +1,6 @@
+bfloat16  understand prompt=1715 out=38  101.4 s  same output as the source log: True
+bfloat16  plan       prompt=1514 out=43   91.6 s  same output as the source log: True
+bfloat16  respond    prompt=848 out=63   62.3 s  same output as the source log: False
+float32   understand prompt=1715 out=38   53.1 s  same output as the source log: True
+float32   plan       prompt=1514 out=43   51.9 s  same output as the source log: True
+float32   respond    prompt=848 out=59   44.9 s  same output as the source log: True

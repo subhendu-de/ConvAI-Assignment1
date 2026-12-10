@@ -1,0 +1,34 @@
+
+run run-20261206-161454 -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task3_fix_check_runs.jsonl
+
+=== X3-03: Conditional request when the first choice is free: book the 19th (MS-06 with BK-0006 cancelled first) | resident R005 | 2026-12-01T10:00
+[T1] resident> If the clubhouse is free on the 19th evening, book it; otherwise book the 20th evening.
+[T1] servicemate> I checked the availability and dues for the clubhouse hall. The evening slot on Sat 19 Dec 2026 (18:00–22:00) is free, and there are no overdue bills. Shall I book the clubhouse hall on Sat 19 Dec 2026, EVENING 18:00-22:00 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6624+292 tool_calls=2 attempts=3 time=409.3s
+[T2] resident> Yes.
+[T2] servicemate> The clubhouse hall has been successfully booked. Booking ID BK-0008 is confirmed for Sat 19 Dec 2026, EVENING 18:00–22:00. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2711+125 tool_calls=1 attempts=1 time=143.2s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-19 EVENING CONFIRMED
+
+=== MS-06: Conditional request: book the 19th if free, otherwise the 20th | resident R005 | 2026-12-01T10:00
+[T1] resident> If the clubhouse is free on the 19th evening, book it; otherwise book the 20th evening.
+[T1] servicemate> I checked the availability of the clubhouse hall and found that the evening slot on Sat 19 Dec 2026 is taken, while the evening slot on Sun 20 Dec 2026 is free. Shall I book the clubhouse hall on Sun 20 Dec 2026, EVENING 18:00-22:00 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=6976+308 tool_calls=3 attempts=4 time=280.0s
+[T2] resident> Yes, book the 20th.
+[T2] servicemate> The clubhouse hall has been successfully booked for Sun 20 Dec 2026, EVENING 18:00-22:00. Booking ID: BK-0008. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2721+115 tool_calls=1 attempts=1 time=99.0s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-20 EVENING CONFIRMED
+
+=== BR-02: Third clubhouse booking in a month is refused | resident R004 | 2026-12-01T10:00
+[T1] resident> I'd like the clubhouse on the 27th afternoon.
+[T1] servicemate> The clubhouse afternoon slot on Sun 27 Dec 2026 (13:30–17:30) is free, but your flat has already reached its monthly booking limit of 2. You can book the morning (09:00–13:00) or evening (18:00–22:00) slots instead. Would you like to proceed with one of those?
+      pattern=react_agent llm_calls=5 tokens=8162+301 tool_calls=1 attempts=1 time=232.0s
+  database changes: (no changes)
+
+run run-20261206-163635 -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task3_fix_check_runs.jsonl
+
+=== BR-02: Third clubhouse booking in a month is refused | resident R004 | 2026-12-01T10:00
+[T1] resident> I'd like the clubhouse on the 27th afternoon.
+[T1] servicemate> The clubhouse hall on Sun 27 Dec 2026, 13:30–17:30, is free, but your monthly booking limit of 2 slots has been reached this month. You can't book any additional slots this month, even if the slot is free. You can book again next month or after cancelling one of your current bookings. Would you like to proceed with a cancellation or wait until next month?
+      pattern=react_agent llm_calls=4 tokens=6046+239 tool_calls=1 attempts=1 time=99.5s
+  database changes: (no changes)

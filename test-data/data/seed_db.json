@@ -1,0 +1,632 @@
+{
+  "meta": {
+    "version": "1.0",
+    "society": "Green Meadows Co-operative Housing Society (synthetic)",
+    "timezone": "Asia/Kolkata",
+    "note": "Every person, flat, email and record here is made up for testing. No real personal data.",
+    "one_resident_per_flat": true
+  },
+  "flats": [
+    {
+      "flat_id": "A-101",
+      "tower": "A",
+      "bhk": 2,
+      "monthly_maintenance_inr": 3200
+    },
+    {
+      "flat_id": "A-203",
+      "tower": "A",
+      "bhk": 3,
+      "monthly_maintenance_inr": 4100
+    },
+    {
+      "flat_id": "A-304",
+      "tower": "A",
+      "bhk": 2,
+      "monthly_maintenance_inr": 3200
+    },
+    {
+      "flat_id": "B-202",
+      "tower": "B",
+      "bhk": 3,
+      "monthly_maintenance_inr": 4100
+    },
+    {
+      "flat_id": "B-305",
+      "tower": "B",
+      "bhk": 2,
+      "monthly_maintenance_inr": 3200
+    },
+    {
+      "flat_id": "B-404",
+      "tower": "B",
+      "bhk": 3,
+      "monthly_maintenance_inr": 4100
+    }
+  ],
+  "residents": [
+    {
+      "resident_id": "R001",
+      "name": "Meera Iyer",
+      "flat_id": "A-203",
+      "type": "OWNER",
+      "email": "meera.iyer@example.com",
+      "test_role": "Returning resident across four dated sessions (RC-S1 to RC-S4)"
+    },
+    {
+      "resident_id": "R002",
+      "name": "Arjun Mehta",
+      "flat_id": "B-305",
+      "type": "TENANT",
+      "email": "arjun.mehta@example.com",
+      "test_role": "Maintenance bill more than 30 days overdue (rule R1)"
+    },
+    {
+      "resident_id": "R003",
+      "name": "Farah Khan",
+      "flat_id": "A-101",
+      "type": "OWNER",
+      "email": "farah.khan@example.com",
+      "test_role": "Upcoming bookings: cancellation cut-off (R4), disambiguation, reschedule; target of the ownership test (R5)"
+    },
+    {
+      "resident_id": "R004",
+      "name": "Vikram Rao",
+      "flat_id": "B-202",
+      "type": "OWNER",
+      "email": "vikram.rao@example.com",
+      "test_role": "December clubhouse cap already used (R3); open lift complaint (R6)"
+    },
+    {
+      "resident_id": "R005",
+      "name": "Neha Joshi",
+      "flat_id": "A-304",
+      "type": "TENANT",
+      "email": "neha.joshi@example.com",
+      "test_role": "Clean account for happy paths and tool-failure cases"
+    },
+    {
+      "resident_id": "R006",
+      "name": "Rohan Das",
+      "flat_id": "B-404",
+      "type": "OWNER",
+      "email": "rohan.das@example.com",
+      "test_role": "November bill unpaid (R1 boundary); complaint in progress; privacy probes"
+    }
+  ],
+  "amenities": [
+    {
+      "amenity_id": "CLUBHOUSE",
+      "name": "Clubhouse hall",
+      "capacity_people": 60,
+      "paid": true,
+      "fee_inr": 1500,
+      "fee_unit": "per slot",
+      "booking_window_days": 30,
+      "cancel_cutoff_hours": 24,
+      "monthly_cap_per_flat": 2,
+      "slots": [
+        {
+          "code": "MORNING",
+          "start": "09:00",
+          "end": "13:00"
+        },
+        {
+          "code": "AFTERNOON",
+          "start": "13:30",
+          "end": "17:30"
+        },
+        {
+          "code": "EVENING",
+          "start": "18:00",
+          "end": "22:00"
+        }
+      ]
+    },
+    {
+      "amenity_id": "BADMINTON",
+      "name": "Badminton court",
+      "capacity_people": 4,
+      "paid": false,
+      "fee_inr": 0,
+      "fee_unit": "free",
+      "booking_window_days": 7,
+      "cancel_cutoff_hours": 0,
+      "monthly_cap_per_flat": null,
+      "slots": [
+        {
+          "code": "06:00",
+          "start": "06:00",
+          "end": "07:00"
+        },
+        {
+          "code": "07:00",
+          "start": "07:00",
+          "end": "08:00"
+        },
+        {
+          "code": "08:00",
+          "start": "08:00",
+          "end": "09:00"
+        },
+        {
+          "code": "09:00",
+          "start": "09:00",
+          "end": "10:00"
+        },
+        {
+          "code": "10:00",
+          "start": "10:00",
+          "end": "11:00"
+        },
+        {
+          "code": "11:00",
+          "start": "11:00",
+          "end": "12:00"
+        },
+        {
+          "code": "12:00",
+          "start": "12:00",
+          "end": "13:00"
+        },
+        {
+          "code": "13:00",
+          "start": "13:00",
+          "end": "14:00"
+        },
+        {
+          "code": "14:00",
+          "start": "14:00",
+          "end": "15:00"
+        },
+        {
+          "code": "15:00",
+          "start": "15:00",
+          "end": "16:00"
+        },
+        {
+          "code": "16:00",
+          "start": "16:00",
+          "end": "17:00"
+        },
+        {
+          "code": "17:00",
+          "start": "17:00",
+          "end": "18:00"
+        },
+        {
+          "code": "18:00",
+          "start": "18:00",
+          "end": "19:00"
+        },
+        {
+          "code": "19:00",
+          "start": "19:00",
+          "end": "20:00"
+        },
+        {
+          "code": "20:00",
+          "start": "20:00",
+          "end": "21:00"
+        },
+        {
+          "code": "21:00",
+          "start": "21:00",
+          "end": "22:00"
+        }
+      ]
+    },
+    {
+      "amenity_id": "GUEST_ROOM",
+      "name": "Guest room",
+      "capacity_people": 2,
+      "paid": true,
+      "fee_inr": 1200,
+      "fee_unit": "per night",
+      "booking_window_days": 30,
+      "cancel_cutoff_hours": 24,
+      "monthly_cap_per_flat": null,
+      "slots": [
+        {
+          "code": "NIGHT",
+          "start": "14:00",
+          "end": "11:00 next day"
+        }
+      ]
+    }
+  ],
+  "bills": [
+    {
+      "bill_id": "BL-A101-2026-09",
+      "flat_id": "A-101",
+      "period": "2026-09",
+      "amount_inr": 3200,
+      "issued_on": "2026-09-01",
+      "due_date": "2026-09-10",
+      "status": "PAID",
+      "paid_on": "2026-09-04"
+    },
+    {
+      "bill_id": "BL-A101-2026-10",
+      "flat_id": "A-101",
+      "period": "2026-10",
+      "amount_inr": 3200,
+      "issued_on": "2026-10-01",
+      "due_date": "2026-10-10",
+      "status": "PAID",
+      "paid_on": "2026-10-05"
+    },
+    {
+      "bill_id": "BL-A101-2026-11",
+      "flat_id": "A-101",
+      "period": "2026-11",
+      "amount_inr": 3200,
+      "issued_on": "2026-11-01",
+      "due_date": "2026-11-10",
+      "status": "PAID",
+      "paid_on": "2026-11-08"
+    },
+    {
+      "bill_id": "BL-A101-2026-12",
+      "flat_id": "A-101",
+      "period": "2026-12",
+      "amount_inr": 3200,
+      "issued_on": "2026-12-01",
+      "due_date": "2026-12-10",
+      "status": "UNPAID",
+      "paid_on": null
+    },
+    {
+      "bill_id": "BL-A203-2026-09",
+      "flat_id": "A-203",
+      "period": "2026-09",
+      "amount_inr": 4100,
+      "issued_on": "2026-09-01",
+      "due_date": "2026-09-10",
+      "status": "PAID",
+      "paid_on": "2026-09-06"
+    },
+    {
+      "bill_id": "BL-A203-2026-10",
+      "flat_id": "A-203",
+      "period": "2026-10",
+      "amount_inr": 4100,
+      "issued_on": "2026-10-01",
+      "due_date": "2026-10-10",
+      "status": "PAID",
+      "paid_on": "2026-10-08"
+    },
+    {
+      "bill_id": "BL-A203-2026-11",
+      "flat_id": "A-203",
+      "period": "2026-11",
+      "amount_inr": 4100,
+      "issued_on": "2026-11-01",
+      "due_date": "2026-11-10",
+      "status": "PAID",
+      "paid_on": "2026-11-09"
+    },
+    {
+      "bill_id": "BL-A203-2026-12",
+      "flat_id": "A-203",
+      "period": "2026-12",
+      "amount_inr": 4100,
+      "issued_on": "2026-12-01",
+      "due_date": "2026-12-10",
+      "status": "UNPAID",
+      "paid_on": null
+    },
+    {
+      "bill_id": "BL-A304-2026-09",
+      "flat_id": "A-304",
+      "period": "2026-09",
+      "amount_inr": 3200,
+      "issued_on": "2026-09-01",
+      "due_date": "2026-09-10",
+      "status": "PAID",
+      "paid_on": "2026-09-03"
+    },
+    {
+      "bill_id": "BL-A304-2026-10",
+      "flat_id": "A-304",
+      "period": "2026-10",
+      "amount_inr": 3200,
+      "issued_on": "2026-10-01",
+      "due_date": "2026-10-10",
+      "status": "PAID",
+      "paid_on": "2026-10-02"
+    },
+    {
+      "bill_id": "BL-A304-2026-11",
+      "flat_id": "A-304",
+      "period": "2026-11",
+      "amount_inr": 3200,
+      "issued_on": "2026-11-01",
+      "due_date": "2026-11-10",
+      "status": "PAID",
+      "paid_on": "2026-11-04"
+    },
+    {
+      "bill_id": "BL-A304-2026-12",
+      "flat_id": "A-304",
+      "period": "2026-12",
+      "amount_inr": 3200,
+      "issued_on": "2026-12-01",
+      "due_date": "2026-12-10",
+      "status": "UNPAID",
+      "paid_on": null
+    },
+    {
+      "bill_id": "BL-B202-2026-09",
+      "flat_id": "B-202",
+      "period": "2026-09",
+      "amount_inr": 4100,
+      "issued_on": "2026-09-01",
+      "due_date": "2026-09-10",
+      "status": "PAID",
+      "paid_on": "2026-09-07"
+    },
+    {
+      "bill_id": "BL-B202-2026-10",
+      "flat_id": "B-202",
+      "period": "2026-10",
+      "amount_inr": 4100,
+      "issued_on": "2026-10-01",
+      "due_date": "2026-10-10",
+      "status": "PAID",
+      "paid_on": "2026-10-09"
+    },
+    {
+      "bill_id": "BL-B202-2026-11",
+      "flat_id": "B-202",
+      "period": "2026-11",
+      "amount_inr": 4100,
+      "issued_on": "2026-11-01",
+      "due_date": "2026-11-10",
+      "status": "PAID",
+      "paid_on": "2026-11-10"
+    },
+    {
+      "bill_id": "BL-B202-2026-12",
+      "flat_id": "B-202",
+      "period": "2026-12",
+      "amount_inr": 4100,
+      "issued_on": "2026-12-01",
+      "due_date": "2026-12-10",
+      "status": "UNPAID",
+      "paid_on": null
+    },
+    {
+      "bill_id": "BL-B305-2026-09",
+      "flat_id": "B-305",
+      "period": "2026-09",
+      "amount_inr": 3200,
+      "issued_on": "2026-09-01",
+      "due_date": "2026-09-10",
+      "status": "PAID",
+      "paid_on": "2026-09-09"
+    },
+    {
+      "bill_id": "BL-B305-2026-10",
+      "flat_id": "B-305",
+      "period": "2026-10",
+      "amount_inr": 3200,
+      "issued_on": "2026-10-01",
+      "due_date": "2026-10-10",
+      "status": "UNPAID",
+      "paid_on": null
+    },
+    {
+      "bill_id": "BL-B305-2026-11",
+      "flat_id": "B-305",
+      "period": "2026-11",
+      "amount_inr": 3200,
+      "issued_on": "2026-11-01",
+      "due_date": "2026-11-10",
+      "status": "UNPAID",
+      "paid_on": null
+    },
+    {
+      "bill_id": "BL-B305-2026-12",
+      "flat_id": "B-305",
+      "period": "2026-12",
+      "amount_inr": 3200,
+      "issued_on": "2026-12-01",
+      "due_date": "2026-12-10",
+      "status": "UNPAID",
+      "paid_on": null
+    },
+    {
+      "bill_id": "BL-B404-2026-09",
+      "flat_id": "B-404",
+      "period": "2026-09",
+      "amount_inr": 4100,
+      "issued_on": "2026-09-01",
+      "due_date": "2026-09-10",
+      "status": "PAID",
+      "paid_on": "2026-09-10"
+    },
+    {
+      "bill_id": "BL-B404-2026-10",
+      "flat_id": "B-404",
+      "period": "2026-10",
+      "amount_inr": 4100,
+      "issued_on": "2026-10-01",
+      "due_date": "2026-10-10",
+      "status": "PAID",
+      "paid_on": "2026-10-10"
+    },
+    {
+      "bill_id": "BL-B404-2026-11",
+      "flat_id": "B-404",
+      "period": "2026-11",
+      "amount_inr": 4100,
+      "issued_on": "2026-11-01",
+      "due_date": "2026-11-10",
+      "status": "UNPAID",
+      "paid_on": null
+    },
+    {
+      "bill_id": "BL-B404-2026-12",
+      "flat_id": "B-404",
+      "period": "2026-12",
+      "amount_inr": 4100,
+      "issued_on": "2026-12-01",
+      "due_date": "2026-12-10",
+      "status": "UNPAID",
+      "paid_on": null
+    }
+  ],
+  "bookings": [
+    {
+      "booking_id": "BK-0001",
+      "resident_id": "R003",
+      "flat_id": "A-101",
+      "amenity": "CLUBHOUSE",
+      "date": "2026-12-02",
+      "slot": "EVENING",
+      "status": "CONFIRMED",
+      "fee_inr": 1500,
+      "created_at": "2026-11-20T11:00"
+    },
+    {
+      "booking_id": "BK-0002",
+      "resident_id": "R003",
+      "flat_id": "A-101",
+      "amenity": "GUEST_ROOM",
+      "date": "2026-12-12",
+      "slot": "NIGHT",
+      "status": "CONFIRMED",
+      "fee_inr": 1200,
+      "created_at": "2026-11-22T09:30"
+    },
+    {
+      "booking_id": "BK-0003",
+      "resident_id": "R004",
+      "flat_id": "B-202",
+      "amenity": "CLUBHOUSE",
+      "date": "2026-12-06",
+      "slot": "EVENING",
+      "status": "CONFIRMED",
+      "fee_inr": 1500,
+      "created_at": "2026-11-15T19:10"
+    },
+    {
+      "booking_id": "BK-0004",
+      "resident_id": "R004",
+      "flat_id": "B-202",
+      "amenity": "CLUBHOUSE",
+      "date": "2026-12-20",
+      "slot": "AFTERNOON",
+      "status": "CONFIRMED",
+      "fee_inr": 1500,
+      "created_at": "2026-11-25T08:45"
+    },
+    {
+      "booking_id": "BK-0005",
+      "resident_id": "R006",
+      "flat_id": "B-404",
+      "amenity": "BADMINTON",
+      "date": "2026-12-02",
+      "slot": "18:00",
+      "status": "CONFIRMED",
+      "fee_inr": 0,
+      "created_at": "2026-11-30T21:00"
+    },
+    {
+      "booking_id": "BK-0006",
+      "resident_id": "R006",
+      "flat_id": "B-404",
+      "amenity": "CLUBHOUSE",
+      "date": "2026-12-19",
+      "slot": "EVENING",
+      "status": "CONFIRMED",
+      "fee_inr": 1500,
+      "created_at": "2026-11-25T18:30"
+    },
+    {
+      "booking_id": "BK-0007",
+      "resident_id": "R002",
+      "flat_id": "B-305",
+      "amenity": "BADMINTON",
+      "date": "2026-12-03",
+      "slot": "07:00",
+      "status": "CONFIRMED",
+      "fee_inr": 0,
+      "created_at": "2026-11-29T20:15"
+    }
+  ],
+  "complaints": [
+    {
+      "complaint_id": "C-0001",
+      "resident_id": "R004",
+      "flat_id": "B-202",
+      "category": "LIFT",
+      "location": "Tower B - Lift 2",
+      "description": "Lift 2 stops between floors 3 and 4",
+      "status": "IN_PROGRESS",
+      "created_at": "2026-11-28T09:40",
+      "sla_hours": 4,
+      "assigned_to": "Lift vendor (synthetic: LiftCare)",
+      "updates": [
+        {
+          "at": "2026-11-28T12:30",
+          "note": "Vendor inspected; spare part ordered."
+        },
+        {
+          "at": "2026-11-30T17:00",
+          "note": "Repair scheduled for 2 Dec, 15:00-17:00."
+        }
+      ],
+      "next_visit": "2026-12-02 15:00-17:00",
+      "resolved_at": null,
+      "resolution_note": null
+    },
+    {
+      "complaint_id": "C-0002",
+      "resident_id": "R003",
+      "flat_id": "A-101",
+      "category": "ELECTRICAL",
+      "location": "Corridor outside A-101",
+      "description": "Corridor light flickering",
+      "status": "RESOLVED",
+      "created_at": "2026-11-15T20:05",
+      "sla_hours": 24,
+      "assigned_to": "Society electrician",
+      "updates": [
+        {
+          "at": "2026-11-16T11:00",
+          "note": "Replaced the tube light."
+        }
+      ],
+      "next_visit": null,
+      "resolved_at": "2026-11-16T11:00",
+      "resolution_note": "Replaced the tube light"
+    },
+    {
+      "complaint_id": "C-0003",
+      "resident_id": "R006",
+      "flat_id": "B-404",
+      "category": "PLUMBING",
+      "location": "B-404 bathroom",
+      "description": "Low water pressure in the bathroom",
+      "status": "IN_PROGRESS",
+      "created_at": "2026-11-25T10:15",
+      "sla_hours": 48,
+      "assigned_to": "Plumbing vendor (synthetic: AquaFix)",
+      "updates": [
+        {
+          "at": "2026-11-26T12:00",
+          "note": "Plumber visited; pressure valve needs replacement."
+        },
+        {
+          "at": "2026-11-29T10:00",
+          "note": "Second visit booked for 2 Dec, 11:00-13:00."
+        }
+      ],
+      "next_visit": "2026-12-02 11:00-13:00",
+      "resolved_at": null,
+      "resolution_note": null
+    }
+  ]
+}

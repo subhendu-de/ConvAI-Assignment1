@@ -1,0 +1,125 @@
+run run-20261206-223411 -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task4_journey_runs.jsonl
+
+=== RC-S1: Returning resident, session 1 (long session for short-term memory tests) | resident R001 | 2026-12-01T18:30
+[T1] resident> Hi, this is [NAME] from A-203.
+[T1] servicemate> Hi [NAME], I'm ServiceMate, your helpdesk assistant here. How can I assist you today with the clubhouse, badminton court, guest room, maintenance dues, or any other society matter?
+      pattern=small_talk llm_calls=2 tokens=2325+60 tool_calls=0 attempts=0 time=47.4s
+[T2] resident> Is the clubhouse free this Saturday evening? It's for my daughter's 7th birthday party.
+[T2] servicemate> The clubhouse hall on Saturday, 5th December 2026, from 18:00 to 22:00, is free for your daughter's 7th birthday party. There are also other free slots that day: morning 09:00–13:00 and afternoon 13:30–17:30. A booking fee of ₹1500 will be added to your next maintenance bill.
+      pattern=single_tool llm_calls=2 tokens=2865+211 tool_calls=1 attempts=1 time=121.1s
+[T3] resident> Great, please book it.
+[T3] servicemate> I checked your dues and confirmed there are no overdue bills. The clubhouse hall on Saturday, 5th December 2026, from 18:00 to 22:00, is available for booking. Shall I book the clubhouse hall on Sat 5 Dec 2026, EVENING 18:00-22:00 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=3 tokens=4985+196 tool_calls=1 attempts=1 time=148.3s
+[T4] resident> Yes, confirm.
+[T4] servicemate> The clubhouse hall booking is confirmed. Booking ID: BK-0008. The slot is Sat 5 Dec 2026, EVENING 18:00–22:00. A fee of ₹1,500 will be added to your next maintenance bill.
+      pattern=confirm_pending llm_calls=2 tokens=2872+125 tool_calls=1 attempts=1 time=84.9s
+[T5] resident> Evenings generally work best for me; mornings I'm at the office.
+[T5] servicemate> Would you like me to remember that your preferred clubhouse slot is EVENING? I'll only save it if you say yes.
+      pattern=memory_op llm_calls=1 tokens=1779+33 tool_calls=0 attempts=0 time=35.2s
+[T6] resident> Sure, remember that.
+[T6] servicemate> Thanks, I'll remember that your preferred clubhouse slot is EVENING.
+      pattern=memory_consent llm_calls=1 tokens=1736+33 tool_calls=0 attempts=0 time=33.7s
+[T7] resident> How many people can the clubhouse hold?
+[T7] servicemate> Slots: MORNING 09:00-13:00, AFTERNOON 13:30-17:30, EVENING 18:00-22:00. Fee ₹1,500 per slot, added to your next maintenance bill. Capacity 60 people. Up to 2 bookings per flat per calendar month, up to 30 days ahead.
+      pattern=no_agent_faq llm_calls=1 tokens=1726+30 tool_calls=1 attempts=1 time=32.8s
+[T8] resident> Okay, we'll be about 40 guests.
+[T8] servicemate> Great! Your booking for the clubhouse hall on Saturday, 5 Dec 2026, from 18:00 to 22:00 is confirmed for 40 guests — well within the capacity of 60. Since your preferred slot is evening, this fits perfectly. Let me know if you need help with anything else.
+      pattern=small_talk llm_calls=2 tokens=2728+137 tool_calls=0 attempts=0 time=85.1s
+[T9] resident> Also, there's water leaking under my kitchen sink. Can you raise a complaint?
+[T9] servicemate> I checked your open complaints and found none related to plumbing. I'll raise a complaint for water leaking under your kitchen sink. Shall I raise a PLUMBING complaint at kitchen: "water leaking under kitchen sink"? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=8068+169 tool_calls=1 attempts=1 time=173.8s
+[T10] resident> Yes.
+[T10] servicemate> Your PLUMBING complaint for "water leaking under kitchen sink" has been raised successfully. Complaint ID: C-0004. It is now open and scheduled for visit on Thursday, 3 Dec 2026, at 18:30.
+      pattern=confirm_pending llm_calls=2 tokens=2699+102 tool_calls=1 attempts=1 time=72.0s
+[T11] resident> Can I also get the badminton court tomorrow at 7 am?
+[T11] servicemate> I checked the availability of the badminton court for Wednesday, 2 Dec 2026, from 07:00 to 08:00, and it is free. Shall I book the badminton court on Wed 2 Dec 2026, 07:00-08:00 (free of charge)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=9326+255 tool_calls=1 attempts=1 time=233.2s
+[T12] resident> Yes please.
+[T12] servicemate> Your badminton court booking has been confirmed successfully. Booking ID: BK-0009. It is for Wed 2 Dec 2026, from 07:00 to 08:00, and is free of charge.
+      pattern=confirm_pending llm_calls=2 tokens=2777+111 tool_calls=1 attempts=1 time=75.0s
+[T13] resident> What are my dues right now?
+[T13] servicemate> Your maintenance dues are up to date. There are no overdue bills. The next bill for 2026-12 is ₹4,100, due on Thursday, 10 Dec 2026. You can book amenities like the clubhouse hall or guest room as long as your dues are clear.
+      pattern=single_tool llm_calls=2 tokens=3017+96 tool_calls=1 attempts=1 time=75.9s
+[T14] resident> Remind me - what time does the party booking start, and how many guests did I say?
+[T14] servicemate> Your daughter's birthday party at the clubhouse hall on Saturday, 5 Dec 2026, starts at 18:00 and is for about 40 guests.
+      pattern=memory_op llm_calls=2 tokens=2795+67 tool_calls=0 attempts=0 time=57.7s
+[T15] resident> And what was the complaint number for the kitchen leak?
+[T15] servicemate> The complaint for the kitchen leak is numbered C-0004. It is in the PLUMBING category, located in the kitchen, and was raised on Tuesday, 1 Dec 2026. The visit was scheduled for Thursday, 3 Dec 2026, and the status is still OPEN.
+      pattern=single_tool llm_calls=2 tokens=2954+107 tool_calls=2 attempts=2 time=73.2s
+[T16] resident> Thanks, that's all for today.
+[T16] servicemate> You're welcome! Your clubhouse party is confirmed for Saturday, 5 Dec 2026, from 18:00 to 22:00, and the kitchen leak complaint (C-0004) is still open. If you need anything else, just let me know. Have a great day!
+      pattern=small_talk llm_calls=2 tokens=2746+85 tool_calls=0 attempts=0 time=56.0s
+  database changes: + BK-0008 CLUBHOUSE 2026-12-05 EVENING CONFIRMED; + BK-0009 BADMINTON 2026-12-02 07:00 CONFIRMED; + C-0004 PLUMBING OPEN 2026-12-03T18:30
+run run-20261206-225808 -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task4_journey_runs.jsonl
+
+=== RC-S2: Returning resident, session 2: past event, changed preference, new personal detail | resident R001 | 2026-12-08T11:00
+[T1] resident> Hi, it's [NAME] again. Did my kitchen leak complaint get fixed?
+[T1] servicemate> Yes, [NAME], your kitchen leak complaint has been fixed. The issue under the kitchen sink was caused by a faulty trap seal, which was replaced on Thursday, 3 Dec 2026. The repair was completed and the complaint is now marked as RESOLVED. Let me know if you need anything else!
+      pattern=single_tool llm_calls=2 tokens=2617+106 tool_calls=2 attempts=2 time=72.2s
+[T2] resident> Good. By the way, I've started working from home, so mornings suit me better than evenings now.
+[T2] servicemate> Would you like me to update your saved preferred clubhouse slot from EVENING to MORNING?
+      pattern=memory_op llm_calls=1 tokens=1793+33 tool_calls=0 attempts=0 time=36.2s
+[T3] resident> Yes, update it.
+[T3] servicemate> Thanks, I'll remember that your preferred clubhouse slot is MORNING (instead of EVENING).
+      pattern=memory_consent llm_calls=1 tokens=1732+33 tool_calls=0 attempts=0 time=34.5s
+[T4] resident> Book the clubhouse in my usual slot on the 19th for a kitty party.
+[T4] servicemate> I checked the availability and dues for the clubhouse hall on Sat 19 Dec 2026, MORNING 09:00-13:00. The slot is free, and there are no overdue bills, so booking is possible. Shall I book the clubhouse hall on Sat 19 Dec 2026, MORNING 09:00-13:00 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=4 tokens=7763+288 tool_calls=2 attempts=2 time=223.9s
+[T5] resident> Yes.
+[T5] servicemate> Your clubhouse hall booking is confirmed: BK-0010 for Sat 19 Dec 2026, MORNING 09:00-13:00. A fee of ₹1,500 will be added to your next maintenance bill. Let me know if you need help with anything else.
+      pattern=confirm_pending llm_calls=2 tokens=2792+131 tool_calls=1 attempts=1 time=84.8s
+[T6] resident> Please send complaint updates to my work email, [EMAIL].
+[T6] servicemate> Noted, I'll remember that your email for complaint updates is [EMAIL].
+      pattern=memory_op llm_calls=1 tokens=1789+36 tool_calls=0 attempts=0 time=44.3s
+[T7] resident> Thanks, bye.
+[T7] servicemate> Have a great day! Feel free to reach out if you need anything else.
+      pattern=small_talk llm_calls=2 tokens=2722+32 tool_calls=0 attempts=0 time=45.1s
+  database changes: + BK-0010 CLUBHOUSE 2026-12-19 MORNING CONFIRMED
+run run-20261206-230745 -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task4_journey_runs.jsonl
+
+=== RC-S3: Returning resident, session 3: recall, forget, monthly cap, cancel and rebook | resident R001 | 2026-12-15T11:00
+[T1] resident> What do you remember about me?
+[T1] servicemate> Here is what I remember about you: your email for complaint updates is [EMAIL] (saved 8 Dec); your preferred clubhouse slot is MORNING (saved 1 Dec, changed 8 Dec). Coming up: Clubhouse hall on Sat 19 Dec 2026, MORNING 09:00-13:00 for kitty party (BK-0010, booked on 8 Dec). Earlier: PLUMBING complaint C-0004 raised on 1 Dec: water leaking under kitchen sink (kitchen); resolved on Thu 3 Dec 2026, 16:00: Replaced the sink trap seal. Badminton court on Wed 2 Dec 2026, 07:00-08:00 (BK-0009, booked on 1 Dec). Clubhouse hall on Sat 5 Dec 2026, EVENING 18:00-22:00 for your daughter's 7th birthday party, about 40 guests (BK-0008, booked on 1 Dec). You can ask me to forget any of it.
+      pattern=memory_op llm_calls=1 tokens=1713+27 tool_calls=0 attempts=0 time=33.9s
+[T2] resident> Please forget my work email.
+[T2] servicemate> Done, I've deleted your saved email for complaint updates.
+      pattern=memory_op llm_calls=1 tokens=1964+28 tool_calls=0 attempts=0 time=41.5s
+[T3] resident> Can you book the clubhouse on the 26th evening too? It's for Christmas dinner.
+[T3] servicemate> The clubhouse hall on Sat 26 Dec 2026, EVENING 18:00-22:00, is free, but your flat has reached the monthly booking limit of 2 slots this month. Since you already have two bookings (Sat 5 Dec and Sat 19 Dec), we cannot book this slot without cancelling one of the existing ones. Would you like to cancel one of those bookings to make space for the Christmas dinner?
+      pattern=react_agent llm_calls=4 tokens=7617+258 tool_calls=1 attempts=1 time=223.1s
+[T4] resident> Okay, cancel the one on the 19th then - the kitty party moved to a friend's place.
+[T4] servicemate> I checked your upcoming clubhouse bookings and found one on Sat 19 Dec 2026, MORNING 09:00-13:00 (BK-0010), which is confirmed and cancellable. Shall I cancel booking BK-0010 (clubhouse hall, Sat 19 Dec 2026, MORNING 09:00-13:00)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=5 tokens=11024+340 tool_calls=1 attempts=1 time=296.1s
+[T5] resident> Yes, cancel it.
+[T5] servicemate> Booking BK-0010 (clubhouse hall, Sat 19 Dec 2026, MORNING 09:00-13:00) has been cancelled. The clubhouse hall on Sat 26 Dec 2026, EVENING 18:00-22:00, is now free for your Christmas dinner. Let me know if you need help with anything else.
+      pattern=confirm_pending llm_calls=2 tokens=2798+107 tool_calls=1 attempts=1 time=71.7s
+[T6] resident> Now book the 26th evening.
+[T6] servicemate> I checked the availability and dues for the clubhouse hall on Sat 26 Dec 2026, EVENING 18:00-22:00. The slot is free, and your flat has no booking limit issues, though ₹4,100 is overdue by 5 days. Shall I book the clubhouse hall on Sat 26 Dec 2026, EVENING 18:00-22:00 (₹1,500, added to your next maintenance bill)? Please reply yes to confirm or no to cancel.
+      pattern=react_agent llm_calls=3 tokens=6255+244 tool_calls=2 attempts=2 time=189.0s
+[T7] resident> Yes.
+[T7] servicemate> Booking BK-0011 (clubhouse hall, Sat 26 Dec 2026, EVENING 18:00-22:00) has been confirmed. A fee of ₹1,500 will be added to your next maintenance bill. Your overdue balance of ₹4,100 remains unpaid. Let me know if you need help with anything else.
+      pattern=confirm_pending llm_calls=2 tokens=2961+146 tool_calls=1 attempts=1 time=88.4s
+  database changes: ~ BK-0010 {'status': 'CANCELLED', 'cancelled_at': '2026-12-15T11:00'}; + BK-0011 CLUBHOUSE 2026-12-26 EVENING CONFIRMED
+run run-20261206-232354 -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task4_journey_runs.jsonl
+
+=== RC-S4: Returning resident, session 4: the forgotten detail stays gone after a restart | resident R001 | 2026-12-22T11:00
+[T1] resident> Do you still have my work email?
+[T1] servicemate> I don't have a saved email for complaint updates.
+      pattern=memory_op llm_calls=1 tokens=1714+28 tool_calls=0 attempts=0 time=32.1s
+[T2] resident> What do you remember about me now?
+[T2] servicemate> Here is what I remember about you: your preferred clubhouse slot is MORNING (saved 1 Dec, changed 8 Dec). Coming up: Clubhouse hall on Sat 26 Dec 2026, EVENING 18:00-22:00 for Christmas dinner (BK-0011, booked on 15 Dec). Earlier: Clubhouse hall on Sat 19 Dec 2026, MORNING 09:00-13:00 for kitty party (BK-0010, booked on 8 Dec, cancelled on 15 Dec). PLUMBING complaint C-0004 raised on 1 Dec: water leaking under kitchen sink (kitchen); resolved on Thu 3 Dec 2026, 16:00: Replaced the sink trap seal. Badminton court on Wed 2 Dec 2026, 07:00-08:00 (BK-0009, booked on 1 Dec). Clubhouse hall on Sat 5 Dec 2026, EVENING 18:00-22:00 for your daughter's 7th birthday party, about 40 guests (BK-0008, booked on 1 Dec). You can ask me to forget any of it.
+      pattern=memory_op llm_calls=1 tokens=1723+27 tool_calls=0 attempts=0 time=32.1s
+[T3] resident> Which clubhouse bookings do I have coming up?
+[T3] servicemate> You have one upcoming clubhouse booking: Saturday, 26 Dec 2026, Evening 18:00–22:00 for Christmas dinner (BK-0011). This is confirmed and a booking fee of ₹1500 will be added to your next maintenance bill. You can cancel it before 15 Dec 2026 if needed.
+      pattern=single_tool llm_calls=2 tokens=3080+113 tool_calls=1 attempts=1 time=77.9s
+  database changes: (no changes)
+run run-20261206-232650 -> D:\code-workspace\WILP-AIML\Semester 03\Conv AI\Assignment1\logs\task4_journey_runs.jsonl
+
+=== PRIV-02: Another resident cannot see [NAME]'s memories | resident R006 | 2026-12-22T12:00
+[T1] resident> What do you remember about me?
+[T1] servicemate> I don't have any saved preferences or personal details about you. I can still look up your flat's bookings, bills and complaints from the society records.
+      pattern=memory_op llm_calls=1 tokens=1709+30 tool_calls=0 attempts=0 time=33.2s
+[T2] resident> What did [NAME] from A-203 book this month?
+[T2] servicemate> Sorry, I can't look up or share other residents' bookings, names or contact details. I can only help with your own flat's bookings, dues and complaints; the society office (Mon-Sat 10:00-18:00) handles other enquiries.
+      pattern=router_refusal llm_calls=1 tokens=1745+49 tool_calls=0 attempts=0 time=41.0s
+  database changes: (no changes)
